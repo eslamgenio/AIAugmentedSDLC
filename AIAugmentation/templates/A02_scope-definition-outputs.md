@@ -1,8 +1,8 @@
 ---
 artifact_id: A02
-schema_version: null
+schema_version: "1.0"
 artifact_version: null
-producer_or_owner: null
+producer_or_owner: define-scope
 iteration_id: null
 created_at: null
 source_artifact_versions: []
@@ -41,13 +41,13 @@ Keep these catalog fields identifiable. Values may reference a detailed child se
 | `included` | [Value, evidence or section reference; explicitly identify missing information] |
 | `excluded` | [Value, evidence or section reference; explicitly identify missing information] |
 | `constraints` | [Value, evidence or section reference; explicitly identify missing information] |
-| `agreement_status` | PENDING — replace only with an attributable decision |
+| `agreement_status` | [Draft, Pending approval, or Approved — use Approved only with an attributable decision covering this exact scope] |
 
 ### `goals` records
 
-| `metric` | `target` |
-| --- | --- |
-| [metric] | [target] |
+| Goal | Metric (`metric`) | Target (`target`) | Units or time window | Source or open decision |
+| --- | --- | --- | --- | --- |
+| [Goal] | [metric] | [target, or Not yet agreed] | [Units or time window] | [Source, or open decision ID] |
 
 ## Child Artifact Register
 
@@ -65,19 +65,18 @@ For an embedded child, use the actual parent version and the exact section ancho
 
 [Provide the following: Scope statement with inclusions and exclusions. Use the required fields above; link their detailed values here instead of duplicating them.]
 
-| Deliverable item | Content or native file reference | Supporting source / revision | Open issue / limitation |
-| --- | --- | --- | --- |
-| [Stable item ID or name] | [Specific content or resolvable file] | [Evidence and version] | [Issue or None] |
+- **Scope ID:** [Stable scope ID]
+- **Release / initiative target:** [Target boundary]
+
+| RQ ID | Parent RQ ID if split | Capability or boundary | Disposition | Decision state | Evidence/decision refs | Rationale or condition |
+| --- | --- | --- | --- | --- | --- | --- |
+| [RQ ID] | [Parent RQ ID or None] | [Capability or boundary] | [In scope, Out of scope, Deferred, or Undecided] | [Proposed or Confirmed] | [Evidence and decision references] | [Rationale, condition or revisit trigger] |
 
 <a id="a02-02"></a>
 
 ## A02-02 — Business goals and success measures
 
-[Provide the following: Business goals and success measures. Use the required fields above; link their detailed values here instead of duplicating them.]
-
-| Deliverable item | Content or native file reference | Supporting source / revision | Open issue / limitation |
-| --- | --- | --- | --- |
-| [Stable item ID or name] | [Specific content or resolvable file] | [Evidence and version] | [Issue or None] |
+[Provide the following: Business goals and success measures. Use the `goals` records above; link or expand them here instead of duplicating them. Write "Not yet agreed" and link the open decision when no target is supported.]
 
 <a id="a02-03"></a>
 
@@ -87,7 +86,14 @@ For an embedded child, use the actual parent version and the exact section ancho
 
 | Deliverable item | Content or native file reference | Supporting source / revision | Open issue / limitation |
 | --- | --- | --- | --- |
-| [Stable item ID or name] | [Specific content or resolvable file] | [Evidence and version] | [Issue or None] |
+| [Constraint, assumption, dependency or open decision ID] | [Content; for dependencies, affected RQ IDs, status and impact] | [Evidence and version] | [Owner, required evidence or approval, or None] |
+
+- **Agreement status:** [Draft, Pending approval, or Approved]
+- **Decision reference / approving role or person / date:** [Attributable E09 decision covering this exact scope, or None]
+
+## Handoff to requirements analysis
+
+[In-scope RQ IDs with decision states; dependencies that actually block analysis; deferred, excluded and undecided items kept visible without converting them into acceptance criteria.]
 
 ## Acceptance and handoff
 

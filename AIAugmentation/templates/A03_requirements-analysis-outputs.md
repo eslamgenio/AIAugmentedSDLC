@@ -1,6 +1,6 @@
 ---
 artifact_id: A03
-schema_version: null
+schema_version: "1.0"
 artifact_version: null
 producer_or_owner: analyze-requirements
 iteration_id: null
@@ -37,9 +37,9 @@ Keep these catalog fields identifiable. Values may reference a detailed child se
 
 ### `requirements` records
 
-| `req_id` | `priority` | `rationale` | `dependencies` |
-| --- | --- | --- | --- |
-| [req_id] | [priority] | [rationale] | [dependencies] |
+| Requirement ID (`req_id`) | Requirement | Evidence | Scope | Analysis state | Testability | Priority (`priority`) | Rationale (`rationale`) | Constraints / dependencies (`dependencies`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [RQ ID; parent or alias link if any] | [Testable obligation] | [Evidence IDs or locators] | [In scope, Out of scope, Deferred, or Undecided] | [confirmed, proposed, blocked, out-of-scope, or deferred] | [ready, or not-ready with what is missing] | [Confirmed priority, proposed priority labelled as such, or Unknown] | [Priority rationale] | [Constraints and dependencies] |
 
 ## Child Artifact Register
 
@@ -85,7 +85,7 @@ An embedded child uses the exact parent artifact version and its section anchor.
 
 **Catalog acceptance checks:** Requirement IDs are unique. Conflicts and priority reasons are explicit.
 
-- **Acceptance-criteria eligibility:** [Confirmed, ready, in-scope RQ IDs with evidence; separately list held, proposed, deferred, and excluded RQ IDs and reasons]
+- **Acceptance-criteria eligibility:** [Eligible for approved criteria: confirmed, ready, in-scope RQ IDs with evidence. Eligible for proposed (unapproved) criteria only: proposed, ready, in-scope RQ IDs with evidence and the pending decision. Separately list blocked, not-ready, deferred, and out-of-scope RQ IDs and reasons]
 - **Check result and evidence:** [Assessed result, with evidence; Pending if not checked]
 - **Missing information / open decisions:** [Specific gap, impact and owner; or None]
 - **Next consumer / action:** [Applicable consumer and exact artifact version to hand off]

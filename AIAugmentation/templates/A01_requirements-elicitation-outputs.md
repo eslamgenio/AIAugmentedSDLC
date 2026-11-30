@@ -1,8 +1,8 @@
 ---
 artifact_id: A01
-schema_version: null
+schema_version: "1.0"
 artifact_version: null
-producer_or_owner: null
+producer_or_owner: elicit-requirements
 iteration_id: null
 created_at: null
 source_artifact_versions: []

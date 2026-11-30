@@ -1,6 +1,6 @@
 ---
 artifact_id: A05
-schema_version: null
+schema_version: "1.0"
 artifact_version: null
 producer_or_owner: review-requirements
 iteration_id: null

@@ -136,7 +136,7 @@ location. Existing root guides from earlier installations are not deleted.
 Use this updated updater script for the new layout.
 
 The updater also creates missing `Requirements/`, `Solution Design/`,
-`Test Preparation/`, and `External Inputs/` folders under
+`Test Preparation/`, `Test Execution/`, and `External Inputs/` folders under
 `AIAugmentation/artifacts/ITER-001/`. Existing folders and their contents
 are preserved; no sample files or placeholders are added. Select another
 iteration with `-IterationId`:
@@ -217,7 +217,7 @@ the supplied inputs.
 | [elicit-requirements](../.agents/skills/elicit-requirements/SKILL.md) | Source material and stakeholder inputs | **A01:** elicitation record and open questions |
 | [define-scope](../.agents/skills/define-scope/SKILL.md) | A01 and applicable constraints or decisions | **A02:** boundaries, exclusions and open scope decisions |
 | [analyze-requirements](../.agents/skills/analyze-requirements/SKILL.md) | A01 and A02, with evidence | **A03:** analyzed requirements, conflicts and gaps |
-| [define-acceptance-criteria](../.agents/skills/define-acceptance-criteria/SKILL.md) | A03 and applicable source records | **A04:** testable acceptance criteria and unresolved rules |
+| [define-acceptance-criteria](../.agents/skills/define-acceptance-criteria/SKILL.md) | A03 and applicable source records | **A04:** testable acceptance criteria (proposed and labelled unapproved where the requirement awaits approval) and unresolved rules |
 | [review-requirements](../.agents/skills/review-requirements/SKILL.md) | Exact A01–A04 revisions and relevant evidence | **A05:** reviewed baseline or source pointers, findings and readiness recommendation |
 | [plan-testing](../.agents/skills/plan-testing/SKILL.md) | Requirements baseline and acceptance criteria, with available scope, risks, design, schedule, policies and environment records; prior plan and feedback for revisions | **A15:** scoped test strategy, levels, responsibilities, schedule, environment needs and measurable entry, exit and suspension criteria |
 | [create-test-cases](../.agents/skills/create-test-cases/SKILL.md) | Requirements, acceptance criteria, A15 plan when available and relevant context; prior cases and feedback for revisions | **A16:** test cases, setup/data summary, questions and automation candidates |
@@ -231,7 +231,7 @@ the supplied inputs.
 | [report-test-progress](../.agents/skills/report-test-progress/SKILL.md) | Execution records (A27–A31, A36), plan, defects, coverage and milestones | **A32:** reconciled planned/executed and status counts per build, coverage, defects, blockers and forecast |
 | [assess-test-readiness](../.agents/skills/assess-test-readiness/SKILL.md) | A15 exit criteria, execution, coverage, defect and progress evidence, recorded decisions | **A33:** criterion-by-criterion exit assessment, gaps, residual risks and a READY / NOT READY recommendation for the human gate |
 
-User guides: [Plan testing](../.agents/skills/plan-testing/README.md) · [Create test cases](../.agents/skills/create-test-cases/README.md) · [Review test coverage](../.agents/skills/review-test-coverage/README.md) · [Prepare test resources](../.agents/skills/prepare-test-resources/README.md) · [Build test automation](../.agents/skills/build-test-automation/README.md) · [Execute integration tests](../.agents/skills/execute-integration-tests/README.md) · [Execute functional tests](../.agents/skills/execute-functional-tests/README.md) · [Execute non-functional tests](../.agents/skills/execute-nonfunctional-tests/README.md) · [Execute regression tests](../.agents/skills/execute-regression-tests/README.md) · [Report test progress](../.agents/skills/report-test-progress/README.md) · [Assess test readiness](../.agents/skills/assess-test-readiness/README.md). Each guide explains inputs, prompts, outputs, statuses and revision handling.
+User guides: [Elicit requirements](../.agents/skills/elicit-requirements/README.md) · [Define scope](../.agents/skills/define-scope/README.md) · [Analyze requirements](../.agents/skills/analyze-requirements/README.md) · [Define acceptance criteria](../.agents/skills/define-acceptance-criteria/README.md) · [Review requirements](../.agents/skills/review-requirements/README.md) · [Plan testing](../.agents/skills/plan-testing/README.md) · [Create test cases](../.agents/skills/create-test-cases/README.md) · [Review test coverage](../.agents/skills/review-test-coverage/README.md) · [Prepare test resources](../.agents/skills/prepare-test-resources/README.md) · [Build test automation](../.agents/skills/build-test-automation/README.md) · [Execute integration tests](../.agents/skills/execute-integration-tests/README.md) · [Execute functional tests](../.agents/skills/execute-functional-tests/README.md) · [Execute non-functional tests](../.agents/skills/execute-nonfunctional-tests/README.md) · [Execute regression tests](../.agents/skills/execute-regression-tests/README.md) · [Report test progress](../.agents/skills/report-test-progress/README.md) · [Assess test readiness](../.agents/skills/assess-test-readiness/README.md). Each guide explains inputs, prompts, outputs, statuses and revision handling.
 
 Example requests (run from your project root; replace bracketed placeholders):
 
