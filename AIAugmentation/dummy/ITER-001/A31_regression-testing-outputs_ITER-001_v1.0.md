@@ -1,3 +1,19 @@
+---
+artifact_id: A31
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: execute-regression-tests
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A35, version: "1.0", path: A35_defect-fix-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A36, version: "1.0", path: A36_defect-retest-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E06, version: "1.0", path: E06_test-and-defect-baselines_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A31 — Regression Testing Outputs
 
 - **artifact_id:** A31
@@ -31,13 +47,27 @@
 | `exclusions` | Multi-device scenarios missing from A16 v1.0 |
 | `residual_risks` | F-001 remains OPEN; passing existing cases is not full baseline coverage |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A31-01 | 1.0 | [#a31-01](#a31-01) |
+| A31-02 | 1.0 | [#a31-02](#a31-02) |
+| A31-03 | 1.0 | [#a31-03](#a31-03) |
+
+<a id="a31-01"></a>
+
 ## A31-01 — Selected regression scope and selection rationale
 
 Select all three current cases because the fix touches shared event handling.
 
+<a id="a31-02"></a>
+
 ## A31-02 — Regression results with evidence and build ID
 
 B002 regression has three passing case records; no new failure within that selection.
+
+<a id="a31-03"></a>
 
 ## A31-03 — New failures, excluded coverage and residual risks
 

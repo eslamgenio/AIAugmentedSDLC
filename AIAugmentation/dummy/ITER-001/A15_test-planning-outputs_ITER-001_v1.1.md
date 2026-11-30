@@ -1,3 +1,15 @@
+---
+artifact_id: A15
+schema_version: "1.0"
+artifact_version: "1.1"
+producer_or_owner: plan-testing
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A05, version: "1.1", path: A05_requirements-review-outputs_ITER-001_v1.1.md}
+status: DRAFT
+evidence_refs: []
+---
 # A15 — Test Planning Outputs
 
 - **artifact_id:** A15
@@ -13,7 +25,7 @@
 
 ## Source references
 
-[A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02-proposed-baseline-with-revision-history), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
+[A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
 
 ## Required content
 
@@ -27,6 +39,16 @@
 | `schedule` | Draft → review → revise → re-review; no calendar commitment |
 | `entry_exit_suspension_criteria` | A15-03 |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A15-01 | 1.1 | [#a15-01](#a15-01) |
+| A15-02 | 1.1 | [#a15-02](#a15-02) |
+| A15-03 | 1.1 | [#a15-03](#a15-03) |
+
+<a id="a15-01"></a>
+
 ## A15-01 — Test strategy and scoped test plan
 
 Plan ID: DEVICE-CONNECTION-TEST-PLAN. Version: 1.0.
@@ -37,12 +59,16 @@ Cover initial ONLINE state, the three-miss boundary, reset before the threshold,
 
 Excluded: registration, unknown devices, malformed/duplicate events, heartbeat scheduling, network transport, notification channels/retries, authentication, persistence and performance. These exclusions match the embedded A05-02 baseline.
 
+<a id="a15-02"></a>
+
 ## A15-02 — Test levels, responsibilities and schedule
 
 - Level: component-level functional/state-transition test design using the logical interface in A09.
 - Creator: create-test-cases produces A16; reviewer: review-test-coverage produces A17; QA owner provides the final human decision; an individual has not been assigned.
 - Sequence: draft cases, review coverage, revise if findings warrant it, then re-review. No calendar deadline is supplied.
 - Environment needs: reset registered devices, submit ordered event sequences, inspect statuses and notifications. Execution is not part of this exercise.
+
+<a id="a15-03"></a>
 
 ## A15-03 — Entry, exit and suspension criteria
 

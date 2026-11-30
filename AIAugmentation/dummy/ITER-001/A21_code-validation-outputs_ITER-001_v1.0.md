@@ -1,3 +1,18 @@
+---
+artifact_id: A21
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: validate-code
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A20, version: "1.0", path: A20_feature-implementation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E05, version: "1.0", path: E05_repository-and-ci-evidence_ITER-001_v1.0.md}
+  - {artifact_id: E03, version: "1.0", path: E03_engineering-and-governance-policies_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A21 — Code Validation Outputs
 
 - **artifact_id:** A21
@@ -29,13 +44,27 @@
 | `tool_versions` | Python standard-library runner RUNNER-001; exact interpreter recorded in [native/runtime.txt](native/runtime.txt) |
 | `remediation` | DEF-001: restore eligibility after recovery; rerun component checks and static analysis |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A21-01 | 1.0 | [#a21-01](#a21-01) |
+| A21-02 | 1.0 | [#a21-02](#a21-02) |
+| A21-03 | 1.0 | [#a21-03](#a21-03) |
+
+<a id="a21-01"></a>
+
 ## A21-01 — Unit test results and coverage report
 
 B001 has 2 passing cases and 1 failure. TC-003 reaches the second OFFLINE incident but notification count remains one.
 
+<a id="a21-02"></a>
+
 ## A21-02 — Static analysis findings with affected locations
 
 Static analysis is NOT RUN, not passing. No measured coverage percentage is supplied.
+
+<a id="a21-03"></a>
 
 ## A21-03 — Validation summary and remediation actions
 

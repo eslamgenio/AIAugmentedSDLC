@@ -1,3 +1,16 @@
+---
+artifact_id: E10
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: Operations and service owners
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A40, version: "1.0", path: A40_release-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # E10 — Operational Readiness
 
 - **artifact_id:** E10

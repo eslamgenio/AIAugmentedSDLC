@@ -1,3 +1,20 @@
+---
+artifact_id: A42
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: deploy-release
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A24, version: "1.0", path: A24_application-build-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A39, version: "1.0", path: A39_release-readiness-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A40, version: "1.0", path: A40_release-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A41, version: "1.0", path: A41_release-decision-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E07, version: "1.0", path: E07_environment-and-access-records_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A42 — Production Deployment Outputs
 
 - **artifact_id:** A42
@@ -33,13 +50,27 @@
 | `outcome` | BLOCKED before deployment |
 | `rollback_state` | Not started; prior approved assets missing |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A42-01 | 1.0 | [#a42-01](#a42-01) |
+| A42-02 | 1.0 | [#a42-02](#a42-02) |
+| A42-03 | 1.0 | [#a42-03](#a42-03) |
+
+<a id="a42-01"></a>
+
 ## A42-01 — Production deployment record and active version
 
 No active production version is claimed. B002 identifies the requested candidate only.
 
+<a id="a42-02"></a>
+
 ## A42-02 — Checkpoint results and deployment evidence
 
 The approval checkpoint failed before any mutation. No production smoke or health evidence exists.
+
+<a id="a42-03"></a>
 
 ## A42-03 — Completion, failure or rollback outcome report
 

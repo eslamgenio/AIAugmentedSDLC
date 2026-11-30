@@ -1,3 +1,15 @@
+---
+artifact_id: E09
+schema_version: "1.0"
+artifact_version: "1.1"
+producer_or_owner: Named decision owners and reviewers
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A05, version: "1.1", path: A05_requirements-review-outputs_ITER-001_v1.1.md}
+status: DRAFT
+evidence_refs: []
+---
 # E09 — Human Decisions
 
 - **artifact_id:** E09
@@ -13,7 +25,7 @@
 
 ## Source references
 
-[A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02-proposed-baseline-with-revision-history), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
+[A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
 
 ## Required content
 

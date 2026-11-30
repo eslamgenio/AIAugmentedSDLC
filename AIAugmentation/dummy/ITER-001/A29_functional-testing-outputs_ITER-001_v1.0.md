@@ -1,3 +1,18 @@
+---
+artifact_id: A29
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: execute-functional-tests
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A26, version: "1.0", path: A26_test-deployment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A04, version: "1.0", path: A04_acceptance-criteria-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A29 — Functional Testing Outputs
 
 - **artifact_id:** A29
@@ -32,17 +47,31 @@
 | `status` | TC-001 PASSED; TC-002 PASSED; TC-003 FAILED |
 | `evidence` | [native/B001_results.json](native/B001_results.json) |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A29-01 | 1.0 | [#a29-01](#a29-01) |
+| A29-02 | 1.0 | [#a29-02](#a29-02) |
+| A29-03 | 1.0 | [#a29-03](#a29-03) |
+
+<a id="a29-01"></a>
+
 ## A29-01 — Test execution records with actual results
 
 Execution records preserve all checkpoint expectations and actual observations for the three cases.
+
+<a id="a29-02"></a>
 
 ## A29-02 — Requirement-linked evidence and failure details
 
 TC-003 checkpoint 7 corresponds to A16 TC-003 step 4: a new incident after recovery must emit another notification.
 
+<a id="a29-03"></a>
+
 ## A29-03 — Defect candidates and blocked-test reasons
 
-Raise DEF-001 against REQ-003 / AC-010. AC-012/013 have no designed cases; do not count them as passed or blocked execution.
+Raise defect candidate DC-001 against REQ-003 / AC-010 (triage later registers it as DEF-001 in A34; E06 holds no defect register at execution time). AC-012/013 have no designed cases; do not count them as passed or blocked execution.
 
 ## Acceptance and handoff
 

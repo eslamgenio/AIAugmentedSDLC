@@ -1,3 +1,18 @@
+---
+artifact_id: A40
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: plan-release
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A39, version: "1.0", path: A39_release-readiness-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E07, version: "1.0", path: E07_environment-and-access-records_ITER-001_v1.0.md}
+  - {artifact_id: E10, version: "1.0", path: E10_operational-readiness_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A40 — Release Planning Outputs
 
 - **artifact_id:** A40
@@ -32,13 +47,27 @@
 | `recovery_steps` | Restore approved prior package and configuration; verify prior health; assets currently unavailable |
 | `communications` | Notify release owner before start and after outcome; no messages sent |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A40-01 | 1.0 | [#a40-01](#a40-01) |
+| A40-02 | 1.0 | [#a40-02](#a40-02) |
+| A40-03 | 1.0 | [#a40-03](#a40-03) |
+
+<a id="a40-01"></a>
+
 ## A40-01 — Deployment runbook with sequence and checkpoints
 
 Runbook is proposed: prerequisites precede staging and activation. E09 and E10 do not authorize execution.
 
+<a id="a40-02"></a>
+
 ## A40-02 — Rollback plan, triggers and recovery validation
 
 Rollback requires an approved prior package and working recovery checks; both must be supplied before starting.
+
+<a id="a40-03"></a>
 
 ## A40-03 — Release checklist and communication plan
 

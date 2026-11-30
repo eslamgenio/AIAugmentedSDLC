@@ -1,3 +1,15 @@
+---
+artifact_id: E01
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: Business and product owners
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # E01 — Business Context
 
 - **artifact_id:** E01

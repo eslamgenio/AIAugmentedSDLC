@@ -135,7 +135,7 @@ try {
     }
 
     $missingDirectories = @()
-    foreach ($phase in @('Requirements', 'Solution Design', 'Test Preparation', 'External Inputs')) {
+    foreach ($phase in @('Requirements', 'Solution Design', 'Test Preparation', 'Test Execution', 'External Inputs')) {
         $directory = Join-Path $project "AIAugmentation/artifacts/$IterationId/$phase"
         Assert-RegularPath -Path $directory -Root $project
         # Check ancestors too: a file at artifacts/ or the iteration root

@@ -10,6 +10,11 @@ Name each guide after the skill with `-guide` appended:
 
 Examples for the current skills:
 
+- `elicit-requirements-guide.md`
+- `define-scope-guide.md`
+- `analyze-requirements-guide.md`
+- `define-acceptance-criteria-guide.md`
+- `review-requirements-guide.md`
 - `plan-testing-guide.md`
 - `create-test-cases-guide.md`
 - `review-test-coverage-guide.md`

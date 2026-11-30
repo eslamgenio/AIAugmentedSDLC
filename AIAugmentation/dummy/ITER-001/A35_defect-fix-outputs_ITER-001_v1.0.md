@@ -1,3 +1,18 @@
+---
+artifact_id: A35
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: fix-defects
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A34, version: "1.0", path: A34_defect-triage-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A20, version: "1.0", path: A20_feature-implementation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A22, version: "1.0", path: A22_code-review-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A35 — Defect Fix Outputs
 
 - **artifact_id:** A35
@@ -29,13 +44,27 @@
 | `validation_refs` | [native/B002_results.json](native/B002_results.json); [native/build-records.json](native/build-records.json) |
 | `review_package` | [native/monitor_SRC-002.py](native/monitor_SRC-002.py) versus [native/monitor_SRC-001.py](native/monitor_SRC-001.py); review pending |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A35-01 | 1.0 | [#a35-01](#a35-01) |
+| A35-02 | 1.0 | [#a35-02](#a35-02) |
+| A35-03 | 1.0 | [#a35-03](#a35-03) |
+
+<a id="a35-01"></a>
+
 ## A35-01 — Proposed fix and root cause explanation
 
 The received-heartbeat branch now discards DEVICE-A from the notified set, allowing the next incident to notify.
 
+<a id="a35-02"></a>
+
 ## A35-02 — Unit or regression tests for the defect
 
 TC-003 supplies regression protection for the reproduced failure; its original ID is retained.
+
+<a id="a35-03"></a>
 
 ## A35-03 — Validation evidence and change review package
 

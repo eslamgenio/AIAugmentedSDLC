@@ -7,7 +7,7 @@ requirements and acceptance criteria. The skills themselves need no Python setup
    The updater supports first-time setup and later upgrades. It updates the
    kit guides inside `AIAugmentation/` and preserves your project root README.
    It creates missing `Requirements`, `Solution Design`, `Test Preparation`,
-   and `External Inputs` folders under `AIAugmentation/artifacts/ITER-001/`,
+   `Test Execution` and `External Inputs` folders under `AIAugmentation/artifacts/ITER-001/`,
    preserving existing content. Use `-IterationId ITER-002` to select another
    iteration; add `-WhatIf` to preview without changing files or folders.
 2. **Configure your project.** Follow [project-context setup](README.md#complete-the-project-context)
@@ -15,9 +15,14 @@ requirements and acceptance criteria. The skills themselves need no Python setup
    only when activity-specific conventions are needed.
 3. **Start with requirements.** If you do not already have a usable baseline,
    use [the five Requirements skills](README.md#use-the-sixteen-skills) in order:
-   elicit requirements (A01), define scope (A02), analyze requirements (A03),
-   define acceptance criteria (A04), then review the exact artifact revisions
-   (A05). Leave unanswered rules open. A draft or review does not grant approval.
+   [elicit requirements](../.agents/skills/elicit-requirements/README.md) (A01),
+   [define scope](../.agents/skills/define-scope/README.md) (A02),
+   [analyze requirements](../.agents/skills/analyze-requirements/README.md) (A03),
+   [define acceptance criteria](../.agents/skills/define-acceptance-criteria/README.md) (A04),
+   then [review](../.agents/skills/review-requirements/README.md) the exact artifact
+   revisions (A05). Leave unanswered rules open. Requirements still awaiting
+   approval get criteria labelled "Proposed — not approved". A draft or review
+   does not grant approval.
 4. **Plan testing.** Bring the reviewed baseline and acceptance criteria to the
    [test planning guide](../.agents/skills/plan-testing/README.md) to produce
    A15: scope, risk priorities, levels, responsibilities, environment needs and

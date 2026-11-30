@@ -5,7 +5,10 @@
     "archive": "B001.zip",
     "sha256": "3ac9e676a0a3d158c14b6335db55f7fd78c7353730acb8a6d98d9be57dcd2bad",
     "source_file": "monitor_SRC-001.py",
-    "source_sha256": "825a0c4b76f8451b7c50c2c2f040156c7b88f8ae54293dfbe34fdb75540f6d6d",
+    "source_sha256": "db9269fcd93e44b83bb58fc3c41f078f91aa865bfc39ae03e44881fa60ada040",
+    "source_line_endings": "LF (repository checkout; .gitattributes *.py eol=lf)",
+    "archived_source_sha256": "825a0c4b76f8451b7c50c2c2f040156c7b88f8ae54293dfbe34fdb75540f6d6d",
+    "archived_source_line_endings": "CRLF (monitor.py inside the archive); identical content after CRLF->LF normalization",
     "contents": [
       "monitor.py"
     ],
@@ -19,7 +22,10 @@
     "archive": "B002.zip",
     "sha256": "d1324b85e7ba2f7d90690ba23b22f1092dc9568d7417b31166668a1176bfe2c2",
     "source_file": "monitor_SRC-002.py",
-    "source_sha256": "0532af3563a508a6dc1ed06b4d51434d36167c3dc35cbc8a08927f3637d58274",
+    "source_sha256": "6c728cb5c8d5bf05587dfce158a9df69f1de91968df8bd5185d2b4f7284c7b42",
+    "source_line_endings": "LF (repository checkout; .gitattributes *.py eol=lf)",
+    "archived_source_sha256": "0532af3563a508a6dc1ed06b4d51434d36167c3dc35cbc8a08927f3637d58274",
+    "archived_source_line_endings": "CRLF (monitor.py inside the archive); identical content after CRLF->LF normalization",
     "contents": [
       "monitor.py"
     ],

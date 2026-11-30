@@ -47,7 +47,7 @@ Write-File $target 'README.md' 'previous README'
 Write-File $target 'AIAugmentation/artifacts/ITER-001/Requirements/requirements.md' 'existing requirements'
 Write-File $target 'AIAugmentation/artifacts/ITER-OTHER/keep.md' 'other iteration'
 $updater = Join-Path $kitRoot 'update-skill-kit.ps1'
-$phases = @('Requirements', 'Solution Design', 'Test Preparation', 'External Inputs')
+$phases = @('Requirements', 'Solution Design', 'Test Preparation', 'Test Execution', 'External Inputs')
 $before = Snapshot
 & $updater -Version v1.0.0 -Repository $source -ProjectPath $target -WhatIf
 Assert ((Snapshot) -eq $before) 'WhatIf changed project files'

@@ -1,3 +1,16 @@
+---
+artifact_id: E02
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: Architecture and product owners
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A09, version: "1.0", path: A09_system-component-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # E02 — Product and Architecture Context
 
 - **artifact_id:** E02

@@ -1,16 +1,22 @@
 ---
 name: review-requirements
-description: "Independently review a Requirements-phase scope, requirements and acceptance criteria before test design. Find material contradictions, missing business rules, gaps in observable acceptance evidence, and open decisions; report scoped READY, REVISE, or BLOCKED without rewriting source artifacts."
+description: "DSK Independently review a Requirements-phase scope, requirements and acceptance criteria for material contradictions, missing business rules, gaps in observable acceptance evidence and open decisions, with a scoped READY, REVISE or BLOCKED gate. Produces the A05 requirements-review bundle consumed by test planning and test design; does not rewrite source artifacts, approve requirements or run tests."
 ---
 
 # Review Requirements
 
 Produce a read-only Markdown review. Use this skill for initial review and closure against a revised Requirements packet. The default next consumer is test design; READY does not mean the implementation or its tests passed.
 
+## Optional project guide
+
+Before reviewing, look for `AIAugmentation/project_guides/review-requirements-guide.md` relative to the project root. If it exists, read it and apply its relevant project-specific conventions together with this skill. If it is absent, continue with the generic instructions here. The guide may specialize defaults such as source locations, domain rules, identifiers, checks and output conventions, but it does not override higher-priority instructions, the user's explicit request or this skill's authorization and review boundaries.
+
 ## Pin the packet
 
+Resolve explicit input paths first. For folder-based discovery, establish the active iteration root (not just a supplied phase subfolder), then search that root and its subfolders for the named inputs, including other phases and `External Inputs/`. Match artifact IDs and compatible versions, and record exact source paths. Do not select files from other iterations unless explicitly supplied or referenced by the inputs. If multiple candidates claim the same artifact/version or sources conflict, flag the ambiguity and resolve it before using the affected input; continue unaffected work. Reference original inputs instead of copying them between phases. Existing flat iteration folders remain supported.
+
 1. Record the supplied scope, requirements, criteria and applicable primary source artifacts by ID/path and exact revision (commit/hash/user-supplied immutable revision where available). Use the versions requested or explicitly designated authoritative, not whichever file is newest. If only unversioned text is supplied, label it as a snapshot and do not certify cross-revision closure. Identify inaccessible/missing evidence and assess unaffected portions.
-2. Preserve existing requirement (`RQ-###`), acceptance criterion (`AC-###`), and source/question IDs verbatim. For clauses without IDs, use unmistakably local locators and a short evidence quote when needed. Do not mint upstream IDs or silently treat drafts, open questions, proposed criteria, or assumptions as approved.
+2. Preserve existing requirement (`RQ-###`), acceptance criterion (`AC-###`), and source/question IDs verbatim. For clauses without IDs, use unmistakably local locators and a short evidence quote when needed. Do not mint upstream IDs or silently treat drafts, open questions, proposed criteria, or assumptions as approved. Review criteria marked "Proposed — not approved" like any other criterion, but their approval still requires E09 evidence; a READY gate does not approve them.
 3. Index in-scope requirements, exclusions/deferred items, and supplied criteria by links to requirement IDs. Review all in-scope items, not just requirements with existing criteria. Report orphaned/duplicate IDs and incompatible revisions when material. A coverage label is not evidence.
 
 ## Check the observable contract
@@ -42,7 +48,9 @@ Use the [review format and fixtures](references/review-format.md). Deliver the r
 
 Produce an actual Markdown file named `A05_requirements-review-outputs_{iteration_id}_v{artifact_version}.md` in the requested or established artifact location. If naming metadata or a writable target is unavailable, return the same Markdown inline as a draft and state the blocker; do not invent metadata or claim a save. Preserve earlier versions and the inputs.
 
-Read and follow the existing repo-relative template `AIAugmentation/templates/A05_requirements-review-outputs.md` before writing canonical A05. Fill its actual sections, preserve the catalog field labels and child IDs, and remove unresolved placeholders by labelling the missing evidence explicitly. If the template is unavailable, return a clearly labelled draft instead of claiming compliance with the project template.
+Resolve the output folder in this order: an explicitly requested location; the prior version's folder when revising this artifact; a location configured by project instructions or the optional guide; otherwise the active `AIAugmentation/artifacts/<iteration_id>/` folder. When phase layout is configured without a specific output override, use `Requirements/` beneath the active iteration root for this artifact. Respect a configured artifact root, create only the needed output folder, and do not relocate earlier files.
+
+Read and follow the [A05 template](../../../AIAugmentation/templates/A05_requirements-review-outputs.md), at `AIAugmentation/templates/A05_requirements-review-outputs.md` relative to the repository root, before writing canonical A05. Fill its actual sections, preserve the catalog field labels and child IDs, and remove unresolved placeholders by labelling the missing evidence explicitly. If the template is unavailable, return a clearly labelled draft instead of claiming compliance with the project template.
 
 Start the file with YAML front matter between `---` delimiters. Include `artifact_id`, `schema_version`, `artifact_version`, `producer_or_owner`, `iteration_id`, `created_at`, `source_artifact_versions`, `status`, and `evidence_refs`. Use known values, exact source revisions and actual creation time when known. For drafts, use null for unknown scalars or empty lists for absent verified references where the schema permits. Use YAML sequences for `source_artifact_versions` and `evidence_refs`, including when empty. Artifact status is separate from readiness and human approval.
 

@@ -1,3 +1,15 @@
+---
+artifact_id: A09
+schema_version: "1.0"
+artifact_version: "1.1"
+producer_or_owner: design-system-components
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A05, version: "1.1", path: A05_requirements-review-outputs_ITER-001_v1.1.md}
+status: DRAFT
+evidence_refs: []
+---
 # A09 — System Component Design Outputs
 
 - **artifact_id:** A09
@@ -13,7 +25,7 @@
 
 ## Source references
 
-[A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02-proposed-baseline-with-revision-history), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
+[A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
 
 ## Required content
 
@@ -26,6 +38,16 @@
 | `data_ownership` | Independent state and notifications per registered device |
 | `migrations` | Not applicable; persistence excluded |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A09-01 | 1.1 | [#a09-01](#a09-01) |
+| A09-02 | 1.1 | [#a09-02](#a09-02) |
+| A09-03 | 1.1 | [#a09-03](#a09-03) |
+
+<a id="a09-01"></a>
+
 ## A09-01 — API and integration contract drafts
 
 Logical contract only; no HTTP endpoint, transport, payload serialization or UI is specified.
@@ -34,6 +56,8 @@ Logical contract only; no HTTP endpoint, transport, payload serialization or UI 
 - Process each event once in supplied order.
 - Observable output: the device's current ONLINE/OFFLINE status and emitted offline-notification records identifying the affected device.
 - The upstream detector decides whether a heartbeat was missed; this component does not calculate elapsed time.
+
+<a id="a09-02"></a>
 
 ## A09-02 — Data model and migration considerations
 
@@ -45,6 +69,8 @@ Logical contract only; no HTTP endpoint, transport, payload serialization or UI 
 | offline notification | Record identifying the device for one ONLINE-to-OFFLINE transition. |
 
 These are conceptual names, not a new wire schema. Persistence, database design and migrations are outside scope.
+
+<a id="a09-03"></a>
 
 ## A09-03 — Component behavior and failure-handling specifications
 

@@ -1,3 +1,16 @@
+---
+artifact_id: A17
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: review-test-coverage
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A17 — Test Coverage Review Outputs
 
 - **artifact_id:** A17
@@ -23,6 +36,16 @@
 - **Rationale:** Multi-device independence has no coverage.
 - **Limitations:** Review of the supplied candidate design. Human approval remains pending; no application execution assessed.
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A17-01 | 1.0 | [#a17-01](#a17-01) |
+| A17-02 | 1.0 | [#a17-02](#a17-02) |
+| A17-03 | 1.0 | [#a17-03](#a17-03) |
+
+<a id="a17-01"></a>
+
 ## A17-01 — Requirements-to-tests traceability matrix
 
 | req_id | Criterion ID | test_ids | Coverage | Evidence and explanation |
@@ -41,6 +64,8 @@
 | REQ-004 | AC-012 | None | NONE | No interleaved device events |
 | REQ-004 | AC-013 | None | NONE | No second-device notification assertion |
 
+<a id="a17-02"></a>
+
 ## A17-02 — Coverage gap and duplicate case report
 
 ### Gaps
@@ -52,6 +77,8 @@
 ### Duplicates
 
 None identified. TC-001 checks the threshold and continuing misses; TC-002 resets a pre-threshold sequence; TC-003 covers recovery and a new incident. Their overlapping setup is useful, distinct coverage.
+
+<a id="a17-03"></a>
 
 ## A17-03 — Test review findings and revision actions
 

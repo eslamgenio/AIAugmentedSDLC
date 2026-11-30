@@ -1,6 +1,6 @@
 ---
 artifact_id: A04
-schema_version: null
+schema_version: "1.0"
 artifact_version: null
 producer_or_owner: define-acceptance-criteria
 iteration_id: null
@@ -79,7 +79,9 @@ Keep these catalog fields identifiable. Values may reference a detailed child se
 
 | Requirement | Criteria | Status | Gap or reason |
 | --- | --- | --- | --- |
-| [Requirement ID] | [Criterion IDs or None] | [Specified, Partial, Blocked, Excluded, or Deferred] | [Question ID, decision, or scope evidence as applicable] |
+| [Requirement ID] | [Criterion IDs or None] | [Specified, Proposed, Partial, Blocked, Excluded, or Deferred] | [Question ID, decision, or scope evidence as applicable; for Proposed, the pending approval] |
+
+Criteria written for proposed (unapproved) requirements are marked "Proposed — not approved" in their rows and have coverage status `Proposed`; they are not approved acceptance criteria.
 
 ## Child Artifact Register
 

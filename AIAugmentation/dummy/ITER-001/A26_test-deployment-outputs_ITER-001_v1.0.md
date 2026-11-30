@@ -1,3 +1,18 @@
+---
+artifact_id: A26
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: deploy-test-build
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A24, version: "1.0", path: A24_application-build-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A25, version: "1.0", path: A25_ci-validation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E07, version: "1.0", path: E07_environment-and-access-records_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A26 — Test Deployment Outputs
 
 - **artifact_id:** A26
@@ -31,13 +46,27 @@
 | `health` | Local test execution available; service health not assessed |
 | `rebuild_evidence` | B002 rebuild recorded in [native/build-records.json](native/build-records.json) for the later correction; not B001 validation |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A26-01 | 1.0 | [#a26-01](#a26-01) |
+| A26-02 | 1.0 | [#a26-02](#a26-02) |
+| A26-03 | 1.0 | [#a26-03](#a26-03) |
+
+<a id="a26-01"></a>
+
 ## A26-01 — Rebuild evidence when needed and deployed build ID
 
 B001 is available for isolated defect reproduction; A25 blocks advancement to a shared test environment.
 
+<a id="a26-02"></a>
+
 ## A26-02 — Deployment log and environment version record
 
 LOCAL-TEST identifies an in-process harness with no endpoint or deployment account.
+
+<a id="a26-03"></a>
 
 ## A26-03 — Post-deployment status or recovery actions
 

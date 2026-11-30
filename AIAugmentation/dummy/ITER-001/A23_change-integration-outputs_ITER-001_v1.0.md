@@ -1,3 +1,19 @@
+---
+artifact_id: A23
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: integrate-changes
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A20, version: "1.0", path: A20_feature-implementation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A21, version: "1.0", path: A21_code-validation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A22, version: "1.0", path: A22_code-review-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E09, version: "1.0", path: E09_human-decisions_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A23 — Change Integration Outputs
 
 - **artifact_id:** A23
@@ -31,13 +47,27 @@
 | `conflicts` | Not evaluated because integration has not started |
 | `audit` | INT-001: stopped before merge due to failed checks and missing approval |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A23-01 | 1.0 | [#a23-01](#a23-01) |
+| A23-02 | 1.0 | [#a23-02](#a23-02) |
+| A23-03 | 1.0 | [#a23-03](#a23-03) |
+
+<a id="a23-01"></a>
+
 ## A23-01 — Merge or integration result with commit reference
 
 No merge was performed; source snapshot is retained for correction.
 
+<a id="a23-02"></a>
+
 ## A23-02 — Conflict resolutions or unresolved conflict report
 
 Conflict resolution is not applicable until an authorized target and passing checks are available.
+
+<a id="a23-03"></a>
 
 ## A23-03 — Integration validation and audit record
 

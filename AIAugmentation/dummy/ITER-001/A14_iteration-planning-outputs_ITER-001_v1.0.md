@@ -1,3 +1,19 @@
+---
+artifact_id: A14
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: plan-iterations
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A11, version: "1.0", path: A11_work-breakdown-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A12, version: "1.0", path: A12_delivery-estimation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A13, version: "1.0", path: A13_dependency-mapping-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E04, version: "1.0", path: E04_delivery-planning-records_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A14 — Iteration Planning Outputs
 
 - **artifact_id:** A14
@@ -30,13 +46,27 @@
 | `risks` | Zero buffer at high estimate; reviewer unassigned |
 | `commitments` | PROPOSED, not team-committed |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A14-01 | 1.0 | [#a14-01](#a14-01) |
+| A14-02 | 1.0 | [#a14-02](#a14-02) |
+| A14-03 | 1.0 | [#a14-03](#a14-03) |
+
+<a id="a14-01"></a>
+
 ## A14-01 — Proposed iteration plan and milestone schedule
 
 Plan one iteration for the three work items with explicit review checkpoints.
 
+<a id="a14-02"></a>
+
 ## A14-02 — Capacity allocation and dependency sequencing
 
 Use A13 dependency order and A12 ranges; do not equate 16 hours with full-time weekly capacity.
+
+<a id="a14-03"></a>
 
 ## A14-03 — Planning risks and unresolved commitments
 

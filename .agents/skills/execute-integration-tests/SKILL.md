@@ -14,7 +14,7 @@ Before executing integration tests, look for `AIAugmentation/project_guides/exec
 ## Inputs and scope
 
 - Read the designed integration cases (A16) and their coverage review (A17), the interface and contract definitions (A09 or E02), the deployed build and environment (A26 and E07), and the prepared test resources, automation and repository evidence (A18, A19 and E05). Files, pasted text and existing project documents are acceptable. Preserve source IDs and versions where provided.
-- If no designed case or no integration boundary can be identified, ask for it. Do not invent an endpoint, message schema, contract version or expected response. Mark the affected interactions NOT RUN and continue with the rest.
+- If no designed case or no integration boundary can be identified, ask for it. Do not invent an endpoint, message schema, contract version or expected response. Record the affected interactions as coverage gaps (not as NOT RUN results) and continue with the rest.
 - Treat a READY A17 recommendation and the A15 plan as context, not as proof that the cases are adequate or that execution may start. Record when A17 is REVISE or BLOCKED, or when an A15 entry criterion is not met, and still record what the user asked you to run.
 
 ### Named input artifacts
@@ -58,9 +58,9 @@ Use these execution statuses for every in-scope test, and define them in the art
 - **PASSED:** executed, and every checked result matched the expected result in the designed case and the pinned contract.
 - **FAILED:** executed, and at least one actual result differed from the expected result in the designed case and the pinned contract. Record the first failing step or checkpoint, the expected value and the actual value.
 - **BLOCKED:** execution was attempted or due but could not complete because of a named obstacle, such as an unavailable environment, dependency, data, access or an unresolved question. Link the obstacle.
-- **NOT RUN:** not attempted in this run, with the reason (for example out of the selected scope, not authorized or no designed case).
+- **NOT RUN:** a designed case not attempted in this run, with the reason (for example out of the selected scope or not authorized).
 
-Only PASSED and FAILED count as executed. Keep BLOCKED and NOT RUN separate from executed results and from each other. A criterion without a designed test is a coverage gap, not a BLOCKED or NOT RUN result.
+Only PASSED and FAILED count as executed. Keep BLOCKED and NOT RUN separate from executed results and from each other. A criterion or interaction without a designed case or identified integration boundary is a coverage gap, not a BLOCKED or NOT RUN result; use NOT RUN only for designed cases not attempted.
 
 For each FAILED test, raise a defect candidate with a stable ID (for example `DC-###`, or the existing defect ID when the defect is already registered in E06 or A34), the test ID, affected requirement and criterion IDs, build and environment, expected and actual results, reproduction steps and the evidence path. Propose a severity only when the project's defect taxonomy supplies one, and mark it as proposed. Triage, priority and assignment belong to `triage-defects` (A34); do not file the candidate in a defect tracker.
 
@@ -68,7 +68,7 @@ Before delivery, check that every result names its build, environment and contra
 
 ## Output: A28 — Integration Testing Outputs
 
-When working in this project, read and follow the [A28 template](../../../AIAugmentation/templates/A28_integration-testing-outputs.md) before writing the output. Fill its applicable sections, replace placeholders, and retain stable child IDs. If the skill is copied elsewhere without the project templates, use the self-contained layout below. The repository template governs the canonical artifact.
+When working in this project, read and follow the [A28 template](../../../AIAugmentation/templates/A28_integration-testing-outputs.md) before writing the output. Fill its applicable sections, replace placeholders, and retain stable child IDs. If the template cannot be read (for example the skill is copied elsewhere or the template file is missing), disclose that in the header and handoff and use the self-contained layout below; do not claim canonical template conformance. The repository template governs the canonical artifact.
 
 Write one canonical, readable Markdown document, named `A28_integration-testing-outputs_{iteration_id}_v1.0.md` for a first standalone draft. Substitute the source iteration ID; if none is available, start with `ITER-001`. Reuse supplied iteration/version conventions; increment the version for revisions and avoid replacing unrelated existing work. If file writing is unavailable, return the same content in the conversation.
 
@@ -82,7 +82,7 @@ Include a short header with the feature, A28 version, source filenames/versions,
 
 Summarize missing information, open decisions and limitations in **Acceptance and handoff**, and record the catalog acceptance check result with its evidence.
 
-Use YAML front matter with exactly these nine canonical keys: artifact_id, schema_version, artifact_version, producer_or_owner, iteration_id, created_at, source_artifact_versions, status, evidence_refs. Use null for unknown scalar metadata and empty lists for unavailable source/evidence references, with the reason in the body. List the native evidence files with their exact paths and checksums or revisions in `evidence_refs` when known. Preserve the template child registry A28-01 through A28-03 with each version and an embedded anchor or relative path; use null for an unknown value and verify resolved references. Use the same contract in the standalone layout. The artifact `status` is not test-exit approval, and passing integration tests are not acceptance of the interfaces. An incompatible requested format must not replace the canonical Markdown artifact; explain the mismatch.
+Use YAML front matter with exactly these nine canonical keys: artifact_id, schema_version, artifact_version, producer_or_owner, iteration_id, created_at, source_artifact_versions, status, evidence_refs. Use null for unknown scalar metadata and empty lists for unavailable source/evidence references, with the reason in the body. List the native evidence files with their exact paths and checksums or revisions in `evidence_refs` when known. Preserve the template's `## Child Artifact Register` (`Child ID | Version | Location`) for A28-01 through A28-03; write `Unknown` for an unknown version or location (`null` is only for unknown scalar YAML metadata) and verify resolved references. Use the same contract in the standalone layout. The artifact `status` is not test-exit approval, and passing integration tests are not acceptance of the interfaces. An incompatible requested format must not replace the canonical Markdown artifact; explain the mismatch.
 
 ## Revisions and handoff
 

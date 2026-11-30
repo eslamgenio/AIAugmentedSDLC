@@ -25,15 +25,15 @@ evidence_refs: []
 - **Scope:** [Included behavior, boundaries and exclusions]
 - **Output filename:** `A18_test-resources-outputs_{iteration_id}_v{artifact_version}.md`
 
-## Child artifacts
+## Child Artifact Register
 
-| Child ID | Version | Embedded anchor or relative path |
+| Child ID | Version | Location |
 | --- | --- | --- |
-| A18-01 | null | #a18-01 |
-| A18-02 | null | #a18-02 |
-| A18-03 | null | #a18-03 |
+| A18-01 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a18-01](#a18-01) |
+| A18-02 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a18-02](#a18-02) |
+| A18-03 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a18-03](#a18-03) |
 
-Replace each known version; an embedded child can use the parent version when that version is confirmed. Use a relative path for a separately stored versioned Markdown child and verify that it resolves. Keep unknown versions or paths explicitly null; do not invent them. For native evidence, retain its format and link its exact path/revision or checksum.
+> For a separate child, replace the embedded link with its exact path relative to this artifact. If its location is unverified, write `Unknown`. Do not infer child versions from filenames without evidence. Embedded entries point to the exact anchors below and inherit the explicit parent version. For native evidence, retain its format and link its exact path/revision or checksum.
 
 ## Source references
 

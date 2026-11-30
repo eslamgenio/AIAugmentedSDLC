@@ -1,3 +1,18 @@
+---
+artifact_id: A22
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: review-code
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A20, version: "1.0", path: A20_feature-implementation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A21, version: "1.0", path: A21_code-validation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E03, version: "1.0", path: E03_engineering-and-governance-policies_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A22 — Code Review Outputs
 
 - **artifact_id:** A22
@@ -28,13 +43,27 @@
 | `feedback_disposition` | CR-001 OPEN; correction proposed in A35; independent review pending |
 | `remaining_concerns` | Static checks missing; multi-device tests absent |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A22-01 | 1.0 | [#a22-01](#a22-01) |
+| A22-02 | 1.0 | [#a22-02](#a22-02) |
+| A22-03 | 1.0 | [#a22-03](#a22-03) |
+
+<a id="a22-01"></a>
+
 ## A22-01 — Prioritized code review findings
 
 CR-001 points to the HEARTBEAT_RECEIVED branch in [native/monitor_SRC-001.py](native/monitor_SRC-001.py).
 
+<a id="a22-02"></a>
+
 ## A22-02 — Suggested corrections or reviewed revisions
 
 Proposed correction: reset notification eligibility with miss count and ONLINE state; review SRC-002 separately.
+
+<a id="a22-03"></a>
 
 ## A22-03 — Feedback resolution log and remaining concerns
 

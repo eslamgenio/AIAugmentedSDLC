@@ -1,3 +1,18 @@
+---
+artifact_id: A20
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: implement-feature
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A11, version: "1.0", path: A11_work-breakdown-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A09, version: "1.0", path: A09_system-component-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E05, version: "1.0", path: E05_repository-and-ci-evidence_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A20 — Feature Implementation Outputs
 
 - **artifact_id:** A20
@@ -30,13 +45,27 @@
 | `change_summary` | Added keyed state, event handling and notification tracking |
 | `limitations` | Recovery notification eligibility requires review; no API, persistence or production integration |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A20-01 | 1.0 | [#a20-01](#a20-01) |
+| A20-02 | 1.0 | [#a20-02](#a20-02) |
+| A20-03 | 1.0 | [#a20-03](#a20-03) |
+
+<a id="a20-01"></a>
+
 ## A20-01 — Feature code and associated unit tests
 
 Feature source is [native/monitor_SRC-001.py](native/monitor_SRC-001.py); the three component cases are in the local runner.
 
+<a id="a20-02"></a>
+
 ## A20-02 — Change summary and implementation notes
 
 Register initializes ONLINE state. Misses increment a device counter; received heartbeats reset state.
+
+<a id="a20-03"></a>
 
 ## A20-03 — Known limitations and review questions
 

@@ -1,3 +1,18 @@
+---
+artifact_id: A02
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: define-scope
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A01, version: "1.0", path: A01_requirements-elicitation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E01, version: "1.0", path: E01_business-context_ITER-001_v1.0.md}
+  - {artifact_id: E09, version: "1.0", path: E09_human-decisions_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A02 — Scope Definition Outputs
 
 - **artifact_id:** A02
@@ -29,13 +44,27 @@
 | `constraints` | Ordered valid events; no network delivery promise |
 | `agreement_status` | PENDING; E09 DEC-001 |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A02-01 | 1.0 | [#a02-01](#a02-01) |
+| A02-02 | 1.0 | [#a02-02](#a02-02) |
+| A02-03 | 1.0 | [#a02-03](#a02-03) |
+
+<a id="a02-01"></a>
+
 ## A02-01 — Scope statement with inclusions and exclusions
 
 Include only the event/state behavior in requirements.md. Exclusions apply to all downstream assessments.
 
+<a id="a02-02"></a>
+
 ## A02-02 — Business goals and success measures
 
 Success means the third miss changes state and emits one device-specific notification, with a new notification after recovery and a subsequent incident.
+
+<a id="a02-03"></a>
 
 ## A02-03 — Constraints, assumptions and agreement checklist
 

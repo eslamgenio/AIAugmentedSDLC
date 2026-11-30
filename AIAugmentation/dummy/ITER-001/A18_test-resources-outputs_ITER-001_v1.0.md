@@ -1,3 +1,18 @@
+---
+artifact_id: A18
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: prepare-test-resources
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E06, version: "1.0", path: E06_test-and-defect-baselines_ITER-001_v1.0.md}
+  - {artifact_id: E07, version: "1.0", path: E07_environment-and-access-records_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A18 — Test Resources Outputs
 
 - **artifact_id:** A18
@@ -29,13 +44,27 @@
 | `readiness` | Local runner available; no shared environment or account provisioned |
 | `cleanup_steps` | Discard Monitor instance between cases; preserve checked-in fixture files |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A18-01 | 1.0 | [#a18-01](#a18-01) |
+| A18-02 | 1.0 | [#a18-02](#a18-02) |
+| A18-03 | 1.0 | [#a18-03](#a18-03) |
+
+<a id="a18-01"></a>
+
 ## A18-01 — Synthetic or masked test datasets
 
 Dataset contains the event sequences for TC-001–003, with expected status and notification counts. Device IDs are DEVICE-A only; multi-device coverage remains absent.
 
+<a id="a18-02"></a>
+
 ## A18-02 — Environment setup scripts or configuration checklist
 
 Python standard library only. Run the local runner from this folder with SRC-001 or SRC-002.
+
+<a id="a18-03"></a>
 
 ## A18-03 — Resource readiness record and cleanup procedure
 

@@ -1,3 +1,17 @@
+---
+artifact_id: A34
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: triage-defects
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A29, version: "1.0", path: A29_functional-testing-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E06, version: "1.0", path: E06_test-and-defect-baselines_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A34 — Defect Triage Outputs
 
 - **artifact_id:** A34
@@ -26,13 +40,27 @@
 | `severity` | Proposed HIGH; misses a later offline incident |
 | `owner_proposals` | Engineering owner unassigned; triage confirmation pending |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A34-01 | 1.0 | [#a34-01](#a34-01) |
+| A34-02 | 1.0 | [#a34-02](#a34-02) |
+| A34-03 | 1.0 | [#a34-03](#a34-03) |
+
+<a id="a34-01"></a>
+
 ## A34-01 — Structured defect report drafts
 
 DEF-001 is reproducible with the TC-003 sequence against SRC-001; reset state before reproducing.
 
+<a id="a34-02"></a>
+
 ## A34-02 — Duplicate analysis and proposed classification
 
 Classify as notification lifecycle / state-reset defect. Proposed severity is HIGH, not an owner-approved priority.
+
+<a id="a34-03"></a>
 
 ## A34-03 — Triage notes, owner suggestions and next actions
 

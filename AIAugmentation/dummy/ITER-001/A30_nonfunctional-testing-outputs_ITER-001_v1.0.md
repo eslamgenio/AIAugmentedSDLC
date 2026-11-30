@@ -1,3 +1,18 @@
+---
+artifact_id: A30
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: execute-nonfunctional-tests
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A15, version: "1.0", path: A15_test-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A26, version: "1.0", path: A26_test-deployment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E03, version: "1.0", path: E03_engineering-and-governance-policies_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A30 — Nonfunctional Testing Outputs
 
 - **artifact_id:** A30
@@ -32,13 +47,27 @@
 | `limitations` | Functional results cannot establish latency, security or availability compliance |
 | `findings` | NFR-001: define scope and measurable targets before commissioning nonfunctional tests |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A30-01 | 1.0 | [#a30-01](#a30-01) |
+| A30-02 | 1.0 | [#a30-02](#a30-02) |
+| A30-03 | 1.0 | [#a30-03](#a30-03) |
+
+<a id="a30-01"></a>
+
 ## A30-01 — Measurements and comparison with quality targets
 
 No measurement-to-target comparison is possible; the baseline deliberately excludes performance.
 
+<a id="a30-02"></a>
+
 ## A30-02 — Run configuration, observations and limitations
 
 No workload or tool configuration was executed. Record NOT APPLICABLE to this baseline, not PASSED.
+
+<a id="a30-03"></a>
 
 ## A30-03 — Quality risks, findings and tuning recommendations
 
