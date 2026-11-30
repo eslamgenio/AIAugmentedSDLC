@@ -25,21 +25,38 @@ evidence_refs: []
 - **Scope:** [Included behavior, boundaries and exclusions]
 - **Output filename:** `A16_test-case-creation-outputs_{iteration_id}_v{artifact_version}.md`
 
-## Child artifacts
+## Child Artifact Register
 
-| Child ID | Version | Embedded anchor or relative path |
+| Child ID | Version | Location |
 | --- | --- | --- |
-| A16-01 | null | #a16-01 |
-| A16-02 | null | #a16-02 |
-| A16-03 | null | #a16-03 |
+| A16-01 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a16-01](#a16-01) |
+| A16-02 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a16-02](#a16-02) |
+| A16-03 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a16-03](#a16-03) |
 
-Replace each known version; an embedded child can use the parent version when that version is confirmed. Use a relative path for a separately stored versioned Markdown child and verify that it resolves. Keep unknown versions or paths explicitly null; do not invent them. For native evidence, retain its format and link its exact path/revision or checksum.
+> For a separate child, replace the embedded link with its exact path relative to this artifact. If its location is unverified, write `Unknown`. Do not infer child versions from filenames without evidence. Embedded entries point to the exact anchors below and inherit the explicit parent version. For native evidence, retain its format and link its exact path/revision or checksum.
 
 ## Source references
 
 | Source artifact / document | Exact filename or URI | Version / revision | Relevant section / evidence |
 | --- | --- | --- | --- |
 | [ID or source name] | [Resolvable reference] | [Version or identified snapshot] | [Section or evidence] |
+
+## Required content
+
+Keep these catalog fields identifiable. Values may reference a detailed child section or a native deliverable below instead of duplicating it. Repeat record rows as needed.
+
+| Field | Value or section reference |
+| --- | --- |
+| `test_ids` | [Each case `test_id` in [A16-01](#a16-01)] |
+| `req_ids` | [Per-case `req_ids` in [A16-01](#a16-01); scope accounting in [A16-03](#a16-03)] |
+| `ac_ids` | [Per-case `ac_ids` in [A16-01](#a16-01); Not supplied if absent] |
+| `suite_type` | [Per-case `suite_type` in [A16-01](#a16-01)] |
+| `preconditions` | [Per-case `preconditions` in [A16-01](#a16-01); summary in [A16-02](#a16-02)] |
+| `data` | [Per-case `data` in [A16-01](#a16-01); summary in [A16-02](#a16-02)] |
+| `steps` | [Per-case step tables in [A16-01](#a16-01)] |
+| `expected` | [Per-case `expected` and step results in [A16-01](#a16-01)] |
+| `questions` | [Questions in [A16-03](#a16-03), or None] |
+| `automation_candidates` | [Automation candidates in [A16-03](#a16-03)] |
 
 <a id="a16-01"></a>
 

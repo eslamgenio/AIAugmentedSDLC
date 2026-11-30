@@ -1,6 +1,6 @@
 ---
 artifact_id: A17
-schema_version: null
+schema_version: "1.0"
 artifact_version: null
 producer_or_owner: review-test-coverage
 iteration_id: null
@@ -31,6 +31,20 @@ evidence_refs: []
 | --- | --- | --- | --- |
 | [ID or source name] | [Resolvable reference] | [Version or identified snapshot] | [Section or evidence] |
 
+## Required content
+
+Keep these catalog fields identifiable. Values may reference a detailed child section or a native deliverable below instead of duplicating it. Repeat record rows as needed.
+
+| Field | Value or section reference |
+| --- | --- |
+| `candidate_ref` | [Candidate in Review basis and recommendation: exact A16 filename and version, or supplied test snapshot] |
+| `source_refs` | [Source references and `baseline_refs` above; exact requirement / acceptance criteria versions] |
+| `coverage_matrix` | [Traceability matrix in [A17-01](#a17-01)] |
+| `gaps` | [Gaps in [A17-02](#a17-02), or None] |
+| `duplicates` | [Duplicates in [A17-02](#a17-02), or None] |
+| `findings` | [Findings `F-###` in [A17-03](#a17-03), or None] |
+| `recommendation` | [READY / REVISE / BLOCKED in Review basis and recommendation] |
+
 ## Review basis and recommendation
 
 - **Candidate:** [Exact A16 filename and version, or supplied test snapshot]
@@ -43,13 +57,13 @@ READY requires adequate scope coverage without blocking design defects or unreso
 
 ## Child Artifact Register
 
-For an embedded child, substitute the actual parent `artifact_version` and use its section anchor. For a separate child, specify its actual version and exact relative file path. Mark unknown versions or locations explicitly; do not infer them.
-
 | Child ID | Version | Location |
 | --- | --- | --- |
-| A17-01 | [Parent version] | [Embedded section](#a17-01) |
-| A17-02 | [Parent version] | [Embedded section](#a17-02) |
-| A17-03 | [Parent version] | [Embedded section](#a17-03) |
+| A17-01 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a17-01](#a17-01) |
+| A17-02 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a17-02](#a17-02) |
+| A17-03 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a17-03](#a17-03) |
+
+> For a separate child, replace the embedded link with its exact path relative to this artifact. If its location is unverified, write `Unknown`. Do not infer child versions from filenames without evidence. Embedded entries point to the exact anchors below and inherit the explicit parent version.
 
 <a id="a17-01"></a>
 
@@ -71,13 +85,13 @@ These rows provide the catalog `links` records. FULL requires coverage of all ap
 
 | Gap ID | Requirement / criterion | Missing scenario | Impact | Finding reference |
 | --- | --- | --- | --- | --- |
-| [GAP-ID] | [Source ID and location] | [Uncovered behavior] | [Why it matters] | [Finding ID] |
+| [GAP-ID] | [Source ID and location] | [Uncovered behavior] | [Why it matters] | [F-###] |
 
 ### Duplicates
 
 | Duplicate group ID | Test IDs | Evidence of equivalent behavior | Distinct coverage to preserve | Finding reference |
 | --- | --- | --- | --- | --- |
-| [DUP-ID] | [Existing IDs] | [Matching setup, actions and outcomes] | [Differences or None] | [Finding ID] |
+| [DUP-ID] | [Existing IDs] | [Matching setup, actions and outcomes] | [Differences or None] | [F-###] |
 
 State None explicitly when no gaps or duplicates are found.
 
@@ -87,9 +101,9 @@ State None explicitly when no gaps or duplicates are found.
 
 ### Findings
 
-Repeat the block for each substantive finding. Preserve finding IDs on re-review.
+Repeat the block for each substantive finding. Number findings `F-###` (F-001, F-002, ...); keep each ID stable across re-reviews and never reuse a retired ID.
 
-#### [Finding ID] — [Title]
+#### [F-###] — [Title]
 
 - **Severity:** [BLOCKING / NONBLOCKING]
 - **Affected requirement / criterion IDs:** [IDs]
@@ -104,7 +118,7 @@ Repeat the block for each substantive finding. Preserve finding IDs on re-review
 
 | Finding ID | Required action | Owner | Dependency / question | Status |
 | --- | --- | --- | --- | --- |
-| [Finding ID] | [Action] | [Owner or Unassigned] | [Reference or None] | [Status] |
+| [F-###] | [Action] | [Owner or Unassigned] | [Reference or None] | [Status] |
 
 ### Verification of prior findings
 
@@ -112,7 +126,7 @@ Use on re-review; otherwise state Not applicable — initial review. Verify actu
 
 | Prior finding ID | Creator response | Inspected candidate / case / step | Verification result | Evidence / remaining action |
 | --- | --- | --- | --- | --- |
-| [Existing ID] | [Response] | [Exact reference] | [RESOLVED / UNRESOLVED / BLOCKED] | [Evidence] |
+| [F-###] | [Response] | [Exact reference] | [RESOLVED / UNRESOLVED / BLOCKED] | [Evidence] |
 
 These sections supply `gaps`, `duplicates`, `findings` and `revision_actions`. Report other findings even when the overall recommendation is BLOCKED.
 

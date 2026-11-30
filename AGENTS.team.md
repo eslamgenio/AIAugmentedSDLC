@@ -106,9 +106,13 @@ requests, authorization boundaries or the selected skill's fixed scope.
   unless another output location is explicitly requested.
 - Use the matching template for each canonical Markdown (`.md`) handoff.
   Keep the nine YAML front matter keys, stable sections and IDs, and exact
-  upstream artifact paths and versions. Pin a digest where the skill requires
-  one. Do not emit a parallel JSON artifact or manifest. Keep native evidence
+  upstream artifact paths and versions. Pin a digest (for example SHA-256)
+  for native evidence and inputs when one is available or the skill asks for
+  it. Do not emit a parallel JSON artifact or manifest. Keep native evidence
   in its original format and link to it.
+- In YAML front matter, `null` is allowed for unknown scalar metadata and
+  `[]` for no verified references, with the reason stated in the body,
+  unless the project context requires a value.
 - Match artifact iteration IDs and filenames to the iteration folder.
 - Preserve source files and previous artifact versions.
 - Save corrections as new versions in the same iteration folder.

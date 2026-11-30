@@ -25,15 +25,15 @@ evidence_refs: []
 - **Scope:** [Included behavior, boundaries and exclusions]
 - **Output filename:** `A15_test-planning-outputs_{iteration_id}_v{artifact_version}.md`
 
-## Child artifacts
+## Child Artifact Register
 
-| Child ID | Version | Embedded anchor or relative path |
+| Child ID | Version | Location |
 | --- | --- | --- |
-| A15-01 | null | #a15-01 |
-| A15-02 | null | #a15-02 |
-| A15-03 | null | #a15-03 |
+| A15-01 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a15-01](#a15-01) |
+| A15-02 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a15-02](#a15-02) |
+| A15-03 | [Parent artifact_version if embedded; exact child version if separate; otherwise Unknown] | [#a15-03](#a15-03) |
 
-Replace each known version; an embedded child can use the parent version when that version is confirmed. Use a relative path for a separately stored versioned Markdown child and verify that it resolves. Keep unknown versions or paths explicitly null; do not invent them. For native evidence, retain its format and link its exact path/revision or checksum.
+> For a separate child, replace the embedded link with its exact path relative to this artifact. If its location is unverified, write `Unknown`. Do not infer child versions from filenames without evidence. Embedded entries point to the exact anchors below and inherit the explicit parent version. For native evidence, retain its format and link its exact path/revision or checksum.
 
 ## Source references
 
@@ -79,7 +79,7 @@ Keep these catalog fields identifiable. Values may reference a detailed child se
 
 ## A15-03 — Entry, exit and suspension criteria
 
-[Provide the following: Entry, exit and suspension criteria. Use the required fields above; link their detailed values here instead of duplicating them.]
+[Provide the following: Entry, exit and suspension criteria. Use the required fields above; link their detailed values here instead of duplicating them. Give each criterion a stable ID, a measurable condition, its evidence source and current status (MET / NOT MET / PENDING) where known. Each execution exit criterion names the build or candidate whose results it applies to, or states that it applies to the candidate under assessment.]
 
 | Deliverable item | Content or native file reference | Supporting source / revision | Open issue / limitation |
 | --- | --- | --- | --- |
