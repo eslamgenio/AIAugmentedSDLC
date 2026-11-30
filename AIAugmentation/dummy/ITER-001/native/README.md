@@ -1,6 +1,6 @@
 # Component assets
 
-`monitor_SRC-001.py` retains notification eligibility across recovery; `monitor_SRC-002.py` resets it. SRC-001 and SRC-002 identify file snapshots, not Git commits. B001 and B002 are source ZIP packages; their hashes and provenance are in [build-records.json](build-records.json).
+`monitor_SRC-001.py` retains notification eligibility across recovery; `monitor_SRC-002.py` resets it. SRC-001 and SRC-002 identify code snapshots, not Git commits; they are a separate namespace from the `SRC-###` source-evidence IDs that requirements artifacts (A01–A03) assign, so cite them as code revisions (for example `code revision SRC-002`). `source_sha256` is the hash of the LF file in this folder; `archived_source_sha256` is the hash of the CRLF `monitor.py` inside the ZIP (same content after line-ending normalization). B001 and B002 are source ZIP packages; their hashes and provenance are in [build-records.json](build-records.json).
 
 From this directory, with Python installed:
 

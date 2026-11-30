@@ -1,3 +1,17 @@
+---
+artifact_id: A12
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: estimate-delivery
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A11, version: "1.0", path: A11_work-breakdown-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E04, version: "1.0", path: E04_delivery-planning-records_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A12 — Delivery Estimation Outputs
 
 - **artifact_id:** A12
@@ -28,13 +42,27 @@
 | `assumptions` | One engineer; local harness available; no network implementation |
 | `gaps` | At upper bound no contingency; review availability unconfirmed |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A12-01 | 1.0 | [#a12-01](#a12-01) |
+| A12-02 | 1.0 | [#a12-02](#a12-02) |
+| A12-03 | 1.0 | [#a12-03](#a12-03) |
+
+<a id="a12-01"></a>
+
 ## A12-01 — Effort estimates with ranges and rationale
 
 Total estimated engineering effort is 10–16 hours; use ranges until reviewed by the team.
 
+<a id="a12-02"></a>
+
 ## A12-02 — Capacity assessment and workload gaps
 
 Sixteen hours are available in E04, leaving 0–6 hours of headroom.
+
+<a id="a12-03"></a>
 
 ## A12-03 — Estimation assumptions and team review questions
 

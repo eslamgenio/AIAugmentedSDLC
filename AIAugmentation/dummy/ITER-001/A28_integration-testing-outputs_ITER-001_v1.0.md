@@ -1,3 +1,18 @@
+---
+artifact_id: A28
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: execute-integration-tests
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A09, version: "1.0", path: A09_system-component-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A26, version: "1.0", path: A26_test-deployment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A28 — Integration Testing Outputs
 
 - **artifact_id:** A28
@@ -30,13 +45,27 @@
 | `requests_responses` | No wire protocol or external response capture supplied |
 | `defect_candidates` | None identified from integration execution; execution absent |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A28-01 | 1.0 | [#a28-01](#a28-01) |
+| A28-02 | 1.0 | [#a28-02](#a28-02) |
+| A28-03 | 1.0 | [#a28-03](#a28-03) |
+
+<a id="a28-01"></a>
+
 ## A28-01 — Integration test results with environment details
 
 Integration scope needs an actual adapter/interface contract beyond the in-process component.
 
+<a id="a28-02"></a>
+
 ## A28-02 — Request, response and event evidence
 
 Component inputs and outputs exist in [native/B001_results.json](native/B001_results.json), but they are not network request/response evidence.
+
+<a id="a28-03"></a>
 
 ## A28-03 — Defect candidates linked to failing interactions
 

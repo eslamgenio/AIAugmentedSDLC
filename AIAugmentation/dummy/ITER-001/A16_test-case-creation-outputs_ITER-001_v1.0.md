@@ -1,3 +1,15 @@
+---
+artifact_id: A16
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: create-test-cases
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A16 — Test Case Creation Outputs
 
 - **artifact_id:** A16
@@ -14,6 +26,16 @@
 ## Source references
 
 [requirements.md](requirements.md), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.0.
+
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A16-01 | 1.0 | [#a16-01](#a16-01) |
+| A16-02 | 1.0 | [#a16-02](#a16-02) |
+| A16-03 | 1.0 | [#a16-03](#a16-03) |
+
+<a id="a16-01"></a>
 
 ## A16-01 — Requirement-linked test cases and scenarios
 
@@ -80,6 +102,8 @@ Each case starts independently. Reset DEVICE-A to ONLINE, consecutive misses zer
 
 **expected:** See TC-003 step 5 for the final outcome.
 
+<a id="a16-02"></a>
+
 ## A16-02 — Preconditions, data needs and expected results
 
 | Test ID | Setup / environment capabilities | Data / fixtures | Expected result reference |
@@ -87,6 +111,8 @@ Each case starts independently. Reset DEVICE-A to ONLINE, consecutive misses zer
 | TC-001 | Reset, ordered event injection, status and notification inspection | DEVICE-A; case-specific event sequence | TC-001 numbered steps in A16-01 |
 | TC-002 | Reset, ordered event injection, status and notification inspection | DEVICE-A; case-specific event sequence | TC-002 numbered steps in A16-01 |
 | TC-003 | Reset, ordered event injection, status and notification inspection | DEVICE-A; case-specific event sequence | TC-003 numbered steps in A16-01 |
+
+<a id="a16-03"></a>
 
 ## A16-03 — Coverage questions and automation candidates
 

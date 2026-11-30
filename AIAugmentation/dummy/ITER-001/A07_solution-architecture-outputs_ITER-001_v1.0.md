@@ -1,3 +1,19 @@
+---
+artifact_id: A07
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: design-solution-architecture
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A05, version: "1.0", path: A05_requirements-review-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A06, version: "1.0", path: A06_feasibility-assessment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A09, version: "1.0", path: A09_system-component-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E02, version: "1.0", path: E02_product-and-architecture-context_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A07 — Solution Architecture Outputs
 
 - **artifact_id:** A07
@@ -29,13 +45,27 @@
 | `decisions[{adr_id,rationale}]` | ADR-001: dictionary keyed by device ID prevents shared counters; ADR-002: incident eligibility resets on recovery |
 | `req_links` | REQ-001/002 monitor; REQ-003 log; REQ-004 keyed state |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A07-01 | 1.0 | [#a07-01](#a07-01) |
+| A07-02 | 1.0 | [#a07-02](#a07-02) |
+| A07-03 | 1.0 | [#a07-03](#a07-03) |
+
+<a id="a07-01"></a>
+
 ## A07-01 — Architecture diagrams and component responsibilities
 
 Event adapter → per-device monitor → notification log. Adapter supplies valid ordered events; monitor owns counts and status.
 
+<a id="a07-02"></a>
+
 ## A07-02 — Architecture decision records
 
 ADR-001 separates device state. ADR-002 requires recovery to re-enable the next incident notification. A09 is the logical interface source.
+
+<a id="a07-03"></a>
 
 ## A07-03 — Deployment view and requirement traceability
 

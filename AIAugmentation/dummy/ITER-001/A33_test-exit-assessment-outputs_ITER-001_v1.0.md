@@ -1,3 +1,20 @@
+---
+artifact_id: A33
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: assess-test-readiness
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A15, version: "1.0", path: A15_test-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A17, version: "1.0", path: A17_test-coverage-review-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A31, version: "1.0", path: A31_regression-testing-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A32, version: "1.0", path: A32_test-progress-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E09, version: "1.0", path: E09_human-decisions_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A33 — Test Exit Assessment Outputs
 
 - **artifact_id:** A33
@@ -31,13 +48,27 @@
 | `residual_risks` | Device isolation may be wrong without detection |
 | `recommendation` | NOT READY for test exit |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A33-01 | 1.0 | [#a33-01](#a33-01) |
+| A33-02 | 1.0 | [#a33-02](#a33-02) |
+| A33-03 | 1.0 | [#a33-03](#a33-03) |
+
+<a id="a33-01"></a>
+
 ## A33-01 — Criterion-by-criterion exit assessment
 
 The passing-case criterion is met for the existing selection, but the complete-coverage criterion is not.
 
+<a id="a33-02"></a>
+
 ## A33-02 — Unmet criteria and residual risk summary
 
 F-001 remains open and owner decisions are absent.
+
+<a id="a33-03"></a>
 
 ## A33-03 — Recommendation and evidence for the human gate
 

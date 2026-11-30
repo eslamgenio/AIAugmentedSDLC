@@ -1,3 +1,15 @@
+---
+artifact_id: E07
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: Environment and access owners
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # E07 — Environment and Access Records
 
 - **artifact_id:** E07

@@ -1,3 +1,19 @@
+---
+artifact_id: A10
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: review-solution-design
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A07, version: "1.0", path: A07_solution-architecture-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A08, version: "1.0", path: A08_user-experience-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A09, version: "1.0", path: A09_system-component-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E03, version: "1.0", path: E03_engineering-and-governance-policies_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A10 — Solution Design Review Outputs
 
 - **artifact_id:** A10
@@ -29,13 +45,27 @@
 | `mitigations` | Per-device dictionary; recovery reset; interleaved tests |
 | `unresolved_risks` | Environment and UI contracts not approved; no security execution evidence |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A10-01 | 1.0 | [#a10-01](#a10-01) |
+| A10-02 | 1.0 | [#a10-02](#a10-02) |
+| A10-03 | 1.0 | [#a10-03](#a10-03) |
+
+<a id="a10-01"></a>
+
 ## A10-01 — Design review findings with severity and rationale
 
 DR-001: verify recovery clears incident notification eligibility, as required by REQ-003.
 
+<a id="a10-02"></a>
+
 ## A10-02 — Threat assessment and mitigation actions
 
 Review device isolation as a design risk. Malformed events and authentication are outside the component baseline; do not invent a security pass.
+
+<a id="a10-03"></a>
 
 ## A10-03 — Design decision log and unresolved risks
 

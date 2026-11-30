@@ -1,3 +1,15 @@
+---
+artifact_id: E09
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: Named decision owners and reviewers
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # E09 — Human Decisions
 
 - **artifact_id:** E09

@@ -1,3 +1,17 @@
+---
+artifact_id: A24
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: build-application
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A20, version: "1.0", path: A20_feature-implementation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E05, version: "1.0", path: E05_repository-and-ci-evidence_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A24 — Application Build Outputs
 
 - **artifact_id:** A24
@@ -29,13 +43,27 @@
 | `dependency_manifest` | Python standard library; no third-party packages |
 | `provenance` | Source archive containing monitor.py from SRC-001; build metadata in [native/build-records.json](native/build-records.json) |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A24-01 | 1.0 | [#a24-01](#a24-01) |
+| A24-02 | 1.0 | [#a24-02](#a24-02) |
+| A24-03 | 1.0 | [#a24-03](#a24-03) |
+
+<a id="a24-01"></a>
+
 ## A24-01 — Versioned application package or container image
 
 B001.zip is a local source package for the test candidate, not a production-certified build.
 
+<a id="a24-02"></a>
+
 ## A24-02 — Build log and artifact checksums
 
 Verify the SHA-256 against [native/build-records.json](native/build-records.json) before consuming the package.
+
+<a id="a24-03"></a>
 
 ## A24-03 — Dependency manifest and build provenance
 

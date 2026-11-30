@@ -1,3 +1,15 @@
+---
+artifact_id: A05
+schema_version: "1.0"
+artifact_version: "1.1"
+producer_or_owner: review-requirements
+iteration_id: ITER-001
+created_at: null
+source_artifact_versions:
+  - {artifact_id: E09, version: "1.1", path: E09_human-decisions_ITER-001_v1.1.md}
+status: DRAFT
+evidence_refs: []
+---
 # A05 — Requirements Review Outputs
 
 - **artifact_id:** A05
@@ -24,6 +36,16 @@ This artifact embeds the complete DEVICE-CONNECTION-BASELINE v1.0. Requirement b
 | `actions` | Preserve source boundaries and include interleaved device coverage |
 | `stakeholder_decision_refs` | E09 v1.1, DEC-001, PENDING |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A05-01 | 1.1 | [#a05-01](#a05-01) |
+| A05-02 | 1.1 | [#a05-02](#a05-02) |
+| A05-03 | 1.1 | [#a05-03](#a05-03) |
+
+<a id="a05-01"></a>
+
 ## A05-01 — Requirements review findings and actions
 
 | Finding | Assessment | Disposition |
@@ -33,6 +55,8 @@ This artifact embeds the complete DEVICE-CONNECTION-BASELINE v1.0. Requirement b
 | RR-003 | Device state and notification independence are required. | Include interleaved device scenarios. |
 
 Review sign-off remains pending.
+
+<a id="a05-02"></a>
 
 ## A05-02 — Proposed baseline with revision history
 
@@ -97,6 +121,8 @@ Out of scope: device registration, unknown devices, malformed or duplicate event
 ### Input completeness
 
 There are no known unresolved behavior questions within the stated scope. If you identify a conflict or a missing rule needed for an expected result, record a question rather than inventing a rule. Do not treat an explicitly excluded feature as a mandatory coverage gap.
+
+<a id="a05-03"></a>
 
 ## A05-03 — Agreement record with pending decisions
 

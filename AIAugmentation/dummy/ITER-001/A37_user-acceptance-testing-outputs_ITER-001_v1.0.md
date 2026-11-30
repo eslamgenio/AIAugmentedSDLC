@@ -1,3 +1,19 @@
+---
+artifact_id: A37
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: support-uat
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A04, version: "1.0", path: A04_acceptance-criteria-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A33, version: "1.0", path: A33_test-exit-assessment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E09, version: "1.0", path: E09_human-decisions_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A37 — User Acceptance Testing Outputs
 
 - **artifact_id:** A37
@@ -32,13 +48,27 @@
 | `acceptance_refs` | None |
 | `pending_decisions` | Business acceptance and test exit PENDING |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A37-01 | 1.0 | [#a37-01](#a37-01) |
+| A37-02 | 1.0 | [#a37-02](#a37-02) |
+| A37-03 | 1.0 | [#a37-03](#a37-03) |
+
+<a id="a37-01"></a>
+
 ## A37-01 — UAT scenario pack and participant guidance
 
 UAT-001 follows DEVICE-A through loss, recovery and a new incident; compare observations with AC-005/008/010.
 
+<a id="a37-02"></a>
+
 ## A37-02 — User results, feedback and issue log
 
 No user results or feedback session has occurred. Do not reuse engineering case results as user acceptance.
+
+<a id="a37-03"></a>
 
 ## A37-03 — Acceptance evidence and pending business decisions
 

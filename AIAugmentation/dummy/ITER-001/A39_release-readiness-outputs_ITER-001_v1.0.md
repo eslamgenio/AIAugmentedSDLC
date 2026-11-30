@@ -1,3 +1,20 @@
+---
+artifact_id: A39
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: assess-release-readiness
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A33, version: "1.0", path: A33_test-exit-assessment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A38, version: "1.0", path: A38_test-summary-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E03, version: "1.0", path: E03_engineering-and-governance-policies_ITER-001_v1.0.md}
+  - {artifact_id: E09, version: "1.0", path: E09_human-decisions_ITER-001_v1.0.md}
+  - {artifact_id: E10, version: "1.0", path: E10_operational-readiness_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A39 — Release Readiness Outputs
 
 - **artifact_id:** A39
@@ -31,13 +48,27 @@
 | `exceptions` | None approved |
 | `recommendation` | NOT READY |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A39-01 | 1.0 | [#a39-01](#a39-01) |
+| A39-02 | 1.0 | [#a39-02](#a39-02) |
+| A39-03 | 1.0 | [#a39-03](#a39-03) |
+
+<a id="a39-01"></a>
+
 ## A39-01 — Evidence-linked release readiness assessment
 
 Every mandatory criterion has an explicit disposition; no missing report is treated as passing.
 
+<a id="a39-02"></a>
+
 ## A39-02 — Blockers, exceptions and unresolved risks
 
 RB-001–003 prevent an unconditional ready recommendation.
+
+<a id="a39-03"></a>
 
 ## A39-03 — Readiness recommendation for human review
 

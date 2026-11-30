@@ -1,3 +1,17 @@
+---
+artifact_id: A03
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: analyze-requirements
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A01, version: "1.0", path: A01_requirements-elicitation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A02, version: "1.0", path: A02_scope-definition-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A03 — Requirements Analysis Outputs
 
 - **artifact_id:** A03
@@ -25,13 +39,27 @@
 | `conflicts` | None identified in requirements.md v1.0 |
 | `clarification_status` | In-scope rules explicit; baseline approval pending |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A03-01 | 1.0 | [#a03-01](#a03-01) |
+| A03-02 | 1.0 | [#a03-02](#a03-02) |
+| A03-03 | 1.0 | [#a03-03](#a03-03) |
+
+<a id="a03-01"></a>
+
 ## A03-01 — Analyzed and prioritized requirements backlog
 
 All four requirements are required for the MVP; P1 does not authorize dropping independence tests.
 
+<a id="a03-02"></a>
+
 ## A03-02 — Conflict and clarification register
 
 No conflicting thresholds or recovery rules found. Preserve explicit scope exclusions.
+
+<a id="a03-03"></a>
 
 ## A03-03 — Priority rationale and dependency links
 

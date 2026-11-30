@@ -1,3 +1,18 @@
+---
+artifact_id: A41
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: prepare-release-decision
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A39, version: "1.0", path: A39_release-readiness-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A40, version: "1.0", path: A40_release-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E09, version: "1.0", path: E09_human-decisions_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A41 — Release Decision Outputs
 
 - **artifact_id:** A41
@@ -31,13 +46,27 @@
 | `decision_time` | Not recorded |
 | `pending_questions` | Who approves RC-002, and when will RB-001–003 be resolved? |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A41-01 | 1.0 | [#a41-01](#a41-01) |
+| A41-02 | 1.0 | [#a41-02](#a41-02) |
+| A41-03 | 1.0 | [#a41-03](#a41-03) |
+
+<a id="a41-01"></a>
+
 ## A41-01 — Release decision brief with linked evidence
 
 Decision brief recommends withholding deployment until blockers are resolved.
 
+<a id="a41-02"></a>
+
 ## A41-02 — Approval record template with pending questions
 
 Required approval record identifies candidate, approver, timestamp, conditions and scope; these are not yet supplied.
+
+<a id="a41-03"></a>
 
 ## A41-03 — Human decision and conditions record, when provided
 

@@ -1,3 +1,17 @@
+---
+artifact_id: A43
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: monitor-and-support
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: E08, version: "1.0", path: E08_operational-and-product-evidence_ITER-001_v1.0.md}
+  - {artifact_id: E10, version: "1.0", path: E10_operational-readiness_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A43 — Monitoring and Support Outputs
 
 - **artifact_id:** A43
@@ -30,13 +44,27 @@
 | `escalation` | Product backlog review, not incident escalation without evidence |
 | `maintenance` | Consider an incident-history proposal for ITER-002 |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A43-01 | 1.0 | [#a43-01](#a43-01) |
+| A43-02 | 1.0 | [#a43-02](#a43-02) |
+| A43-03 | 1.0 | [#a43-03](#a43-03) |
+
+<a id="a43-01"></a>
+
 ## A43-01 — Service health and incident assessment
 
 No outage or service-health conclusion can be drawn from a feature request.
 
+<a id="a43-02"></a>
+
 ## A43-02 — Support responses or runbook action records
 
 Suggested support response acknowledges the request and asks which incident details aid investigation; it has not been sent.
+
+<a id="a43-03"></a>
 
 ## A43-03 — Maintenance recommendations and escalation evidence
 

@@ -1,3 +1,18 @@
+---
+artifact_id: A13
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: map-dependencies
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A11, version: "1.0", path: A11_work-breakdown-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A12, version: "1.0", path: A12_delivery-estimation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E04, version: "1.0", path: E04_delivery-planning-records_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A13 — Dependency Mapping Outputs
 
 - **artifact_id:** A13
@@ -26,13 +41,27 @@
 | `blockers` | DEP-001: review owner not assigned; delivery lead to resolve by 2026-09-14 |
 | `sequencing` | W-001 → W-002 → W-003; no cycle |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A13-01 | 1.0 | [#a13-01](#a13-01) |
+| A13-02 | 1.0 | [#a13-02](#a13-02) |
+| A13-03 | 1.0 | [#a13-03](#a13-03) |
+
+<a id="a13-01"></a>
+
 ## A13-01 — Dependency register with owners and needed dates
 
 Both dependencies are finish-to-start for the proposed plan; dates are planning targets.
 
+<a id="a13-02"></a>
+
 ## A13-02 — Dependency diagram and sequencing constraints
 
 Sequence W-001, W-002, W-003 with design review before closure.
+
+<a id="a13-03"></a>
 
 ## A13-03 — Blocker list and coordination actions
 

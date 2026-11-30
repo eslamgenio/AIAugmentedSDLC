@@ -1,3 +1,15 @@
+---
+artifact_id: E08
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: Observability, support and research systems
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # E08 — Operational and Product Evidence
 
 - **artifact_id:** E08

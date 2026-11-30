@@ -1,3 +1,15 @@
+---
+artifact_id: A04
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: define-acceptance-criteria
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A04 — Acceptance Criteria Outputs
 
 - **artifact_id:** A04
@@ -39,6 +51,16 @@
 | AC-012 | REQ-004 | State and history specified in AC-012 | Process the source-defined event sequence | Events for one device do not change another device's status or miss count. |
 | AC-013 | REQ-004 | State and history specified in AC-013 | Process the source-defined event sequence | Notifications for one device do not suppress notifications for another device's offline incident. |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A04-01 | 1.0 | [#a04-01](#a04-01) |
+| A04-02 | 1.0 | [#a04-02](#a04-02) |
+| A04-03 | 1.0 | [#a04-03](#a04-03) |
+
+<a id="a04-01"></a>
+
 ## A04-01 — Requirement-linked acceptance criteria
 
 The source statements below are preserved verbatim. Their IDs remain authoritative for the generated test cases.
@@ -59,6 +81,8 @@ The source statements below are preserved verbatim. Their IDs remain authoritati
 | REQ-004 | AC-012 | Events for one device do not change another device's status or miss count. |
 | REQ-004 | AC-013 | Notifications for one device do not suppress notifications for another device's offline incident. |
 
+<a id="a04-02"></a>
+
 ## A04-02 — Given/When/Then scenarios where useful
 
 - Given an ONLINE device with two consecutive misses, when HEARTBEAT_MISSED is processed, then it becomes OFFLINE and one notification identifies that device. Links: AC-002, AC-008.
@@ -66,6 +90,8 @@ The source statements below are preserved verbatim. Their IDs remain authoritati
 - Given devices A and B, when an event for A is processed, then B's state and miss count are unchanged. Link: AC-012.
 
 These examples illustrate the criteria; they do not replace full test design.
+
+<a id="a04-03"></a>
 
 ## A04-03 — Unresolved examples and boundary questions
 

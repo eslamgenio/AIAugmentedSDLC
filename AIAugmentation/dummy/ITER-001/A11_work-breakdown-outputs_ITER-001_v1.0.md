@@ -1,3 +1,18 @@
+---
+artifact_id: A11
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: decompose-work
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A03, version: "1.0", path: A03_requirements-analysis-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A04, version: "1.0", path: A04_acceptance-criteria-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A09, version: "1.0", path: A09_system-component-design-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A11 — Work Breakdown Outputs
 
 - **artifact_id:** A11
@@ -25,13 +40,27 @@
 | `items[{work_id,req_ids,ac_ids,tasks,dependencies,done_criteria}]` | W-001: REQ-001/002, AC-001–007, implement keyed status/reset, no dependency, done when transitions pass; W-002: REQ-003, AC-008–011, implement notification lifecycle, depends W-001, done when incidents notify exactly once; W-003: REQ-004, AC-012/013, validate isolation, depends W-001/002, done when interleaved tests pass |
 | `estimates_pending` | See A12 estimates; team agreement pending |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A11-01 | 1.0 | [#a11-01](#a11-01) |
+| A11-02 | 1.0 | [#a11-02](#a11-02) |
+| A11-03 | 1.0 | [#a11-03](#a11-03) |
+
+<a id="a11-01"></a>
+
 ## A11-01 — Epics, stories and actionable task breakdown
 
 W-001 builds state handling; W-002 notification lifecycle; W-003 proves device isolation.
 
+<a id="a11-02"></a>
+
 ## A11-02 — Requirement-to-work-item links
 
 Each work item links to its requirement and criteria in the Required content record.
+
+<a id="a11-03"></a>
 
 ## A11-03 — Dependencies and completion criteria per item
 

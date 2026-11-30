@@ -1,3 +1,19 @@
+---
+artifact_id: A32
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: report-test-progress
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A29, version: "1.0", path: A29_functional-testing-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A31, version: "1.0", path: A31_regression-testing-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A17, version: "1.0", path: A17_test-coverage-review-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A34, version: "1.0", path: A34_defect-triage-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A32 — Test Progress Outputs
 
 - **artifact_id:** A32
@@ -31,13 +47,27 @@
 | `blockers` | F-001 missing coverage; approval and static checks pending |
 | `forecast` | Complete independence design and review before exit assessment |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A32-01 | 1.0 | [#a32-01](#a32-01) |
+| A32-02 | 1.0 | [#a32-02](#a32-02) |
+| A32-03 | 1.0 | [#a32-03](#a32-03) |
+
+<a id="a32-01"></a>
+
 ## A32-01 — Test progress report with defined status counts
 
 Six case executions occurred across two builds; this is three unique case IDs, not six distinct cases.
 
+<a id="a32-02"></a>
+
 ## A32-02 — Coverage, defect and blocker summary
 
 Report AC-012/013 as uncovered and keep DEF-001 closure distinct from its retest outcome.
+
+<a id="a32-03"></a>
 
 ## A32-03 — Forecast risks and recommended next actions
 

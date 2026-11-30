@@ -1,3 +1,18 @@
+---
+artifact_id: A27
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: execute-smoke-tests
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A26, version: "1.0", path: A26_test-deployment-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E06, version: "1.0", path: E06_test-and-defect-baselines_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A27 — Smoke Testing Outputs
 
 - **artifact_id:** A27
@@ -30,13 +45,27 @@
 | `failure_evidence` | None for the selected smoke case |
 | `recommendation` | Continue diagnosis of functional failure in TC-003; no release recommendation |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A27-01 | 1.0 | [#a27-01](#a27-01) |
+| A27-02 | 1.0 | [#a27-02](#a27-02) |
+| A27-03 | 1.0 | [#a27-03](#a27-03) |
+
+<a id="a27-01"></a>
+
 ## A27-01 — Smoke test results with build and environment IDs
 
 TC-001 is the critical threshold/notification smoke subset and passes on B001.
 
+<a id="a27-02"></a>
+
 ## A27-02 — Evidence for critical path failures
 
 The smoke result covers one device and one incident; it is not the whole suite.
+
+<a id="a27-03"></a>
 
 ## A27-03 — Escalation or deeper-testing recommendation
 

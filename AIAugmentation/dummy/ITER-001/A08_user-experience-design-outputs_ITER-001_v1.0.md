@@ -1,3 +1,17 @@
+---
+artifact_id: A08
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: design-user-experience
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: A05, version: "1.0", path: A05_requirements-review-outputs_ITER-001_v1.0.md}
+  - {artifact_id: E02, version: "1.0", path: E02_product-and-architecture-context_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A08 — User Experience Design Outputs
 
 - **artifact_id:** A08
@@ -28,13 +42,27 @@
 | `accessibility_checks` | Not assessed; no interactive UI supplied |
 | `questions` | UX-Q01: should a future dashboard show incident history? Product owner; future scope only |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A08-01 | 1.0 | [#a08-01](#a08-01) |
+| A08-02 | 1.0 | [#a08-02](#a08-02) |
+| A08-03 | 1.0 | [#a08-03](#a08-03) |
+
+<a id="a08-01"></a>
+
 ## A08-01 — User journeys and interaction flows
 
 Operator identifies DEVICE-A as OFFLINE and consults its notification record; recovery restores ONLINE.
 
+<a id="a08-02"></a>
+
 ## A08-02 — Wireframes or prototype specifications
 
 Proposed read-only layout: Device ID / Connection status / Notification history. This is a discussion sketch, not an accepted UI contract.
+
+<a id="a08-03"></a>
 
 ## A08-03 — Usability review questions and UI state definitions
 

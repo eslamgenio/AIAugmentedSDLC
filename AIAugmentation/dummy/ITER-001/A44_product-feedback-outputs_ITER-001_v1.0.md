@@ -1,3 +1,17 @@
+---
+artifact_id: A44
+schema_version: "1.0"
+artifact_version: "1.0"
+producer_or_owner: analyze-product-feedback
+iteration_id: ITER-001
+created_at: 2026-09-13
+source_artifact_versions:
+  - {artifact_id: E08, version: "1.0", path: E08_operational-and-product-evidence_ITER-001_v1.0.md}
+  - {artifact_id: A43, version: "1.0", path: A43_monitoring-and-support-outputs_ITER-001_v1.0.md}
+  - {artifact_id: requirements, version: "1.0", path: requirements.md}
+status: DRAFT
+evidence_refs: []
+---
 # A44 — Product Feedback Outputs
 
 - **artifact_id:** A44
@@ -29,13 +43,27 @@
 | `questions` | Retention period, fields, access and owner agreement undecided |
 | `next_iteration_id` | ITER-002 |
 
+## Child Artifact Register
+
+| Child ID | Version | Location |
+| --- | --- | --- |
+| A44-01 | 1.0 | [#a44-01](#a44-01) |
+| A44-02 | 1.0 | [#a44-02](#a44-02) |
+| A44-03 | 1.0 | [#a44-03](#a44-03) |
+
+<a id="a44-01"></a>
+
 ## A44-01 — Feedback themes linked to supporting evidence
 
 One supplied support record supports a theme, not a measured prevalence claim.
 
+<a id="a44-02"></a>
+
 ## A44-02 — Improvement proposals and value/risk rationale
 
 PROP-001 may reduce investigation effort but has no quantified benefit estimate.
+
+<a id="a44-03"></a>
 
 ## A44-03 — Draft next-iteration requirements and open questions
 
