@@ -7,6 +7,7 @@ iteration_id: ITER-001
 created_at: 2026-09-13
 source_artifact_versions:
   - {artifact_id: A05, version: "1.1", path: A05_requirements-review-outputs_ITER-001_v1.1.md}
+  - {artifact_id: A03, version: "1.0", path: A03_requirements-analysis-outputs_ITER-001_v1.0.md}
 status: DRAFT
 evidence_refs: []
 ---
@@ -26,6 +27,8 @@ evidence_refs: []
 ## Source references
 
 [A05-02 baseline](A05_requirements-review-outputs_ITER-001_v1.1.md#a05-02), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.1.
+
+- [A03 — Requirements Analysis Outputs](A03_requirements-analysis-outputs_ITER-001_v1.0.md), artifact version 1.0.
 
 ## Required content
 
@@ -107,3 +110,4 @@ Draft input for test design/review. Scope and source versions are explicit. Huma
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial record for this iteration. |
 | 1.1 | Updated baseline references to self-contained A05 v1.1; content, IDs and pending decisions preserved. |
+| 1.1 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |

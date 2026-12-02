@@ -7,6 +7,8 @@ iteration_id: ITER-001
 created_at: 2026-09-13
 source_artifact_versions:
   - {artifact_id: requirements, version: "1.0", path: requirements.md}
+  - {artifact_id: A05, version: "1.1", path: A05_requirements-review-outputs_ITER-001_v1.1.md}
+  - {artifact_id: A04, version: "1.1", path: A04_acceptance-criteria-outputs_ITER-001_v1.1.md}
 status: DRAFT
 evidence_refs: []
 ---
@@ -26,6 +28,9 @@ evidence_refs: []
 ## Source references
 
 [requirements.md](requirements.md), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.0.
+
+- [A05 — Requirements Review Outputs](A05_requirements-review-outputs_ITER-001_v1.1.md), artifact version 1.1. Same baseline behavior (version 1.0) and IDs as requirements.md v1.0.
+- [A04 — Acceptance Criteria Outputs](A04_acceptance-criteria-outputs_ITER-001_v1.1.md), artifact version 1.1. Same baseline behavior (version 1.0) and IDs as requirements.md v1.0.
 
 ## Child Artifact Register
 
@@ -141,3 +146,4 @@ Case IDs are unique and expected results are specified. This candidate is incomp
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial candidate. |
+| 1.0 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |

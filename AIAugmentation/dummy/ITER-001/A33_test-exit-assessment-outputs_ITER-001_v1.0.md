@@ -6,7 +6,7 @@ producer_or_owner: assess-test-readiness
 iteration_id: ITER-001
 created_at: 2026-09-13
 source_artifact_versions:
-  - {artifact_id: A15, version: "1.0", path: A15_test-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A15, version: "1.1", path: A15_test-planning-outputs_ITER-001_v1.1.md}
   - {artifact_id: A17, version: "1.0", path: A17_test-coverage-review-outputs_ITER-001_v1.0.md}
   - {artifact_id: A31, version: "1.0", path: A31_regression-testing-outputs_ITER-001_v1.0.md}
   - {artifact_id: A32, version: "1.0", path: A32_test-progress-outputs_ITER-001_v1.0.md}
@@ -31,7 +31,7 @@ evidence_refs: []
 ## Source references
 
 - [requirements.md](requirements.md), feature version 1.0.
-- [A15 — Test Planning Outputs](A15_test-planning-outputs_ITER-001_v1.0.md), artifact version 1.0.
+- [A15 — Test Planning Outputs](A15_test-planning-outputs_ITER-001_v1.1.md), artifact version 1.1. Same exit criteria as v1.0.
 - [A17 — Test Coverage Review Outputs](A17_test-coverage-review-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [A31 — Regression Testing Outputs](A31_regression-testing-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [A32 — Test Progress Outputs](A32_test-progress-outputs_ITER-001_v1.0.md), artifact version 1.0.
@@ -89,3 +89,4 @@ Use the recorded statuses and evidence above. Missing checks, reviews, owner agr
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial record for this iteration. |
+| 1.0 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |

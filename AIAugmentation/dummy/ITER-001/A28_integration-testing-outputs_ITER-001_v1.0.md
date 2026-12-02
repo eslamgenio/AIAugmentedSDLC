@@ -10,6 +10,7 @@ source_artifact_versions:
   - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
   - {artifact_id: A26, version: "1.0", path: A26_test-deployment-outputs_ITER-001_v1.0.md}
   - {artifact_id: requirements, version: "1.0", path: requirements.md}
+  - {artifact_id: A17, version: "1.0", path: A17_test-coverage-review-outputs_ITER-001_v1.0.md}
 status: DRAFT
 evidence_refs: []
 ---
@@ -32,6 +33,7 @@ evidence_refs: []
 - [A09 — System Component Design Outputs](A09_system-component-design-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [A16 — Test Case Creation Outputs](A16_test-case-creation-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [A26 — Test Deployment Outputs](A26_test-deployment-outputs_ITER-001_v1.0.md), artifact version 1.0.
+- [A17 — Test Coverage Review Outputs](A17_test-coverage-review-outputs_ITER-001_v1.0.md), artifact version 1.0. Coverage review status REVISE (F-001).
 
 ## Required content
 
@@ -86,3 +88,4 @@ Use the recorded statuses and evidence above. Missing checks, reviews, owner agr
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial record for this iteration. |
+| 1.0 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |

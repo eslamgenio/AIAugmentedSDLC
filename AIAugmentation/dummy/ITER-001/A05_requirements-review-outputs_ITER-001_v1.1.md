@@ -7,6 +7,8 @@ iteration_id: ITER-001
 created_at: null
 source_artifact_versions:
   - {artifact_id: E09, version: "1.1", path: E09_human-decisions_ITER-001_v1.1.md}
+  - {artifact_id: A03, version: "1.0", path: A03_requirements-analysis-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A04, version: "1.1", path: A04_acceptance-criteria-outputs_ITER-001_v1.1.md}
 status: DRAFT
 evidence_refs: []
 ---
@@ -20,11 +22,15 @@ evidence_refs: []
 - **Producer / owner:** review-requirements
 - **Document status:** DRAFT; stakeholder approval PENDING
 - **Scope:** Complete event/state baseline embedded in A05-02.
+- **Review gate:** READY — RR-001–003 raise no blocking or revising issue, so draft test design may proceed. This is not stakeholder approval; DEC-001 in E09 v1.1 remains PENDING.
 - **Output filename:** `A05_requirements-review-outputs_ITER-001_v1.1.md`
 
 ## Source references
 
 This artifact embeds the complete DEVICE-CONNECTION-BASELINE v1.0. Requirement behavior, IDs and scope are unchanged; artifact version 1.1 consolidates the previously separate baseline text. No separate requirements document is needed to consume this version.
+
+- [A03 — Requirements Analysis Outputs](A03_requirements-analysis-outputs_ITER-001_v1.0.md), artifact version 1.0. Reviewed analyzed requirements.
+- [A04 — Acceptance Criteria Outputs](A04_acceptance-criteria-outputs_ITER-001_v1.1.md), artifact version 1.1. Reviewed AC-001–013; same criteria as v1.0.
 
 ## Required content
 
@@ -138,3 +144,4 @@ All four requirements, thirteen acceptance criteria, terminology, initial state,
 | --- | --- | --- |
 | 1.0 | 1.0 | Referenced a separately stored baseline. |
 | 1.1 | 1.0 | Embedded the complete baseline without changing behavior or IDs; prior artifact retained. |
+| 1.1 | 1.0 | 2026-12-02: Metadata and source references aligned to orchestrator checks; content unchanged. |

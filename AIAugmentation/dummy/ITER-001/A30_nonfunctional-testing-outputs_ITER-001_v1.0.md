@@ -6,7 +6,7 @@ producer_or_owner: execute-nonfunctional-tests
 iteration_id: ITER-001
 created_at: 2026-09-13
 source_artifact_versions:
-  - {artifact_id: A15, version: "1.0", path: A15_test-planning-outputs_ITER-001_v1.0.md}
+  - {artifact_id: A15, version: "1.1", path: A15_test-planning-outputs_ITER-001_v1.1.md}
   - {artifact_id: A26, version: "1.0", path: A26_test-deployment-outputs_ITER-001_v1.0.md}
   - {artifact_id: E03, version: "1.0", path: E03_engineering-and-governance-policies_ITER-001_v1.0.md}
   - {artifact_id: requirements, version: "1.0", path: requirements.md}
@@ -29,7 +29,7 @@ evidence_refs: []
 ## Source references
 
 - [requirements.md](requirements.md), feature version 1.0.
-- [A15 — Test Planning Outputs](A15_test-planning-outputs_ITER-001_v1.0.md), artifact version 1.0.
+- [A15 — Test Planning Outputs](A15_test-planning-outputs_ITER-001_v1.1.md), artifact version 1.1. Same plan content as v1.0.
 - [A26 — Test Deployment Outputs](A26_test-deployment-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [E03 — Engineering and Governance Policies](E03_engineering-and-governance-policies_ITER-001_v1.0.md), artifact version 1.0.
 
@@ -88,3 +88,4 @@ Use the recorded statuses and evidence above. Missing checks, reviews, owner agr
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial record for this iteration. |
+| 1.0 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |
