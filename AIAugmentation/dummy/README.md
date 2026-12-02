@@ -17,13 +17,15 @@ The [native assets guide](ITER-001/native/README.md) explains the source snapsho
 
 ## Self-contained test-creation inputs
 
-Use **A04, A05, A06, A09, A15, E01, E06 and E09 at v1.1** for a fresh creation test. A05-02 contains all four requirements and thirteen acceptance criteria, including the context and exclusions. These eight files have no dependency on a separately named requirements document. Keep the creator skill and A16 template alongside them.
+Use **A04, A05, A06, A09, A15, E01, E06 and E09 at v1.1** for a fresh creation test. A05-02 contains all four requirements and thirteen acceptance criteria, including the context and exclusions. These eight files have no dependency on a separately named requirements document. A04 and A05 v1.1 record A03 v1.0 as provenance, but test creation does not need it. Keep the creator skill and A16 template alongside them.
 
 ```text
 Use $create-test-cases with AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md.
 ```
 
-Earlier v1.0 inputs are preserved. The prepared A16/A17 v1.0 snapshots still record their historical sources; the baseline behavior and IDs are unchanged, so identify A05 v1.1 explicitly when using it for a new review. A05's artifact version changed to 1.1 while its baseline behavior version remains 1.0.
+Earlier v1.0 inputs are preserved. The v1.1 files change references only, not content, so the prepared downstream artifacts (A16, A17, A29, A30, A32 and A33) record the latest A04, A05 and A15 versions as their sources. The workflow orchestrator then sees none of them as stale. The baseline behavior and IDs are unchanged. A05's artifact version changed to 1.1 while its baseline behavior version remains 1.0.
+
+For the [workflow orchestrator](../../.agents/skills/orchestrate-sdlc-workflow/SKILL.md), every prepared A01–A05, A15–A19 and A28–A33 artifact passes the output checks. Each one records its required inputs, has the required sections and, for gates, states an explicit value. A05 v1.1 records the review gate as READY: this is not stakeholder approval, and E09 remains PENDING. A17 v1.0 is REVISE because of F-001, and A33 is NOT READY.
 
 ## Test a skill
 

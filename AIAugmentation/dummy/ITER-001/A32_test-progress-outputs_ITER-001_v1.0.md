@@ -11,6 +11,7 @@ source_artifact_versions:
   - {artifact_id: A17, version: "1.0", path: A17_test-coverage-review-outputs_ITER-001_v1.0.md}
   - {artifact_id: A34, version: "1.0", path: A34_defect-triage-outputs_ITER-001_v1.0.md}
   - {artifact_id: requirements, version: "1.0", path: requirements.md}
+  - {artifact_id: A15, version: "1.1", path: A15_test-planning-outputs_ITER-001_v1.1.md}
 status: DRAFT
 evidence_refs: []
 ---
@@ -34,6 +35,7 @@ evidence_refs: []
 - [A31 — Regression Testing Outputs](A31_regression-testing-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [A17 — Test Coverage Review Outputs](A17_test-coverage-review-outputs_ITER-001_v1.0.md), artifact version 1.0.
 - [A34 — Defect Triage Outputs](A34_defect-triage-outputs_ITER-001_v1.0.md), artifact version 1.0.
+- [A15 — Test Planning Outputs](A15_test-planning-outputs_ITER-001_v1.1.md), artifact version 1.1. Planned scope and criteria.
 
 ## Required content
 
@@ -88,3 +90,4 @@ Use the recorded statuses and evidence above. Missing checks, reviews, owner agr
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial record for this iteration. |
+| 1.0 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |

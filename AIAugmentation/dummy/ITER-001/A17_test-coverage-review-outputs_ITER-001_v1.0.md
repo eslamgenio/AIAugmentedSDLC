@@ -8,6 +8,8 @@ created_at: 2026-09-13
 source_artifact_versions:
   - {artifact_id: A16, version: "1.0", path: A16_test-case-creation-outputs_ITER-001_v1.0.md}
   - {artifact_id: requirements, version: "1.0", path: requirements.md}
+  - {artifact_id: A05, version: "1.1", path: A05_requirements-review-outputs_ITER-001_v1.1.md}
+  - {artifact_id: A04, version: "1.1", path: A04_acceptance-criteria-outputs_ITER-001_v1.1.md}
 status: DRAFT
 evidence_refs: []
 ---
@@ -28,10 +30,13 @@ evidence_refs: []
 
 [requirements.md](requirements.md), feature version 1.0. Supporting inputs in this folder share iteration ITER-001 and artifact version 1.0.
 
+- [A05 — Requirements Review Outputs](A05_requirements-review-outputs_ITER-001_v1.1.md), artifact version 1.1. Same baseline behavior (version 1.0) and IDs as requirements.md v1.0.
+- [A04 — Acceptance Criteria Outputs](A04_acceptance-criteria-outputs_ITER-001_v1.1.md), artifact version 1.1. Same baseline behavior (version 1.0) and IDs as requirements.md v1.0.
+
 ## Review basis and recommendation
 
 - **Candidate:** [A16_test-case-creation-outputs_ITER-001_v1.0.md](A16_test-case-creation-outputs_ITER-001_v1.0.md), v1.0.
-- **baseline_refs:** requirements.md v1.0 and A04 v1.0; A05 baseline v1.0.
+- **baseline_refs:** requirements.md v1.0, A04 v1.1 and A05 v1.1 (baseline behavior version 1.0).
 - **Recommendation:** REVISE.
 - **Rationale:** Multi-device independence has no coverage.
 - **Limitations:** Review of the supplied candidate design. Human approval remains pending; no application execution assessed.
@@ -112,3 +117,4 @@ All thirteen criteria are accounted for, including the two uncovered ones. Pass 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial review for the v1.0 candidate. |
+| 1.0 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |
