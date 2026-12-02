@@ -109,5 +109,5 @@ Draft input for test design/review. Scope and source versions are explicit. Huma
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-09-13 | Initial record for this iteration. |
-| 1.1 | Updated baseline references to self-contained A05 v1.1; content, IDs and pending decisions preserved. |
+| 1.1 | 2026-09-13 | Updated baseline references to self-contained A05 v1.1; content, IDs and pending decisions preserved. |
 | 1.1 | 2026-12-02 | Metadata and source references aligned to orchestrator checks; content unchanged. |

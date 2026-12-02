@@ -182,6 +182,8 @@ The tag must include `.agents/skills/`, `AIAugmentation/templates/`,
 `AIAugmentation/workflows/`, `AIAugmentation/README.md`, `AGENTS.team.md` and
 `AIAugmentation/min_user_guide.md`. No separate ZIP asset is needed.
 Treat published tags as fixed; publish a new version for subsequent changes.
+When a skill's named inputs or output change, update its `contract.yaml` in the
+same change and rerun the workflow checks; see the [workflows guide](workflows/README.md).
 
 For a first installation, copy the installed `AGENTS.team.md` to `AGENTS.md`
 if none exists; otherwise merge the relevant instructions into the existing
@@ -236,7 +238,7 @@ the supplied inputs.
 | [report-test-progress](../.agents/skills/report-test-progress/SKILL.md) | Execution records (A27–A31, A36), plan, defects, coverage and milestones | **A32:** reconciled planned/executed and status counts per build, coverage, defects, blockers and forecast |
 | [assess-test-readiness](../.agents/skills/assess-test-readiness/SKILL.md) | A15 exit criteria, execution, coverage, defect and progress evidence, recorded decisions | **A33:** criterion-by-criterion exit assessment, gaps, residual risks and a READY / NOT READY recommendation for the human gate |
 
-User guides: [Elicit requirements](../.agents/skills/elicit-requirements/README.md) · [Define scope](../.agents/skills/define-scope/README.md) · [Analyze requirements](../.agents/skills/analyze-requirements/README.md) · [Define acceptance criteria](../.agents/skills/define-acceptance-criteria/README.md) · [Review requirements](../.agents/skills/review-requirements/README.md) · [Plan testing](../.agents/skills/plan-testing/README.md) · [Create test cases](../.agents/skills/create-test-cases/README.md) · [Review test coverage](../.agents/skills/review-test-coverage/README.md) · [Prepare test resources](../.agents/skills/prepare-test-resources/README.md) · [Build test automation](../.agents/skills/build-test-automation/README.md) · [Execute integration tests](../.agents/skills/execute-integration-tests/README.md) · [Execute functional tests](../.agents/skills/execute-functional-tests/README.md) · [Execute non-functional tests](../.agents/skills/execute-nonfunctional-tests/README.md) · [Execute regression tests](../.agents/skills/execute-regression-tests/README.md) · [Report test progress](../.agents/skills/report-test-progress/README.md) · [Assess test readiness](../.agents/skills/assess-test-readiness/README.md). Each guide explains inputs, prompts, outputs, statuses and revision handling.
+User guides: [Elicit requirements](../.agents/skills/elicit-requirements/README.md) · [Define scope](../.agents/skills/define-scope/README.md) · [Analyze requirements](../.agents/skills/analyze-requirements/README.md) · [Define acceptance criteria](../.agents/skills/define-acceptance-criteria/README.md) · [Review requirements](../.agents/skills/review-requirements/README.md) · [Plan testing](../.agents/skills/plan-testing/README.md) · [Create test cases](../.agents/skills/create-test-cases/README.md) · [Review test coverage](../.agents/skills/review-test-coverage/README.md) · [Prepare test resources](../.agents/skills/prepare-test-resources/README.md) · [Build test automation](../.agents/skills/build-test-automation/README.md) · [Execute integration tests](../.agents/skills/execute-integration-tests/README.md) · [Execute functional tests](../.agents/skills/execute-functional-tests/README.md) · [Execute non-functional tests](../.agents/skills/execute-nonfunctional-tests/README.md) · [Execute regression tests](../.agents/skills/execute-regression-tests/README.md) · [Report test progress](../.agents/skills/report-test-progress/README.md) · [Assess test readiness](../.agents/skills/assess-test-readiness/README.md) · [Orchestrate an SDLC workflow](../.agents/skills/orchestrate-sdlc-workflow/README.md). Each guide explains inputs, prompts, outputs, statuses and revision handling.
 
 Example requests (run from your project root; replace bracketed placeholders):
 
@@ -262,6 +264,10 @@ Use $execute-functional-tests with [A16 file] on build [build ID] in [environmen
 Use $report-test-progress for [reporting period] with [execution records or folder].
 
 Use $assess-test-readiness for candidate [candidate or build ID] with [A15 file] and [evidence folder].
+
+Use $orchestrate-sdlc-workflow for [iteration]. Stop at each human checkpoint.
+
+Use $orchestrate-sdlc-workflow with AIAugmentation/workflows/test-preparation.yaml for [iteration], one step at a time.
 ```
 
 Supply your own requirements and acceptance criteria using existing filenames
@@ -281,7 +287,7 @@ The documents preserve the catalog's A15–A19 and A28–A33 names and child IDs
 
 ### Optional project-specific guides
 
-The skills are project-agnostic. A project may add supplemental instructions under [project_guides](project_guides/README.md) using `<skill-name>-guide.md`. For example, `AIAugmentation/project_guides/create-test-cases-guide.md` is loaded by `create-test-cases` when present. No guide is required for the generic workflow.
+The skills are project-agnostic. A project may add supplemental instructions under [project_guides](project_guides/README.md) using `<skill-name>-guide.md`. For example, `AIAugmentation/project_guides/create-test-cases-guide.md` is loaded by `create-test-cases` when present. The orchestrator reads `orchestrate-sdlc-workflow-guide.md` the same way, for a default workflow, iteration or run mode. No guide is required for the generic workflow.
 
 ## Run a workflow
 
