@@ -1,0 +1,21 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: build-test-automation
+produces:
+  id: A19
+  filename: A19_test-automation-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Preparation
+  template: AIAugmentation/templates/A19_test-automation-outputs.md
+requires:
+  - { id: A16, need: required, use: "Selected cases and automation candidates" }
+  - { id: A17, need: required, use: "Coverage review status" }
+  - { id: A18, need: optional, use: "Test datasets and environment setup" }
+  - { id: A15, need: optional, use: "Test plan" }
+  - { id: A09, need: optional, use: "Components and interfaces under test" }
+  - { id: E05, need: optional, use: "Repository revision and CI conventions" }
+gate: null
+needs_from_user:
+  - name: validation_commands
+    prompt: "Should automation validation be run? If so, with which commands? Otherwise checks stay NOT VALIDATED."

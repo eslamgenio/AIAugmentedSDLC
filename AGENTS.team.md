@@ -45,6 +45,9 @@ requests, authorization boundaries or the selected skill's fixed scope.
 - Follow the skill matching the requested activity.
 - Stay within the requested scope. Do not automatically start another
   activity, correction loop, test execution or external publication.
+  Exception: when the user explicitly asks to run a workflow with
+  `orchestrate-sdlc-workflow`, continue through that workflow's listed
+  steps up to the next human checkpoint, following that skill's rules.
 - Do not modify reusable skills or templates as a side effect of using
   them. Report improvement suggestions separately unless maintenance
   is explicitly requested.

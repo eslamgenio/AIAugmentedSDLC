@@ -1,0 +1,24 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: review-requirements
+produces:
+  id: A05
+  filename: A05_requirements-review-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Requirements
+  template: AIAugmentation/templates/A05_requirements-review-outputs.md
+requires:
+  - { id: A03, need: required, use: "Analyzed requirements" }
+  - { id: A04, need: required, use: "Acceptance criteria" }
+  - { id: A02, need: optional, use: "Scope baseline" }
+  - { id: E01, need: optional, use: "Business context" }
+  - { id: E03, need: optional, use: "Policies" }
+  - { id: E04, need: optional, use: "Delivery planning records" }
+  - { id: E09, need: optional, use: "Human decisions and approvals" }
+gate:
+  sets: "Requirements review recommendation"
+  pass: [READY]
+  hold: [REVISE, BLOCKED]
+  human_approval: E09
+needs_from_user: []

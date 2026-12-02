@@ -100,6 +100,12 @@ try {
         $files += @(Get-ChildItem -LiteralPath $skill.FullName -Recurse -File -Force)
     }
     $files += @(Get-ChildItem -LiteralPath (Join-Path $stage 'AIAugmentation/templates') -Recurse -File -Force)
+    # Shared workflow definitions for orchestrate-sdlc-workflow. Older releases have none.
+    $workflowsRoot = Join-Path $stage 'AIAugmentation/workflows'
+    if (Test-Path -LiteralPath $workflowsRoot -PathType Container) {
+        Assert-RegularPath -Path $workflowsRoot -Root $stage
+        $files += @(Get-ChildItem -LiteralPath $workflowsRoot -Recurse -File -Force)
+    }
     $files += Get-Item -LiteralPath (Join-Path $stage 'AIAugmentation/README.md')
     # Keep the team instruction template separate from the project's AGENTS.md.
     $files += Get-Item -LiteralPath (Join-Path $stage 'AGENTS.team.md')

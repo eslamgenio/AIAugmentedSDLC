@@ -1,0 +1,18 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: elicit-requirements
+produces:
+  id: A01
+  filename: A01_requirements-elicitation-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Requirements
+  template: AIAugmentation/templates/A01_requirements-elicitation-outputs.md
+requires:
+  - { id: E01, need: optional, use: "Business brief and goals" }
+  - { id: A44, need: optional, use: "Earlier product feedback, when relevant" }
+gate: null
+needs_from_user:
+  - name: source_material
+    prompt: "Which stakeholder notes, brief or interview should be elicited?"
+    unless_present: E01

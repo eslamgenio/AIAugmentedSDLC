@@ -1,0 +1,23 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: create-test-cases
+produces:
+  id: A16
+  filename: A16_test-case-creation-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Preparation
+  template: AIAugmentation/templates/A16_test-case-creation-outputs.md
+requires:
+  - { id: A05, need: required, use: "Requirements baseline" }
+  - { id: A04, need: required, use: "Acceptance criteria" }
+  - { id: A15, need: optional, use: "Test plan" }
+  - { id: E09, need: optional, use: "Human decisions" }
+  - { id: A06, need: optional, use: "Risk register" }
+  - { id: A09, need: optional, use: "Design specifications" }
+  - { id: E06, need: optional, use: "Test template and baselines" }
+  - { id: E01, need: optional, use: "Domain context" }
+  - { id: A17, need: optional, use: "Coverage findings, for revisions" }
+# A05 may be replaced by requirements the user supplies directly (see SKILL.md).
+gate: null
+needs_from_user: []

@@ -1,0 +1,23 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: review-test-coverage
+produces:
+  id: A17
+  filename: A17_test-coverage-review-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Preparation
+  template: AIAugmentation/templates/A17_test-coverage-review-outputs.md
+requires:
+  - { id: A16, need: required, use: "Candidate test cases" }
+  - { id: A05, need: required, use: "Requirements baseline" }
+  - { id: A04, need: required, use: "Acceptance criteria" }
+  - { id: A06, need: optional, use: "Risk register" }
+  - { id: E06, need: optional, use: "Coverage rules and review checklist" }
+# A05 may be replaced by requirements the user supplies directly (see SKILL.md).
+gate:
+  sets: "Coverage review recommendation"
+  pass: [READY]
+  hold: [REVISE, BLOCKED]
+  human_approval: null
+needs_from_user: []

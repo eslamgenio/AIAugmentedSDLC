@@ -89,6 +89,7 @@ Assert ((Snapshot) -eq $before) 'custom iteration reinstall changed project'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/skill-kit-version.txt') -Raw).Trim() -eq 'v1.0.0') 'initial version'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'README.md') -Raw) -eq 'previous README') 'root README was overwritten'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/min_user_guide.md') -Raw) -eq 'quick start v1') 'quick start not installed'
+Assert (-not (Test-Path -LiteralPath (Join-Path $target 'AIAugmentation/workflows'))) 'workflows folder created for a release without workflows'
 Write-File $source 'AIAugmentation/README.md' 'guide v2'
 Write-File $source 'AIAugmentation/min_user_guide.md' 'quick start v2'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/project_guides/README.md') -Raw) -eq 'guide instructions v1') 'guide README missing'
@@ -98,6 +99,7 @@ Write-File $source 'AIAugmentation/project_guides/review-test-coverage-guide.md'
 Write-File $source 'AIAugmentation/project_guides/new-feature-guide.md' 'new guide'
 Write-File $source '.agents/skills/create-test-cases/SKILL.md' 'creator v2'
 Write-File $source '.agents/skills/new-feature/SKILL.md' 'new feature'
+Write-File $source 'AIAugmentation/workflows/sample-workflow.yaml' 'workflow v2'
 Invoke-FixtureGit @('add', '.')
 Invoke-FixtureGit @('-c', 'user.name=Updater Test', '-c', 'user.email=updater@example.invalid', 'commit', '--quiet', '-m', 'fixture v2')
 Invoke-FixtureGit @('-c', 'user.name=Updater Test', '-c', 'user.email=updater@example.invalid', 'tag', '-a', 'v1.1.0', '-m', 'release v2', '--cleanup=verbatim')
@@ -105,6 +107,7 @@ Invoke-FixtureGit @('-c', 'user.name=Updater Test', '-c', 'user.email=updater@ex
 Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/skill-kit-version.txt') -Raw).Trim() -eq 'v1.1.0') 'upgrade version'
 Assert ((Get-Content -LiteralPath (Join-Path $target '.agents/skills/create-test-cases/SKILL.md') -Raw) -eq 'creator v2') 'skill was not updated'
 Assert (Test-Path -LiteralPath (Join-Path $target '.agents/skills/new-feature/SKILL.md')) 'new skill missing'
+Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/workflows/sample-workflow.yaml') -Raw) -eq 'workflow v2') 'workflow not installed'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'README.md') -Raw) -eq 'previous README') 'root README was overwritten on upgrade'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/README.md') -Raw) -eq 'guide v2') 'merged guide not upgraded'
 Assert ((Get-Content -LiteralPath (Join-Path $target 'AIAugmentation/min_user_guide.md') -Raw) -eq 'quick start v2') 'quick start not upgraded'

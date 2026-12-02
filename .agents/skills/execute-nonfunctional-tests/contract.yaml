@@ -1,0 +1,28 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: execute-nonfunctional-tests
+produces:
+  id: A30
+  filename: A30_nonfunctional-testing-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Execution
+  template: AIAugmentation/templates/A30_nonfunctional-testing-outputs.md
+requires:
+  - { id: A15, need: required, use: "Non-functional scope and targets" }
+  - { id: A06, need: optional, use: "Risks" }
+  - { id: E03, need: optional, use: "Policies and thresholds" }
+  - { id: E06, need: optional, use: "Workloads and baselines" }
+  - { id: A18, need: optional, use: "Test resources" }
+  - { id: A26, need: optional, use: "Deployed build identity" }
+  - { id: E05, need: optional, use: "Repository and CI evidence" }
+  - { id: E07, need: optional, use: "Environment records" }
+  - { id: E08, need: optional, use: "Operational evidence" }
+gate: null
+needs_from_user:
+  - name: build_id
+    prompt: "Which build or release candidate is under test?"
+  - name: environment
+    prompt: "Which environment are you authorized to test?"
+  - name: commands_or_recorded_run
+    prompt: "Which commands should be run, or which completed run should be recorded?"

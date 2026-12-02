@@ -1,0 +1,16 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: analyze-requirements
+produces:
+  id: A03
+  filename: A03_requirements-analysis-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Requirements
+  template: AIAugmentation/templates/A03_requirements-analysis-outputs.md
+requires:
+  - { id: A01, need: required, use: "Elicitation brief" }
+  - { id: A02, need: required, use: "Scope baseline" }
+  - { id: E09, need: optional, use: "Human decisions" }
+gate: null
+needs_from_user: []
