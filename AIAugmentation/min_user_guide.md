@@ -53,6 +53,12 @@ requirements and acceptance criteria. The skills themselves need no Python setup
    to assess each A15 exit criterion for a candidate build and produce A33 with a
    READY or NOT READY recommendation. The human test owner makes the exit decision.
 
+**Or run the steps as a workflow.** Instead of starting each skill yourself, use the
+[workflow orchestrator](../.agents/skills/orchestrate-sdlc-workflow/README.md):
+`Use $orchestrate-sdlc-workflow for ITER-001.` It runs steps 3–10 in order from a
+[workflow file](workflows/README.md), checks each artifact before moving on and stops
+at every human checkpoint, missing input or gate on hold.
+
 Use the matching [Markdown templates](templates/README.md) for handoffs.
 The resource and automation skills never use real personal data or change
 application code. The execution skills run tests only when asked and never deploy,

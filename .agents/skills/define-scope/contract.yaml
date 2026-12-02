@@ -1,0 +1,18 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: define-scope
+produces:
+  id: A02
+  filename: A02_scope-definition-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Requirements
+  template: AIAugmentation/templates/A02_scope-definition-outputs.md
+requires:
+  - { id: A01, need: required, use: "Elicited needs and candidate requirements" }
+  - { id: E01, need: optional, use: "Business context" }
+  - { id: E02, need: optional, use: "Product and architecture boundaries" }
+  - { id: E03, need: optional, use: "Policies and constraints" }
+  - { id: E04, need: optional, use: "Delivery planning records" }
+gate: null
+needs_from_user: []

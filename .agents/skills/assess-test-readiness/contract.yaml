@@ -1,0 +1,33 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: assess-test-readiness
+produces:
+  id: A33
+  filename: A33_test-exit-assessment-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Execution
+  template: AIAugmentation/templates/A33_test-exit-assessment-outputs.md
+requires:
+  - { id: A15, need: required, use: "Exit criteria" }
+  - { id: E09, need: optional, use: "Decisions and waivers" }
+  - { id: A17, need: optional, use: "Coverage review" }
+  - { id: A27, need: optional, use: "Smoke results" }
+  - { id: A28, need: optional, use: "Integration results" }
+  - { id: A29, need: optional, use: "Functional results" }
+  - { id: A30, need: optional, use: "Non-functional results" }
+  - { id: A31, need: optional, use: "Regression results" }
+  - { id: A36, need: optional, use: "Defect retest results" }
+  - { id: A34, need: optional, use: "Defect triage" }
+  - { id: E06, need: optional, use: "Defect baselines" }
+  - { id: A06, need: optional, use: "Risks" }
+  - { id: A32, need: optional, use: "Progress report" }
+requires_any_of: [A27, A28, A29, A30, A31, A36]   # at least one execution record
+gate:
+  sets: "Test-exit recommendation"
+  pass: [READY]
+  hold: [NOT READY]
+  human_approval: E09
+needs_from_user:
+  - name: candidate_build
+    prompt: "Which candidate build should be assessed?"

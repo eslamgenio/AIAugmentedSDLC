@@ -1,0 +1,13 @@
+# Requirements phase only: produce a reviewed baseline (A01-A05).
+workflow_version: 1
+name: requirements-only
+description: Elicit, scope, analyze, define acceptance criteria and review (A01-A05).
+steps:
+  - { skill: elicit-requirements }
+  - { skill: define-scope }
+  - { skill: analyze-requirements }
+  - { skill: define-acceptance-criteria }
+  - { skill: review-requirements, checkpoint: human }          # A05 gate and E09 agreement
+rework:
+  - { after: review-requirements, when: "A05 recommendation is REVISE", go_to: define-acceptance-criteria }
+  - { after: review-requirements, when: "A05 recommendation is BLOCKED", go_to: stop }

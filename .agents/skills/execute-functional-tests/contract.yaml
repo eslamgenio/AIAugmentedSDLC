@@ -1,0 +1,26 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: execute-functional-tests
+produces:
+  id: A29
+  filename: A29_functional-testing-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Execution
+  template: AIAugmentation/templates/A29_functional-testing-outputs.md
+requires:
+  - { id: A16, need: required, use: "Designed cases and expected results" }
+  - { id: A17, need: required, use: "Coverage review status" }
+  - { id: A04, need: required, use: "Acceptance criteria" }
+  - { id: A15, need: optional, use: "Test plan" }
+  - { id: A18, need: optional, use: "Test resources" }
+  - { id: A26, need: optional, use: "Deployed build identity" }
+  - { id: E07, need: optional, use: "Environment records" }
+gate: null
+needs_from_user:
+  - name: build_id
+    prompt: "Which build or release candidate is under test?"
+  - name: environment
+    prompt: "Which environment are you authorized to test?"
+  - name: commands_or_recorded_run
+    prompt: "Which commands should be run, or which completed run should be recorded?"

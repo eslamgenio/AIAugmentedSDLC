@@ -16,7 +16,8 @@ The intended flow is:
 
 **Requirements → Design → Development → Testing → Release → Maintenance**
 
-This is the target, not a fully implemented or automatically orchestrated workflow.
+This is the target, not a fully implemented workflow. The implemented skills can be
+run in sequence with the [workflow orchestrator](#run-a-workflow).
 
 ## Why use Dev Skill Kit?
 
@@ -40,9 +41,10 @@ These skills capture, analyze and review requirements, plan testing, design and 
 prepare test data, environments and automation, execute or record tests, report progress,
 and assess readiness against exit criteria.
 The execution skills run tests only when asked, against an identified build and
-environment; none of the skills deploys, fixes defects or grants approval. Skills for
-other lifecycle activities and automated orchestration are not yet implemented. Human
-owners retain test-exit and release decisions.
+environment; none of the skills deploys, fixes defects or grants approval. The
+[workflow orchestrator](#run-a-workflow) can run them in sequence, stopping at every human
+checkpoint. Skills for other lifecycle activities and a deterministic workflow runner are
+not yet implemented. Human owners retain test-exit and release decisions.
 
 An optional, separately supplied workbook describes **45 proposed skills** and
 **48 activity or decision-gate associations** in the wider framework.
@@ -59,6 +61,7 @@ rather than inventing expected behavior.
 - [Install or update the kit](#install-or-update-the-kit)
 - [Configure project context](#complete-the-project-context)
 - [Use the sixteen skills](#use-the-sixteen-skills)
+- [Run a workflow](#run-a-workflow)
 - [Customize individual skills with project guides](project_guides/README.md)
 - [Artifact templates](templates/README.md)
 - [Artifact storage and handoffs](#artifact-folders-and-handoffs)
@@ -73,7 +76,7 @@ For manual installation:
 
 1. Copy the kit's skill folders into your project's `.agents/skills/` and
    its reusable resources into `AIAugmentation/`, retaining the relative
-   paths. Include this README, `min_user_guide.md`, `templates/` and `project_guides/`. Merge
+   paths. Include this README, `min_user_guide.md`, `templates/`, `workflows/` and `project_guides/`. Merge
    with existing directories and review file conflicts rather than
    replacing existing project files.
 2. Copy the kit's root `AGENTS.team.md` into the project root and complete
@@ -99,6 +102,7 @@ your-project/
     ├── README.md              # Kit overview, setup and usage
     ├── min_user_guide.md       # Kit quick start
     ├── templates/             # Reusable artifact templates
+    ├── workflows/             # Workflow definitions for the orchestrator
     ├── project_guides/        # Missing released guides added; existing files kept
     └── skill-kit-version.txt  # Installed release tag
 ```
@@ -127,7 +131,7 @@ validates the tag but does not change project files or directories. Use `-Projec
 to select a different existing project directory.
 
 The updater copies all released skill packages under `.agents/skills/`,
-the reusable `AIAugmentation/templates/`, `AIAugmentation/README.md`,
+the reusable `AIAugmentation/templates/` and `AIAugmentation/workflows/`, `AIAugmentation/README.md`,
 `AIAugmentation/min_user_guide.md`, and the root `AGENTS.team.md` instruction
 template. Both kit guides are overwritten on updates. The project root
 `README.md` is preserved, including when installing older releases.
@@ -174,7 +178,7 @@ and folder creation succeed.
 For kit maintainers: commit the intended kit files and publish a version tag
 (for example, `v1.3.0`) with release notes describing changes and any removals.
 The tag must include `.agents/skills/`, `AIAugmentation/templates/`,
-`AIAugmentation/README.md`, `AGENTS.team.md` and
+`AIAugmentation/workflows/`, `AIAugmentation/README.md`, `AGENTS.team.md` and
 `AIAugmentation/min_user_guide.md`. No separate ZIP asset is needed.
 Treat published tags as fixed; publish a new version for subsequent changes.
 
@@ -277,6 +281,39 @@ The documents preserve the catalog's A15–A19 and A28–A33 names and child IDs
 ### Optional project-specific guides
 
 The skills are project-agnostic. A project may add supplemental instructions under [project_guides](project_guides/README.md) using `<skill-name>-guide.md`. For example, `AIAugmentation/project_guides/create-test-cases-guide.md` is loaded by `create-test-cases` when present. No guide is required for the generic workflow.
+
+## Run a workflow
+
+The [orchestrate-sdlc-workflow](../.agents/skills/orchestrate-sdlc-workflow/README.md)
+skill runs the skills above in sequence for one iteration. It follows a workflow file
+from [`AIAugmentation/workflows/`](workflows/README.md), runs one skill at a time and
+verifies each artifact (canonical filename, the nine front matter keys, matching
+versions and recorded inputs) before moving on.
+
+```text
+Use $orchestrate-sdlc-workflow for ITER-001.
+
+Use $orchestrate-sdlc-workflow with AIAugmentation/workflows/test-preparation.yaml for ITER-001, one step at a time.
+```
+
+| Workflow | Steps |
+| --- | --- |
+| `requirements-to-readiness` (default) | A01–A05, A15–A19, A28–A33 |
+| `requirements-only` | A01–A05 |
+| `test-preparation` | A15–A19, from an existing requirements baseline |
+
+The next step is always computed from the artifacts on disk rather than from memory,
+so a skipped or out-of-order step shows up as incomplete instead of being missed, and a
+new version of an earlier artifact makes later ones stale. The orchestrator stops at human checkpoints (after A05, A15, A17 and A33
+by default), at a REVISE, BLOCKED or NOT READY gate, at a missing required input, and
+whenever it needs a build, environment, commands or another decision only you can
+make. Each step is recorded in `workflow-run_{workflow}_{iteration_id}.md` in the
+iteration folder. Confirming a checkpoint lets the run continue; it is not recorded
+approval.
+
+Each skill declares what it requires and produces in a `contract.yaml` beside its
+`SKILL.md`. The [workflows guide](workflows/README.md) describes both formats and how
+to write your own workflow.
 
 ## Artifact folders and handoffs
 

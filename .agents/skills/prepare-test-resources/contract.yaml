@@ -1,0 +1,21 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: prepare-test-resources
+produces:
+  id: A18
+  filename: A18_test-resources-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Preparation
+  template: AIAugmentation/templates/A18_test-resources-outputs.md
+requires:
+  - { id: A16, need: required, use: "Designed cases with data and setup needs" }
+  - { id: A15, need: optional, use: "Test plan" }
+  - { id: E02, need: optional, use: "Product and architecture context" }
+  - { id: E03, need: optional, use: "Data-handling and governance rules" }
+  - { id: E07, need: optional, use: "Environment identity and access" }
+gate: null
+needs_from_user:
+  - name: environment
+    prompt: "Which environment should resources be prepared for? Setup runs only if you ask."
+    unless_present: E07

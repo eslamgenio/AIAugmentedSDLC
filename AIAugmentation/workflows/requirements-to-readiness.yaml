@@ -1,0 +1,29 @@
+# Default end-to-end workflow for the sixteen implemented skills.
+# Order and checkpoints live here. Inputs and outputs come from each skill's
+# .agents/skills/<skill>/contract.yaml, so the two never disagree.
+workflow_version: 1
+name: requirements-to-readiness
+description: Requirements through test-exit assessment (A01-A05, A15-A19, A28-A33).
+steps:
+  - { skill: elicit-requirements }
+  - { skill: define-scope }
+  - { skill: analyze-requirements }
+  - { skill: define-acceptance-criteria }
+  - { skill: review-requirements, checkpoint: human }          # A05 gate and E09 agreement
+  - { skill: plan-testing, checkpoint: human }                 # test owner confirms the plan
+  - { skill: create-test-cases }
+  - { skill: review-test-coverage, checkpoint: human }         # A17 gate
+  - { skill: prepare-test-resources }
+  - { skill: build-test-automation }
+  - { skill: execute-integration-tests, optional: true }
+  - { skill: execute-functional-tests }
+  - { skill: execute-nonfunctional-tests, optional: true }
+  - { skill: execute-regression-tests, optional: true }
+  - { skill: report-test-progress }
+  - { skill: assess-test-readiness, checkpoint: human }        # human test-exit decision
+rework:
+  - { after: review-requirements, when: "A05 recommendation is REVISE", go_to: define-acceptance-criteria }
+  - { after: review-requirements, when: "A05 recommendation is BLOCKED", go_to: stop }
+  - { after: review-test-coverage, when: "A17 recommendation is REVISE", go_to: create-test-cases }
+  - { after: review-test-coverage, when: "A17 recommendation is BLOCKED", go_to: stop }
+  - { after: assess-test-readiness, when: "A33 recommendation is NOT READY", go_to: stop }

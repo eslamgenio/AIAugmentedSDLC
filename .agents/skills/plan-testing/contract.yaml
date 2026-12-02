@@ -1,0 +1,26 @@
+# Machine-readable contract for this skill. Read by orchestrate-sdlc-workflow
+# and by future runners. SKILL.md remains the authority on how the skill works;
+# this file only declares what it needs and what it produces.
+contract_version: 1
+skill: plan-testing
+produces:
+  id: A15
+  filename: A15_test-planning-outputs_{iteration_id}_v{artifact_version}.md
+  phase_folder: Test Preparation
+  template: AIAugmentation/templates/A15_test-planning-outputs.md
+requires:
+  - { id: A05, need: required, use: "Reviewed requirements baseline and review gate" }
+  - { id: A04, need: required, use: "Acceptance criteria" }
+  - { id: A02, need: optional, use: "Scope boundaries" }
+  - { id: E09, need: optional, use: "Human agreement" }
+  - { id: A06, need: optional, use: "Risk register" }
+  - { id: A09, need: optional, use: "Design and interfaces" }
+  - { id: A14, need: optional, use: "Iteration plan" }
+  - { id: E04, need: optional, use: "Delivery planning records" }
+  - { id: E06, need: optional, use: "Test and defect baselines" }
+  - { id: E03, need: optional, use: "Test policies" }
+  - { id: E07, need: optional, use: "Environment records" }
+  - { id: E01, need: optional, use: "Business context" }
+# A05 may be replaced by requirements the user supplies directly (see SKILL.md).
+gate: null
+needs_from_user: []

@@ -1,0 +1,14 @@
+# Test preparation from an existing requirements baseline (A15-A19).
+# Starts mid-flow: A04 and A05, or requirements the user supplies, must already exist.
+workflow_version: 1
+name: test-preparation
+description: Plan testing, design and review cases, prepare resources and automation (A15-A19).
+steps:
+  - { skill: plan-testing, checkpoint: human }                 # test owner confirms the plan
+  - { skill: create-test-cases }
+  - { skill: review-test-coverage, checkpoint: human }         # A17 gate
+  - { skill: prepare-test-resources }
+  - { skill: build-test-automation }
+rework:
+  - { after: review-test-coverage, when: "A17 recommendation is REVISE", go_to: create-test-cases }
+  - { after: review-test-coverage, when: "A17 recommendation is BLOCKED", go_to: stop }
