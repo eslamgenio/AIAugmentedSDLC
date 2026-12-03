@@ -39,11 +39,11 @@ Read and follow .agents/skills/review-requirements/SKILL.md with [pinned revisio
 
 ## Project-specific conventions
 
-For activity-specific review priorities, finding categories and output conventions, use the optional `AIAugmentation/project_guides/review-requirements-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
+For activity-specific review priorities, finding categories and output conventions, use the optional `AI/AI-SDLC/AIAugmentation/project_guides/review-requirements-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
 
 ## What you receive
 
-Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A05_requirements-review-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A05 folder.
+Without a configured layout, the output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A05_requirements-review-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A05 folder.
 
 | Section | Contents |
 | --- | --- |
@@ -61,7 +61,7 @@ The overall gate is the worst status in the requested scope:
 
 Findings are `OPEN`, `CLOSED` or `UNVERIFIED`. Criteria marked "Proposed — not approved" are reviewed like any other, but approval still requires E09 evidence: READY does not approve a proposed baseline, and it does not mean the implementation or its tests passed.
 
-The project uses the [A05 template](../../../AIAugmentation/templates/A05_requirements-review-outputs.md) and the [review format](references/review-format.md).
+The project uses the [A05 template](../../../AI/AI-SDLC/AIAugmentation/templates/A05_requirements-review-outputs.md) and the [review format](references/review-format.md).
 
 ## Verify closure and hand off
 

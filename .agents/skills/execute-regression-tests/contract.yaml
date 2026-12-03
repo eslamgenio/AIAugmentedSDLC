@@ -7,7 +7,7 @@ produces:
   id: A31
   filename: A31_regression-testing-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Execution
-  template: AIAugmentation/templates/A31_regression-testing-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A31_regression-testing-outputs.md
 requires:
   - { id: A16, need: required, use: "Existing designed cases" }
   - { id: A17, need: optional, use: "Coverage review status" }

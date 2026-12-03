@@ -7,7 +7,7 @@ produces:
   id: A30
   filename: A30_nonfunctional-testing-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Execution
-  template: AIAugmentation/templates/A30_nonfunctional-testing-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A30_nonfunctional-testing-outputs.md
 requires:
   - { id: A15, need: required, use: "Non-functional scope and targets" }
   - { id: A06, need: optional, use: "Risks" }

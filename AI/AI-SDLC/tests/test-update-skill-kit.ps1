@@ -136,9 +136,72 @@ Assert $failed 'missing tag did not fail'
 Assert ((Snapshot) -eq $before) 'missing tag changed project'
 Invoke-FixtureGit @('rm', '--quiet', 'AGENTS.team.md')
 Invoke-FixtureGit @('-c', 'user.name=Updater Test', '-c', 'user.email=updater@example.invalid', 'commit', '--quiet', '-m', 'incomplete fixture')
-Invoke-FixtureGit @('tag', 'v2.0.0')
+Invoke-FixtureGit @('tag', 'v1.9.0')
 $failed = $false
-try { & $updater -Version v2.0.0 -Repository $source -ProjectPath $target -IterationId ITER-INCOMPLETE } catch { $failed = $true }
+try { & $updater -Version v1.9.0 -Repository $source -ProjectPath $target -IterationId ITER-INCOMPLETE } catch { $failed = $true }
 Assert $failed 'incomplete release did not fail'
 Assert ((Snapshot) -eq $before) 'incomplete release changed project'
-Write-Output "PASS: preview, default/custom iteration folders, invalid names, directory conflicts, install, upgrade, new skill, preservation, reinstall, legacy layout, missing tag and incomplete release. Fixtures: $sandbox"
+# v2.0.0 layout: the kit moves under AI/AI-SDLC/ while skills stay in .agents/skills/.
+[IO.Directory]::CreateDirectory((Join-Path $source 'AI/AI-SDLC')) | Out-Null
+Invoke-FixtureGit @('mv', 'AIAugmentation', 'AI/AI-SDLC/AIAugmentation')
+Invoke-FixtureGit @('mv', 'min_user_guide.md', 'AI/AI-SDLC/AIAugmentation/min_user_guide.md')
+Write-File $source 'AI/AI-SDLC/AGENTS.team.md' 'shared instructions v3'
+Write-File $source 'AI/AI-SDLC/AIAugmentation/README.md' 'guide v3'
+Write-File $source 'AI/AI-SDLC/AIAugmentation/project_guides/review-test-coverage-guide.md' 'starter guide v3'
+Write-File $source '.agents/skills/create-test-cases/SKILL.md' 'creator v3'
+Invoke-FixtureGit @('add', '.')
+Invoke-FixtureGit @('-c', 'user.name=Updater Test', '-c', 'user.email=updater@example.invalid', 'commit', '--quiet', '-m', 'AI/AI-SDLC layout fixture')
+Invoke-FixtureGit @('tag', 'v2.0.0')
+$new = 'AI/AI-SDLC/AIAugmentation'
+# A v1.x project must not get a second, split kit without an explicit migration.
+$failed = $false
+try { & $updater -Version v2.0.0 -Repository $source -ProjectPath $target } catch { $failed = $true }
+Assert $failed 'v2 install beside a v1.x root kit did not stop'
+Assert ((Snapshot) -eq $before) 'unmigrated v2 install changed project'
+& $updater -Version v2.0.0 -Repository $source -ProjectPath $target -MigrateLayout -WhatIf
+Assert ((Snapshot) -eq $before) 'MigrateLayout WhatIf changed project'
+& $updater -Version v2.0.0 -Repository $source -ProjectPath $target -MigrateLayout
+Assert (-not (Test-Path -LiteralPath (Join-Path $target 'AIAugmentation'))) 'root AIAugmentation not moved'
+Assert (-not (Test-Path -LiteralPath (Join-Path $target 'AGENTS.team.md'))) 'root AGENTS.team.md not moved'
+Assert ((Get-Content -LiteralPath (Join-Path $target 'AI/AI-SDLC/AGENTS.team.md') -Raw) -eq 'shared instructions v3') 'team template not installed in new layout'
+Assert ((Get-Content -LiteralPath (Join-Path $target "$new/README.md") -Raw) -eq 'guide v3') 'kit guide not installed in new layout'
+Assert ((Get-Content -LiteralPath (Join-Path $target "$new/min_user_guide.md") -Raw) -eq 'quick start v2') 'quick start not installed in new layout'
+Assert ((Get-Content -LiteralPath (Join-Path $target "$new/skill-kit-version.txt") -Raw).Trim() -eq 'v2.0.0') 'new-layout version'
+Assert ((Get-Content -LiteralPath (Join-Path $target "$new/artifacts/ITER-001/Requirements/requirements.md") -Raw) -eq 'existing requirements') 'artifacts not migrated'
+Assert (@(Get-ChildItem -LiteralPath (Join-Path $target "$new/artifacts/ITER-OTHER") -Force).Count -eq 1) 'other iteration not migrated'
+Assert ((Get-Content -LiteralPath (Join-Path $target "$new/project_guides/review-test-coverage-guide.md") -Raw) -eq 'team customized guide') 'customized guide overwritten during migration'
+Assert ((Get-Content -LiteralPath (Join-Path $target '.agents/skills/create-test-cases/SKILL.md') -Raw) -eq 'creator v3') 'skill not updated from new layout'
+foreach ($phase in $phases) {
+    Assert (Test-Path -LiteralPath (Join-Path $target "$new/artifacts/ITER-001/$phase") -PathType Container) "missing new-layout phase: $phase"
+}
+foreach ($path in $protected) {
+    $moved = if ($path.StartsWith('AIAugmentation/')) { 'AI/AI-SDLC/' + $path } else { $path }
+    Assert ((Get-Content -LiteralPath (Join-Path $target $moved) -Raw) -eq 'project-owned content') "modified $moved"
+}
+Assert ((Get-Content -LiteralPath (Join-Path $target 'README.md') -Raw) -eq 'previous README') 'root README overwritten by v2'
+$before = Snapshot
+& $updater -Version v2.0.0 -Repository $source -ProjectPath $target
+Assert ((Snapshot) -eq $before) 'v2 reinstall changed contents'
+$failed = $false
+try { & $updater -Version v1.1.0 -Repository $source -ProjectPath $target } catch { $failed = $true }
+Assert $failed 'v1.x release installed into a v2 layout'
+Assert ((Snapshot) -eq $before) 'rejected v1.x install changed project'
+# Fresh v2 project, migration refusals.
+$target = Join-Path $sandbox 'fresh v2 project'
+[IO.Directory]::CreateDirectory($target) | Out-Null
+& $updater -Version v2.0.0 -Repository $source -ProjectPath $target
+Assert (-not (Test-Path -LiteralPath (Join-Path $target 'AIAugmentation'))) 'fresh v2 install created a root kit'
+Assert (Test-Path -LiteralPath (Join-Path $target "$new/templates/README.md") -PathType Leaf) 'fresh v2 templates missing'
+Assert (Test-Path -LiteralPath (Join-Path $target "$new/artifacts/ITER-001/Requirements") -PathType Container) 'fresh v2 phases missing'
+$failed = $false
+try { & $updater -Version v1.1.0 -Repository $source -ProjectPath (Join-Path $sandbox 'project with spaces') -MigrateLayout } catch { $failed = $true }
+Assert $failed 'MigrateLayout accepted a v1.x release'
+$target = Join-Path $sandbox ('migrate-conflict-' + [guid]::NewGuid().ToString('N'))
+Write-File $target 'AIAugmentation/artifacts/old.md' 'old'
+Write-File $target 'AI/AI-SDLC/AIAugmentation/artifacts/new.md' 'new'
+$before = Snapshot
+$failed = $false
+try { & $updater -Version v2.0.0 -Repository $source -ProjectPath $target -MigrateLayout } catch { $failed = $true }
+Assert $failed 'migration over an existing AI/AI-SDLC kit did not stop'
+Assert ((Snapshot) -eq $before) 'refused migration changed project'
+Write-Output "PASS: preview, default/custom iteration folders, invalid names, directory conflicts, install, upgrade, new skill, preservation, reinstall, legacy layout, missing tag, incomplete release, AI/AI-SDLC layout, migration and its refusals. Fixtures: $sandbox"

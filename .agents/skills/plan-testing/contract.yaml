@@ -7,7 +7,7 @@ produces:
   id: A15
   filename: A15_test-planning-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Preparation
-  template: AIAugmentation/templates/A15_test-planning-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A15_test-planning-outputs.md
 requires:
   - { id: A05, need: required, use: "Reviewed requirements baseline and review gate" }
   - { id: A04, need: required, use: "Acceptance criteria" }

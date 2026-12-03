@@ -1,6 +1,6 @@
 # Workflows and skill contracts
 
-A workflow file lists which skills run, in which order, and where a person must decide before the run continues. The [orchestrate-sdlc-workflow](../../.agents/skills/orchestrate-sdlc-workflow/README.md) skill follows it. Each skill's `contract.yaml` declares what that skill needs and produces. Both are plain YAML so that a deterministic runner can read the same files later.
+A workflow file lists which skills run, in which order, and where a person must decide before the run continues. The [orchestrate-sdlc-workflow](../../../../.agents/skills/orchestrate-sdlc-workflow/README.md) skill follows it. Each skill's `contract.yaml` declares what that skill needs and produces. Both are plain YAML so that a deterministic runner can read the same files later.
 
 ## Workflows in this kit
 
@@ -44,7 +44,7 @@ produces:
   id: A15
   filename: A15_test-planning-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Preparation
-  template: AIAugmentation/templates/A15_test-planning-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A15_test-planning-outputs.md
 requires:
   - { id: A05, need: required, use: "Reviewed requirements baseline and review gate" }
   - { id: A06, need: optional, use: "Risk register" }

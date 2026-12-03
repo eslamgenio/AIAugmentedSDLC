@@ -7,7 +7,7 @@ produces:
   id: A01
   filename: A01_requirements-elicitation-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Requirements
-  template: AIAugmentation/templates/A01_requirements-elicitation-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A01_requirements-elicitation-outputs.md
 requires:
   - { id: E01, need: optional, use: "Business brief and goals" }
   - { id: A44, need: optional, use: "Earlier product feedback, when relevant" }

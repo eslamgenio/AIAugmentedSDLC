@@ -36,11 +36,11 @@ Read and follow .agents/skills/analyze-requirements/SKILL.md with [A01 and A02 f
 
 ## Project-specific conventions
 
-For activity-specific vocabulary, priority schemes and output conventions, use the optional `AIAugmentation/project_guides/analyze-requirements-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
+For activity-specific vocabulary, priority schemes and output conventions, use the optional `AI/AI-SDLC/AIAugmentation/project_guides/analyze-requirements-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
 
 ## What you receive
 
-Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A03_requirements-analysis-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A03 folder.
+Without a configured layout, the output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A03_requirements-analysis-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A03 folder.
 
 | Section | Contents |
 | --- | --- |
@@ -58,7 +58,7 @@ Analysis states are `confirmed`, `proposed`, `blocked`, `out-of-scope` and `defe
 
 Missing priorities stay `Unknown`; suggested priorities are labelled proposed. No rule, value or priority is filled in.
 
-The project uses the [A03 template](../../../AIAugmentation/templates/A03_requirements-analysis-outputs.md).
+The project uses the [A03 template](../../../AI/AI-SDLC/AIAugmentation/templates/A03_requirements-analysis-outputs.md).
 
 ## Revise and hand off
 

@@ -7,7 +7,7 @@ produces:
   id: A19
   filename: A19_test-automation-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Preparation
-  template: AIAugmentation/templates/A19_test-automation-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A19_test-automation-outputs.md
 requires:
   - { id: A16, need: required, use: "Selected cases and automation candidates" }
   - { id: A17, need: required, use: "Coverage review status" }

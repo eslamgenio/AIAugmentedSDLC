@@ -51,7 +51,7 @@ are not installation requirements.
 
 Keep shared project context in the project's `AGENTS.md`. For activity-specific
 data rules, masking methods, environments, resource locations, commands and output conventions, use the optional
-`AIAugmentation/project_guides/prepare-test-resources-guide.md`.
+`AI/AI-SDLC/AIAugmentation/project_guides/prepare-test-resources-guide.md`.
 The skill checks this guide before working and continues with its generic
 workflow when it is absent. Guides cannot override higher-priority instructions,
 explicit user requests, authorization boundaries or the skill's fixed scope.
@@ -59,7 +59,7 @@ Keep reusable procedures in `SKILL.md` rather than modifying them for each proje
 
 ## What you receive
 
-Without a configured layout, the first output is `AIAugmentation/artifacts/ITER-001/A18_test-resources-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Test Preparation/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A18 folder. Existing files are preserved; revisions receive new versions. Output versions are independent of input versions.
+Without a configured layout, the first output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A18_test-resources-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Test Preparation/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A18 folder. Existing files are preserved; revisions receive new versions. Output versions are independent of input versions.
 
 Input discovery includes the active iteration root and its subfolders, including other phases and `External Inputs/`. Explicit paths and versions take precedence. Duplicate artifact/version candidates or conflicting baselines need clarification before the affected input is used; files from other iterations are used only when explicitly supplied or referenced. Outputs remain Markdown, and datasets, scripts and configuration stay in their native formats and are linked.
 
@@ -71,7 +71,7 @@ Input discovery includes the active iteration root and its subfolders, including
 
 Each dataset, setup item and prerequisite is READY, NOT READY or UNVERIFIED. READY needs linked evidence from the identified environment; NOT READY names the obstacle; UNVERIFIED gives the reason it was not checked. The document status stays **DRAFT**; READY resources are not test-entry approval.
 
-The project uses the [A18 template](../../../AIAugmentation/templates/A18_test-resources-outputs.md). When the skill is copied without project templates, it uses the built-in layout in [SKILL.md](SKILL.md).
+The project uses the [A18 template](../../../AI/AI-SDLC/AIAugmentation/templates/A18_test-resources-outputs.md). When the skill is copied without project templates, it uses the built-in layout in [SKILL.md](SKILL.md).
 
 ## Revise and hand off
 

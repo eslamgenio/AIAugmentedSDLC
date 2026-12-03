@@ -5,7 +5,7 @@ Use this skill to run several Dev Skill Kit skills in sequence for one iteration
 ## What you need
 
 - The skills listed in the workflow, each with its `contract.yaml` in `.agents/skills/<skill>/`.
-- A workflow file from `AIAugmentation/workflows/`. See the [workflows guide](../../../AIAugmentation/workflows/README.md).
+- A workflow file from `AI/AI-SDLC/AIAugmentation/workflows/`. See the [workflows guide](../../../AI/AI-SDLC/AIAugmentation/workflows/README.md).
 - The inputs the first step needs: for the default workflow, stakeholder notes or a business brief (E01).
 - An active iteration, set in `AGENTS.md` or named in your request.
 
@@ -26,7 +26,7 @@ Use $orchestrate-sdlc-workflow for ITER-001.
 To choose a workflow or run one step at a time, add:
 
 ```text
-Use $orchestrate-sdlc-workflow with AIAugmentation/workflows/test-preparation.yaml for ITER-001, one step at a time.
+Use $orchestrate-sdlc-workflow with AI/AI-SDLC/AIAugmentation/workflows/test-preparation.yaml for ITER-001, one step at a time.
 ```
 
 To continue after a stop, answer the question it asked and say `continue`. The skill re-reads the artifacts each time, so you can also continue in a new session.
@@ -60,6 +60,6 @@ The next step is always computed from the artifacts on disk, never remembered. A
 
 ## Project-specific conventions
 
-Use the optional `AIAugmentation/project_guides/orchestrate-sdlc-workflow-guide.md` to set a default workflow, iteration or run mode. To change the order or the checkpoints, copy a workflow file under a new name and edit the copy; see the [workflows guide](../../../AIAugmentation/workflows/README.md).
+Use the optional `AI/AI-SDLC/AIAugmentation/project_guides/orchestrate-sdlc-workflow-guide.md` to set a default workflow, iteration or run mode. To change the order or the checkpoints, copy a workflow file under a new name and edit the copy; see the [workflows guide](../../../AI/AI-SDLC/AIAugmentation/workflows/README.md).
 
 The orchestrator never approves requirements or plans, grants test exit, deploys, fixes defects or changes application code.

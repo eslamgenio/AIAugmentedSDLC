@@ -52,7 +52,7 @@ are not installation requirements.
 
 Keep shared project context in the project's `AGENTS.md`. For activity-specific
 test levels, environments, owners, thresholds and output conventions, use the optional
-`AIAugmentation/project_guides/plan-testing-guide.md`.
+`AI/AI-SDLC/AIAugmentation/project_guides/plan-testing-guide.md`.
 The skill checks this guide before working and continues with its generic
 workflow when it is absent. Guides cannot override higher-priority instructions,
 explicit user requests, authorization boundaries or the skill's fixed scope.
@@ -60,7 +60,7 @@ Keep reusable procedures in `SKILL.md` rather than modifying them for each proje
 
 ## What you receive
 
-Without a configured layout, the first output is `AIAugmentation/artifacts/ITER-001/A15_test-planning-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Test Preparation/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A15 folder. Existing files are preserved; revisions receive new versions. Output versions are independent of input versions.
+Without a configured layout, the first output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A15_test-planning-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Test Preparation/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A15 folder. Existing files are preserved; revisions receive new versions. Output versions are independent of input versions.
 
 Input discovery includes the active iteration root and its subfolders, including other phases and `External Inputs/`. Explicit paths and versions take precedence. Duplicate artifact/version candidates or conflicting baselines need clarification before the affected input is used; files from other iterations are used only when explicitly supplied or referenced. Outputs remain Markdown.
 
@@ -72,7 +72,7 @@ Input discovery includes the active iteration root and its subfolders, including
 
 The plan's document status is **DRAFT** until a human owner records agreement. Pending approval, unassigned owners, missing dates and unverified environments remain visible in the plan rather than being filled in.
 
-The project uses the [A15 template](../../../AIAugmentation/templates/A15_test-planning-outputs.md). When the skill is copied without project templates, it uses the built-in layout in [SKILL.md](SKILL.md).
+The project uses the [A15 template](../../../AI/AI-SDLC/AIAugmentation/templates/A15_test-planning-outputs.md). When the skill is copied without project templates, it uses the built-in layout in [SKILL.md](SKILL.md).
 
 ## Revise and hand off
 
