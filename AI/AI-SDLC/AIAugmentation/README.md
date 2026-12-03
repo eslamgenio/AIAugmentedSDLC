@@ -80,14 +80,16 @@ For manual installation:
    paths. Include this README, `min_user_guide.md`, `templates/`, `workflows/` and `project_guides/`. Merge
    with existing directories and review file conflicts rather than
    replacing existing project files.
-2. Copy the kit's `AI/AI-SDLC/AGENTS.team.md` into the same folder of your project, then
-   copy it to the project root as `AGENTS.md` and complete
-   its **Project context** section using the guidance below. Agents read
-   `AGENTS.md` from the project root.
-3. If the project already has an
-   `AGENTS.md`, merge the relevant team instructions and project context
-   into it instead of overwriting it. Resolve conflicting conventions
-   explicitly.
+2. Set up the team instructions from the kit's `AI/AI-SDLC/AGENTS.team.md`
+   (see [Set up AGENTS.md](#set-up-agentsmd)). Agents read `AGENTS.md`
+   from the project root:
+   - If the project has no `AGENTS.md`, move `AGENTS.team.md` to the
+     project root and rename it to `AGENTS.md`.
+   - If the project already has an `AGENTS.md`, merge the content of
+     `AGENTS.team.md` into it instead of overwriting it, resolve
+     conflicting conventions explicitly, then delete `AGENTS.team.md`.
+3. Complete the **Project context** section of `AGENTS.md` using the
+   guidance below.
 4. Add optional activity-specific customization under
    `AI/AI-SDLC/AIAugmentation/project_guides/<skill-name>-guide.md`, using the skill's
    frontmatter `name`. See the [project-guide instructions](project_guides/README.md).
@@ -97,10 +99,10 @@ After updater installation and project-context setup, the layout is:
 ```text
 your-project/
 ├── README.md                      # Your project README (preserved)
-├── AGENTS.md                      # Team instructions and project context
+├── AGENTS.md                      # From AGENTS.team.md: team instructions and project context
 ├── .agents/skills/                # Reusable skill packages
 └── AI/AI-SDLC/
-    ├── AGENTS.team.md             # Shared instruction template
+    ├── AGENTS.team.md             # Shared instruction template; move or merge into the root AGENTS.md
     ├── update-skill-kit.ps1       # Copied separately by the team
     └── AIAugmentation/
         ├── README.md              # Kit overview, setup and usage
@@ -171,8 +173,9 @@ releases without this folder remain supported.
 
 Project guides, artifacts, root `AGENTS.md`, application
 code, and skills whose folder names are absent from the release remain
-untouched. Review changes to `AI/AI-SDLC/AGENTS.team.md` and manually merge any relevant
-updates into your project's `AGENTS.md`. Keep customizations in project
+untouched. Every install or update places a fresh `AI/AI-SDLC/AGENTS.team.md`;
+merge any relevant changes from it into your project's root `AGENTS.md`, then
+delete it (see [Set up AGENTS.md](#set-up-agentsmd)). Keep customizations in project
 guides: files with matching names in the shared kit areas are overwritten.
 
 Commit or back up local shared-file edits before upgrading. Review the diff,
@@ -205,7 +208,9 @@ and your root `AGENTS.md` stay where they are.
    `AI/AI-SDLC/AIAugmentation/` already exists, and it deletes nothing.
    Without `-MigrateLayout`, a v2 install into a project that still has a
    root `AIAugmentation/` stops and explains this step.
-4. Update any `AIAugmentation/...` paths in your own `AGENTS.md` and project
+4. Merge the new `AI/AI-SDLC/AGENTS.team.md` into your root `AGENTS.md` and delete it
+   (see [Set up AGENTS.md](#set-up-agentsmd)).
+5. Update any `AIAugmentation/...` paths in your own `AGENTS.md` and project
    guides to `AI/AI-SDLC/AIAugmentation/...`, delete a root
    `update-skill-kit.ps1` copy you no longer need, review the diff and commit.
 
@@ -219,9 +224,28 @@ Mirror each tag to both the GitHub and GitLab remotes.
 When a skill's named inputs or output change, update its `contract.yaml` in the
 same change and rerun the workflow checks; see the [workflows guide](workflows/README.md).
 
-For a first installation, copy the installed `AI/AI-SDLC/AGENTS.team.md` to the project root as `AGENTS.md`
-if none exists; otherwise merge the relevant instructions into the existing
-file. Complete the project context below. Supply your own input artifacts
+### Set up AGENTS.md
+
+Agents read their instructions from `AGENTS.md` at the project root, so the
+installed `AI/AI-SDLC/AGENTS.team.md` must end up there. The updater never
+creates or changes the root `AGENTS.md`; do this yourself after each install
+or update:
+
+- **No `AGENTS.md` at the project root (first installation):** move
+  `AI/AI-SDLC/AGENTS.team.md` to the project root and rename it to `AGENTS.md`:
+
+  ```powershell
+  Move-Item -LiteralPath '.\AI\AI-SDLC\AGENTS.team.md' -Destination '.\AGENTS.md'
+  ```
+
+- **`AGENTS.md` already exists:** merge the content of
+  `AI/AI-SDLC/AGENTS.team.md` into it instead of overwriting it. Keep your
+  completed project context, add new or changed team instructions, resolve
+  conflicting conventions explicitly, then delete `AI/AI-SDLC/AGENTS.team.md`.
+  After an update, compare the new file with the previous release to see what
+  changed.
+
+Then complete the project context below. Supply your own input artifacts
 and optional project guides. The updater does not generate them or install
 samples, the workbook, diagram, or supporting framework documents.
 

@@ -235,6 +235,7 @@ try {
         Write-Output 'Existing project guides, artifacts, AGENTS.md and unrelated skills were preserved. The project root README.md was preserved; shared kit guides were updated. No files were deleted.'
         if ($kitPrefix) {
             Write-Output 'Kit files are under AI/AI-SDLC/. Update any AIAugmentation/ paths in your own AGENTS.md and project guides to AI/AI-SDLC/AIAugmentation/.'
+            Write-Output 'Next: move AI/AI-SDLC/AGENTS.team.md to the project root as AGENTS.md, or merge it into your existing AGENTS.md and delete it.'
         }
     }
 }
