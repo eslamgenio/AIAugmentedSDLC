@@ -45,7 +45,7 @@ are not installation requirements.
 
 Keep shared project context in the project's `AGENTS.md`. For activity-specific
 source locations, terminology, rules and output conventions, use the optional
-`AIAugmentation/project_guides/review-test-coverage-guide.md`.
+`AI/AI-SDLC/AIAugmentation/project_guides/review-test-coverage-guide.md`.
 The skill checks this guide before working and continues with its generic
 workflow when it is absent. Guides cannot override higher-priority instructions,
 explicit user requests, authorization boundaries or the skill's fixed scope.
@@ -53,7 +53,7 @@ Keep reusable procedures in `SKILL.md` rather than modifying them for each proje
 
 ## What you receive
 
-Without a configured layout, the first review is `AIAugmentation/artifacts/ITER-001/A17_test-coverage-review-outputs_ITER-001_v1.0.md`, using the candidate's iteration. With phase layout, it goes under that iteration's `Test Preparation/` folder. A requested location takes precedence; re-reviews otherwise stay in the prior A17 folder. Previous files are preserved, and subsequent review revisions receive new versions. A17 versions do not need to equal the input artifact versions.
+Without a configured layout, the first review is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A17_test-coverage-review-outputs_ITER-001_v1.0.md`, using the candidate's iteration. With phase layout, it goes under that iteration's `Test Preparation/` folder. A requested location takes precedence; re-reviews otherwise stay in the prior A17 folder. Previous files are preserved, and subsequent review revisions receive new versions. A17 versions do not need to equal the input artifact versions.
 
 Input discovery includes the active iteration root and its subfolders, including other phases and `External Inputs/`. Explicit paths and versions take precedence. Duplicate artifact/version candidates or conflicting baselines need clarification before the affected input is used; files from other iterations are used only when explicitly supplied or referenced. Outputs remain Markdown.
 
@@ -63,7 +63,7 @@ Input discovery includes the active iteration root and its subfolders, including
 | A17-02 | Coverage gaps and unnecessary duplicate cases |
 | A17-03 | Findings with evidence and requested corrections; verification of prior findings on re-review |
 
-The project uses the [A17 template](../../../AIAugmentation/templates/A17_test-coverage-review-outputs.md). When copied without project templates, the skill uses its built-in [SKILL.md](SKILL.md) layout.
+The project uses the [A17 template](../../../AI/AI-SDLC/AIAugmentation/templates/A17_test-coverage-review-outputs.md). When copied without project templates, the skill uses its built-in [SKILL.md](SKILL.md) layout.
 
 ## Understand the recommendation
 

@@ -9,7 +9,7 @@ Use the analyzed requirements and any supplied scope decisions, source evidence,
 
 ## Optional project guide
 
-Before writing criteria, look for `AIAugmentation/project_guides/define-acceptance-criteria-guide.md` relative to the project root. If it exists, read it and apply its relevant project-specific conventions together with this skill. If it is absent, continue with the generic instructions here. The guide may specialize defaults such as source locations, domain rules, identifiers, checks and output conventions, but it does not override higher-priority instructions, the user's explicit request or this skill's authorization and acceptance-criteria boundaries.
+Before writing criteria, look for `AI/AI-SDLC/AIAugmentation/project_guides/define-acceptance-criteria-guide.md` relative to the project root. If it exists, read it and apply its relevant project-specific conventions together with this skill. If it is absent, continue with the generic instructions here. The guide may specialize defaults such as source locations, domain rules, identifiers, checks and output conventions, but it does not override higher-priority instructions, the user's explicit request or this skill's authorization and acceptance-criteria boundaries.
 
 ## Named inputs
 
@@ -24,11 +24,11 @@ Resolve explicit input paths first. For folder-based discovery, establish the ac
 
 ## A04 Markdown artifact and review handoff
 
-Read and use the repository-root-relative [A04 template](../../../AIAugmentation/templates/A04_acceptance-criteria-outputs.md), at `AIAugmentation/templates/A04_acceptance-criteria-outputs.md`, before writing the artifact. Preserve its headings and catalog field names; fill applicable sections and explicitly mark empty or unknown content. If the template is unavailable, provide a draft inline and name the missing path rather than claiming a canonical artifact.
+Read and use the repository-root-relative [A04 template](../../../AI/AI-SDLC/AIAugmentation/templates/A04_acceptance-criteria-outputs.md), at `AI/AI-SDLC/AIAugmentation/templates/A04_acceptance-criteria-outputs.md`, before writing the artifact. Preserve its headings and catalog field names; fill applicable sections and explicitly mark empty or unknown content. If the template is unavailable, provide a draft inline and name the missing path rather than claiming a canonical artifact.
 
 Write an actual Markdown file named `A04_acceptance-criteria-outputs_{iteration_id}_v{artifact_version}.md` in the requested or established artifact location. Use the iteration and version supplied by the project or user. If naming metadata or a writable destination is unavailable, return the Markdown draft inline and say what prevents saving; do not invent metadata or claim a save. Do not overwrite prior versions without authorization.
 
-Resolve the output folder in this order: an explicitly requested location; the prior version's folder when revising this artifact; a location configured by project instructions or the optional guide; otherwise the active `AIAugmentation/artifacts/<iteration_id>/` folder. When phase layout is configured without a specific output override, use `Requirements/` beneath the active iteration root for this artifact. Respect a configured artifact root, create only the needed output folder, and do not relocate earlier files.
+Resolve the output folder in this order: an explicitly requested location; the prior version's folder when revising this artifact; a location configured by project instructions or the optional guide; otherwise the active `AI/AI-SDLC/AIAugmentation/artifacts/<iteration_id>/` folder. When phase layout is configured without a specific output override, use `Requirements/` beneath the active iteration root for this artifact. Respect a configured artifact root, create only the needed output folder, and do not relocate earlier files.
 
 Start the artifact with YAML frontmatter delimited by `---` and these nine keys: `artifact_id`, `schema_version`, `artifact_version`, `producer_or_owner`, `iteration_id`, `created_at`, `source_artifact_versions`, `status`, `evidence_refs`. Use verified project values only. Preserve exact source revisions and source IDs or locators; use actual creation time if known. Keep `source_artifact_versions` and `evidence_refs` as YAML lists, using `[]` only when verified entries are unavailable. Represent unknown scalar values as YAML `null` only when allowed by the project. The artifact's status is neither human approval nor a claim about readiness.
 

@@ -2,10 +2,17 @@
 <#
 .SYNOPSIS
 Install shared SDLC skill-kit files from an exact Git release tag.
+.DESCRIPTION
+Releases from v2.0.0 install the kit under AI/AI-SDLC/ (skills stay in
+.agents/skills/). Older releases install in their original root layout.
+Use -MigrateLayout once to move a v1.x project's root AIAugmentation/
+folder and AGENTS.team.md into AI/AI-SDLC/ before installing v2.0.0+.
 .EXAMPLE
-.\update-skill-kit.ps1 -Version v1.4.1
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.0
 .EXAMPLE
-.\update-skill-kit.ps1 -Version v1.4.1 -ProjectPath C:\Projects\MyApp -WhatIf
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.0 -ProjectPath C:\Projects\MyApp -WhatIf
+.EXAMPLE
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.0 -MigrateLayout
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -16,7 +23,8 @@ param(
     [ValidateNotNullOrEmpty()]
     [string]$Repository = 'https://github.com/eslamgenio/AIAugmentedSDLC.git',
     [ValidatePattern('\A[A-Za-z0-9][A-Za-z0-9_-]*\z')]
-    [string]$IterationId = 'ITER-001'
+    [string]$IterationId = 'ITER-001',
+    [switch]$MigrateLayout
 )
 
 Set-StrictMode -Version Latest
@@ -69,19 +77,28 @@ try {
     Invoke-Git -Arguments @('-C', $stage, 'checkout', '--quiet', '--detach', 'FETCH_HEAD') | Out-Null
     $commit = (Invoke-Git -Arguments @('-C', $stage, 'rev-parse', 'HEAD') | Select-Object -Last 1).ToString().Trim()
 
-    $required = @('AGENTS.team.md', 'AIAugmentation/README.md', 'AIAugmentation/templates/README.md')
+    # v2.0.0+ keeps the kit under AI/AI-SDLC/; older tags keep it at the root.
+    # Files install at the same relative path in the project, so the release
+    # layout decides the project layout.
+    $kitPrefix = 'AI/AI-SDLC/'
+    if (-not (Test-Path -LiteralPath (Join-Path $stage 'AI/AI-SDLC/AGENTS.team.md') -PathType Leaf)) {
+        $kitPrefix = ''
+    }
+    $kitStage = if ($kitPrefix) { Join-Path $stage $kitPrefix } else { $stage }
+    $aug = $kitPrefix + 'AIAugmentation'
+    $required = @("${kitPrefix}AGENTS.team.md", "$aug/README.md", "$aug/templates/README.md")
     foreach ($relative in $required) {
         if (-not (Test-Path -LiteralPath (Join-Path $stage $relative) -PathType Leaf)) {
             throw "Release is missing required file: $relative"
         }
     }
     # Accept older tags with a root quick start at their original location.
-    $quickStart = Join-Path $stage 'AIAugmentation/min_user_guide.md'
+    $quickStart = Join-Path $stage "$aug/min_user_guide.md"
     if (-not (Test-Path -LiteralPath $quickStart -PathType Leaf)) {
-        $quickStart = Join-Path $stage 'min_user_guide.md'
+        $quickStart = Join-Path $kitStage 'min_user_guide.md'
     }
     if (-not (Test-Path -LiteralPath $quickStart -PathType Leaf)) {
-        throw 'Release is missing required file: AIAugmentation/min_user_guide.md'
+        throw "Release is missing required file: $aug/min_user_guide.md"
     }
     $skillsRoot = Join-Path $stage '.agents/skills'
     if (-not (Test-Path -LiteralPath $skillsRoot -PathType Container)) {
@@ -99,24 +116,64 @@ try {
         Assert-RegularPath -Path $skill.FullName -Root $stage
         $files += @(Get-ChildItem -LiteralPath $skill.FullName -Recurse -File -Force)
     }
-    $files += @(Get-ChildItem -LiteralPath (Join-Path $stage 'AIAugmentation/templates') -Recurse -File -Force)
+    $files += @(Get-ChildItem -LiteralPath (Join-Path $stage "$aug/templates") -Recurse -File -Force)
     # Shared workflow definitions for orchestrate-sdlc-workflow. Older releases have none.
-    $workflowsRoot = Join-Path $stage 'AIAugmentation/workflows'
+    $workflowsRoot = Join-Path $stage "$aug/workflows"
     if (Test-Path -LiteralPath $workflowsRoot -PathType Container) {
         Assert-RegularPath -Path $workflowsRoot -Root $stage
         $files += @(Get-ChildItem -LiteralPath $workflowsRoot -Recurse -File -Force)
     }
-    $files += Get-Item -LiteralPath (Join-Path $stage 'AIAugmentation/README.md')
+    $files += Get-Item -LiteralPath (Join-Path $stage "$aug/README.md")
     # Keep the team instruction template separate from the project's AGENTS.md.
-    $files += Get-Item -LiteralPath (Join-Path $stage 'AGENTS.team.md')
+    $files += Get-Item -LiteralPath (Join-Path $stage "${kitPrefix}AGENTS.team.md")
     $files += Get-Item -LiteralPath $quickStart
 
     # Seed project guides without overwriting team-owned customizations.
     # Older releases without guides remain installable.
-    $guidesRoot = Join-Path $stage 'AIAugmentation/project_guides'
+    $guidesRoot = Join-Path $stage "$aug/project_guides"
     if (Test-Path -LiteralPath $guidesRoot -PathType Container) {
         Assert-RegularPath -Path $guidesRoot -Root $stage
         $files += @(Get-ChildItem -LiteralPath $guidesRoot -Recurse -File -Force)
+    }
+
+    # A v1.x project keeps its kit (artifacts and project guides included) at the
+    # root. Installing a v2 release beside it would split the project, so move it
+    # first, and only when asked. Nothing is deleted; Git shows the moves.
+    $legacyKit = Join-Path $project 'AIAugmentation'
+    $legacyTeam = Join-Path $project 'AGENTS.team.md'
+    $newKit = Join-Path $project 'AI/AI-SDLC/AIAugmentation'
+    $newTeam = Join-Path $project 'AI/AI-SDLC/AGENTS.team.md'
+    foreach ($path in @($legacyKit, $legacyTeam, $newKit, $newTeam)) { Assert-RegularPath -Path $path -Root $project }
+    $hasLegacyKit = Test-Path -LiteralPath $legacyKit
+    if ($kitPrefix -and $hasLegacyKit -and -not $MigrateLayout) {
+        throw ("Release $Version installs the kit under AI/AI-SDLC/, but this project still has the v1.x root folder AIAugmentation/. " +
+            'Commit or back up the project, then rerun with -MigrateLayout to move AIAugmentation/ and AGENTS.team.md into AI/AI-SDLC/ first.')
+    }
+    if (-not $kitPrefix -and $MigrateLayout) {
+        throw "Release $Version uses the v1.x root layout; -MigrateLayout needs a v2.0.0 or later release."
+    }
+    if (-not $kitPrefix -and (Test-Path -LiteralPath $newKit)) {
+        throw "This project uses the AI/AI-SDLC/ layout; release $Version uses the older root layout. Install v2.0.0 or later."
+    }
+    $moves = @()
+    if ($MigrateLayout -and $hasLegacyKit) {
+        if (-not (Test-Path -LiteralPath $legacyKit -PathType Container)) { throw "Expected a directory but found a file: $legacyKit" }
+        if (Test-Path -LiteralPath $newKit) { throw "Cannot migrate: $newKit already exists. Merge the two folders manually." }
+        $moves += [pscustomobject]@{ Source = $legacyKit; Destination = $newKit }
+        if (Test-Path -LiteralPath $legacyTeam -PathType Leaf) {
+            if (Test-Path -LiteralPath $newTeam) { throw "Cannot migrate: $newTeam already exists." }
+            $moves += [pscustomobject]@{ Source = $legacyTeam; Destination = $newTeam }
+        }
+    }
+    if ($moves.Count -gt 0) {
+        $moveText = ($moves | ForEach-Object { "$($_.Source) -> $($_.Destination)" }) -join '; '
+        if ($PSCmdlet.ShouldProcess($project, "Migrate v1.x layout: $moveText")) {
+            foreach ($move in $moves) {
+                [IO.Directory]::CreateDirectory((Split-Path -Parent $move.Destination)) | Out-Null
+                Move-Item -LiteralPath $move.Source -Destination $move.Destination
+            }
+            Write-Output "Migrated v1.x layout: $moveText"
+        }
     }
 
     $plan = @()
@@ -128,13 +185,13 @@ try {
         if (Test-Path -LiteralPath $destination -PathType Container) {
             throw "Expected a file but found a directory: $destination"
         }
-        if ($relative.Replace('\', '/').StartsWith('AIAugmentation/project_guides/') -and
+        if ($relative.Replace('\', '/').StartsWith("$aug/project_guides/") -and
             (Test-Path -LiteralPath $destination -PathType Leaf)) {
             continue
         }
         $plan += [pscustomobject]@{ Source = $file.FullName; Destination = $destination }
     }
-    $versionFile = Join-Path $project 'AIAugmentation/skill-kit-version.txt'
+    $versionFile = Join-Path $project "$aug/skill-kit-version.txt"
     Assert-RegularPath -Path $versionFile -Root $project
     if (Test-Path -LiteralPath $versionFile -PathType Container) {
         throw "Expected a file but found a directory: $versionFile"
@@ -142,7 +199,7 @@ try {
 
     $missingDirectories = @()
     foreach ($phase in @('Requirements', 'Solution Design', 'Test Preparation', 'Test Execution', 'External Inputs')) {
-        $directory = Join-Path $project "AIAugmentation/artifacts/$IterationId/$phase"
+        $directory = Join-Path $project "$aug/artifacts/$IterationId/$phase"
         Assert-RegularPath -Path $directory -Root $project
         # Check ancestors too: a file at artifacts/ or the iteration root
         # must fail before any shared files are updated.
@@ -176,6 +233,9 @@ try {
         [IO.File]::WriteAllText($versionFile, "$Version`n", [Text.UTF8Encoding]::new($false))
         Write-Output "Installed skill-kit $Version (commit $commit). Review the changes and commit them in your project."
         Write-Output 'Existing project guides, artifacts, AGENTS.md and unrelated skills were preserved. The project root README.md was preserved; shared kit guides were updated. No files were deleted.'
+        if ($kitPrefix) {
+            Write-Output 'Kit files are under AI/AI-SDLC/. Update any AIAugmentation/ paths in your own AGENTS.md and project guides to AI/AI-SDLC/AIAugmentation/.'
+        }
     }
 }
 finally {

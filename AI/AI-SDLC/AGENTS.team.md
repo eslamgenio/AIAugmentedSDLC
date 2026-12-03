@@ -28,7 +28,7 @@ requests, authorization boundaries or the selected skill's fixed scope.
 - Architecture and domain documentation: <paths or links>
 - Application source code: <paths>
 - Existing tests: <paths>
-- SDLC artifacts: `AIAugmentation/artifacts/`
+- SDLC artifacts: `AI/AI-SDLC/AIAugmentation/artifacts/`
 - Artifact layout: phase folders within each iteration (flat iteration folders remain supported)
 - Active iteration: <iteration ID, or specify it in each task>
 
@@ -59,7 +59,7 @@ requests, authorization boundaries or the selected skill's fixed scope.
 
 - Read the selected skill's instructions.
 - Check for its optional project guide at
-  `AIAugmentation/project_guides/<skill-name>-guide.md`, using the skill's
+  `AI/AI-SDLC/AIAugmentation/project_guides/<skill-name>-guide.md`, using the skill's
   frontmatter `name`. If absent, continue with the generic workflow.
 - Apply relevant guide defaults without overriding higher-priority
   instructions, explicit user requests, authorization boundaries or
@@ -67,9 +67,9 @@ requests, authorization boundaries or the selected skill's fixed scope.
 - Identify the active iteration and exact input files and versions.
   Do not silently mix incompatible baselines.
 - Keep artifact IDs, canonical names and handoffs consistent with
-  `AIAugmentation/README.md` and the selected skill.
+  `AI/AI-SDLC/AIAugmentation/README.md` and the selected skill.
 - Before producing an artifact, locate its matching template through
-  `AIAugmentation/templates/README.md` and follow its required content
+  `AI/AI-SDLC/AIAugmentation/templates/README.md` and follow its required content
   and child IDs.
 - A user-requested format takes precedence while retaining required
   content. If project templates are unavailable, follow the selected
@@ -85,13 +85,13 @@ requests, authorization boundaries or the selected skill's fixed scope.
   exist before delivery. When moving artifacts, update affected incoming
   and outgoing links. Avoid machine-specific absolute paths for project files.
 - Store SDLC inputs and outputs in a separate folder per iteration,
-  such as `AIAugmentation/artifacts/ITER-001/`. Use the artifact location
+  such as `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/`. Use the artifact location
   specified in the project context when configured; an explicitly
   requested location takes precedence.
 - Keep each iteration's requirements, supporting inputs, generated
   documents and revisions together under its iteration folder.
 - For phase layout, use the phase-to-artifact mapping in
-  `AIAugmentation/README.md`, derived from the catalog's Skill Artifact Flow
+  `AI/AI-SDLC/AIAugmentation/README.md`, derived from the catalog's Skill Artifact Flow
   sheet. Save outputs in their producer's phase folder: A01–A05 in
   `Requirements/`, A15–A19 in `Test Preparation/` and A28–A33 in
   `Test Execution/`. Create folders only when needed.

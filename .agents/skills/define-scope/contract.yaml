@@ -7,7 +7,7 @@ produces:
   id: A02
   filename: A02_scope-definition-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Requirements
-  template: AIAugmentation/templates/A02_scope-definition-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A02_scope-definition-outputs.md
 requires:
   - { id: A01, need: required, use: "Elicited needs and candidate requirements" }
   - { id: E01, need: optional, use: "Business context" }

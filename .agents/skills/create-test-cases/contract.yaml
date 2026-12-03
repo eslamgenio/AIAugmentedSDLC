@@ -7,7 +7,7 @@ produces:
   id: A16
   filename: A16_test-case-creation-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Preparation
-  template: AIAugmentation/templates/A16_test-case-creation-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A16_test-case-creation-outputs.md
 requires:
   - { id: A05, need: required, use: "Requirements baseline" }
   - { id: A04, need: required, use: "Acceptance criteria" }

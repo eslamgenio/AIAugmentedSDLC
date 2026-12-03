@@ -39,11 +39,11 @@ Read and follow .agents/skills/define-scope/SKILL.md with [A01 file or folder].
 
 ## Project-specific conventions
 
-For activity-specific boundaries, identifiers and output conventions, use the optional `AIAugmentation/project_guides/define-scope-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
+For activity-specific boundaries, identifiers and output conventions, use the optional `AI/AI-SDLC/AIAugmentation/project_guides/define-scope-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
 
 ## What you receive
 
-Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A02_scope-definition-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A02 folder.
+Without a configured layout, the output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A02_scope-definition-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A02 folder.
 
 | Section | Contents |
 | --- | --- |
@@ -54,7 +54,7 @@ Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A0
 
 Each item gets one disposition: **In scope**, **Out of scope**, **Deferred** or **Undecided**. Proposed and confirmed inclusions are kept distinct. Agreement status is `Draft`, `Pending approval` or `Approved`; `Approved` needs an attributable decision covering this exact scope. Silence, a checklist or a priority label is not approval.
 
-The project uses the [A02 template](../../../AIAugmentation/templates/A02_scope-definition-outputs.md).
+The project uses the [A02 template](../../../AI/AI-SDLC/AIAugmentation/templates/A02_scope-definition-outputs.md).
 
 ## Revise and hand off
 

@@ -7,7 +7,7 @@ produces:
   id: A28
   filename: A28_integration-testing-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Execution
-  template: AIAugmentation/templates/A28_integration-testing-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A28_integration-testing-outputs.md
 requires:
   - { id: A16, need: required, use: "Designed integration cases" }
   - { id: A17, need: required, use: "Coverage review status" }

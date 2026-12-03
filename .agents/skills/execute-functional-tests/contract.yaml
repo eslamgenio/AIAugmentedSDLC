@@ -7,7 +7,7 @@ produces:
   id: A29
   filename: A29_functional-testing-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Test Execution
-  template: AIAugmentation/templates/A29_functional-testing-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A29_functional-testing-outputs.md
 requires:
   - { id: A16, need: required, use: "Designed cases and expected results" }
   - { id: A17, need: required, use: "Coverage review status" }

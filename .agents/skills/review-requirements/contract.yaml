@@ -7,7 +7,7 @@ produces:
   id: A05
   filename: A05_requirements-review-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Requirements
-  template: AIAugmentation/templates/A05_requirements-review-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A05_requirements-review-outputs.md
 requires:
   - { id: A03, need: required, use: "Analyzed requirements" }
   - { id: A04, need: required, use: "Acceptance criteria" }

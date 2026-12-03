@@ -7,7 +7,7 @@ produces:
   id: A03
   filename: A03_requirements-analysis-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Requirements
-  template: AIAugmentation/templates/A03_requirements-analysis-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A03_requirements-analysis-outputs.md
 requires:
   - { id: A01, need: required, use: "Elicitation brief" }
   - { id: A02, need: required, use: "Scope baseline" }

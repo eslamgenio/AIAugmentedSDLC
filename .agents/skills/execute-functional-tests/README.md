@@ -53,7 +53,7 @@ are not installation requirements.
 
 Keep shared project context in the project's `AGENTS.md`. For activity-specific
 commands, environments, tools, identifiers and output conventions, use the optional
-`AIAugmentation/project_guides/execute-functional-tests-guide.md`.
+`AI/AI-SDLC/AIAugmentation/project_guides/execute-functional-tests-guide.md`.
 The skill checks this guide before working and continues with its generic
 workflow when it is absent. Guides cannot override higher-priority instructions,
 explicit user requests, authorization boundaries or the skill's fixed scope.
@@ -61,7 +61,7 @@ Keep reusable procedures in `SKILL.md` rather than modifying them for each proje
 
 ## What you receive
 
-Without a configured layout, the first output is `AIAugmentation/artifacts/ITER-001/A29_functional-testing-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Test Execution/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A29 folder. Existing files are preserved; revisions receive new versions. Output versions are independent of input versions.
+Without a configured layout, the first output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A29_functional-testing-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Test Execution/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A29 folder. Existing files are preserved; revisions receive new versions. Output versions are independent of input versions.
 
 Input discovery includes the active iteration root and its subfolders, including other phases and `External Inputs/`. Explicit paths and versions take precedence. Duplicate artifact/version candidates or conflicting baselines need clarification before the affected input is used; files from other iterations are used only when explicitly supplied or referenced. Outputs remain Markdown, and native evidence such as logs and result files stays in its own format and is linked.
 
@@ -73,7 +73,7 @@ Input discovery includes the active iteration root and its subfolders, including
 
 Each in-scope case is PASSED, FAILED, BLOCKED or NOT RUN. Only PASSED and FAILED count as executed; criteria without a designed case are coverage gaps, not results. The document status stays **DRAFT**; it is not human approval or test exit.
 
-The project uses the [A29 template](../../../AIAugmentation/templates/A29_functional-testing-outputs.md). When the skill is copied without project templates, it uses the built-in layout in [SKILL.md](SKILL.md).
+The project uses the [A29 template](../../../AI/AI-SDLC/AIAugmentation/templates/A29_functional-testing-outputs.md). When the skill is copied without project templates, it uses the built-in layout in [SKILL.md](SKILL.md).
 
 ## Revise and hand off
 

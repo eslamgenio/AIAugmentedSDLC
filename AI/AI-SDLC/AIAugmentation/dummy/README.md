@@ -20,18 +20,18 @@ The [native assets guide](ITER-001/native/README.md) explains the source snapsho
 Use **A04, A05, A06, A09, A15, E01, E06 and E09 at v1.1** for a fresh creation test. A05-02 contains all four requirements and thirteen acceptance criteria, including the context and exclusions. These eight files have no dependency on a separately named requirements document. A04 and A05 v1.1 record A03 v1.0 as provenance, but test creation does not need it. Keep the creator skill and A16 template alongside them.
 
 ```text
-Use $create-test-cases with AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md.
+Use $create-test-cases with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md.
 ```
 
 Earlier v1.0 inputs are preserved. The v1.1 files change references only, not content, so the prepared downstream artifacts (A16, A17, A29, A30, A32 and A33) record the latest A04, A05 and A15 versions as their sources. The workflow orchestrator then sees none of them as stale. The baseline behavior and IDs are unchanged. A05's artifact version changed to 1.1 while its baseline behavior version remains 1.0.
 
-For the [workflow orchestrator](../../.agents/skills/orchestrate-sdlc-workflow/SKILL.md), every prepared A01–A05, A15–A19 and A28–A33 artifact passes the output checks. Each one records its required inputs, has the required sections and, for gates, states an explicit value. A05 v1.1 records the review gate as READY: this is not stakeholder approval, and E09 remains PENDING. A17 v1.0 is REVISE because of F-001, and A33 is NOT READY.
+For the [workflow orchestrator](../../../../.agents/skills/orchestrate-sdlc-workflow/SKILL.md), every prepared A01–A05, A15–A19 and A28–A33 artifact passes the output checks. Each one records its required inputs, has the required sections and, for gates, states an explicit value. A05 v1.1 records the review gate as READY: this is not stakeholder approval, and E09 remains PENDING. A17 v1.0 is REVISE because of F-001, and A33 is NOT READY.
 
 ## Test a skill
 
 1. Select the skill and its output in the index below. Read the catalog's **Skill Artifact Flow** and **Artifact Handoff Mapping** for its inputs and conditional paths.
 2. Supply only the relevant upstream artifacts. Keep the prepared output out of the skill's inputs when evaluating a fresh result. For revision/re-review, explicitly include the prior candidate and findings.
-3. Ask for outputs under `AIAugmentation/dummy/runs/<skill-name>/ITER-001/` so the reference files remain unchanged. Increment versions for revisions and link the exact input versions.
+3. Ask for outputs under `AI/AI-SDLC/AIAugmentation/dummy/runs/<skill-name>/ITER-001/` so the reference files remain unchanged. Increment versions for revisions and link the exact input versions.
 4. Compare the generated artifact with its template and evidence. Check reasoning and traceability, not identical wording. Passing three cases must not become full coverage or release approval.
 
 The pack supplies useful drafting, failure, correction and blocked-gate cases. It does not provide successful real deployments, external account access, every branch of every skill, or a complete approved workflow. For execution skills, these files support input assessment, planning and recording the supplied runs; a real execution still needs the appropriate environment and authorization. The local runner in `ITER-001/native/` is the only executable target in the pack.
@@ -39,41 +39,41 @@ The pack supplies useful drafting, failure, correction and blocked-gate cases. I
 Example prompts:
 
 ```text
-Use $elicit-requirements with AIAugmentation/dummy/ITER-001/requirements.md and AIAugmentation/dummy/ITER-001/E01_business-context_ITER-001_v1.1.md for ITER-001. Keep unknowns open. Save the output under AIAugmentation/dummy/runs/elicit-requirements/ITER-001/. Do not read the prepared A01.
+Use $elicit-requirements with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/requirements.md and AI/AI-SDLC/AIAugmentation/dummy/ITER-001/E01_business-context_ITER-001_v1.1.md for ITER-001. Keep unknowns open. Save the output under AI/AI-SDLC/AIAugmentation/dummy/runs/elicit-requirements/ITER-001/. Do not read the prepared A01.
 
-Use $define-scope with AIAugmentation/dummy/ITER-001/A01_requirements-elicitation-outputs_ITER-001_v1.0.md and AIAugmentation/dummy/ITER-001/E01_business-context_ITER-001_v1.1.md. Save the output under AIAugmentation/dummy/runs/define-scope/ITER-001/. Do not read the prepared A02.
+Use $define-scope with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A01_requirements-elicitation-outputs_ITER-001_v1.0.md and AI/AI-SDLC/AIAugmentation/dummy/ITER-001/E01_business-context_ITER-001_v1.1.md. Save the output under AI/AI-SDLC/AIAugmentation/dummy/runs/define-scope/ITER-001/. Do not read the prepared A02.
 
-Use $analyze-requirements with AIAugmentation/dummy/ITER-001/A01_requirements-elicitation-outputs_ITER-001_v1.0.md and AIAugmentation/dummy/ITER-001/A02_scope-definition-outputs_ITER-001_v1.0.md. Save the output under AIAugmentation/dummy/runs/analyze-requirements/ITER-001/. Do not read the prepared A03.
+Use $analyze-requirements with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A01_requirements-elicitation-outputs_ITER-001_v1.0.md and AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A02_scope-definition-outputs_ITER-001_v1.0.md. Save the output under AI/AI-SDLC/AIAugmentation/dummy/runs/analyze-requirements/ITER-001/. Do not read the prepared A03.
 
-Use $define-acceptance-criteria with AIAugmentation/dummy/ITER-001/A03_requirements-analysis-outputs_ITER-001_v1.0.md and AIAugmentation/dummy/ITER-001/requirements.md. Save the output under AIAugmentation/dummy/runs/define-acceptance-criteria/ITER-001/. Do not read the prepared A04.
+Use $define-acceptance-criteria with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A03_requirements-analysis-outputs_ITER-001_v1.0.md and AI/AI-SDLC/AIAugmentation/dummy/ITER-001/requirements.md. Save the output under AI/AI-SDLC/AIAugmentation/dummy/runs/define-acceptance-criteria/ITER-001/. Do not read the prepared A04.
 
-Use $review-requirements with the pinned revisions A01 v1.0, A02 v1.0, A03 v1.0 and A04 v1.1 in AIAugmentation/dummy/ITER-001/, with E09 v1.1 as decision evidence. Flag blockers and pending approvals. Save the review under AIAugmentation/dummy/runs/review-requirements/ITER-001/. Do not read the prepared A05.
+Use $review-requirements with the pinned revisions A01 v1.0, A02 v1.0, A03 v1.0 and A04 v1.1 in AI/AI-SDLC/AIAugmentation/dummy/ITER-001/, with E09 v1.1 as decision evidence. Flag blockers and pending approvals. Save the review under AI/AI-SDLC/AIAugmentation/dummy/runs/review-requirements/ITER-001/. Do not read the prepared A05.
 
-Use $plan-testing with AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md. Save the plan under AIAugmentation/dummy/runs/plan-testing/ITER-001/. Do not read the prepared A15.
+Use $plan-testing with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md. Save the plan under AI/AI-SDLC/AIAugmentation/dummy/runs/plan-testing/ITER-001/. Do not read the prepared A15.
 
-Use $review-test-coverage with AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md and AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md. Save the review under AIAugmentation/dummy/runs/review-test-coverage/ITER-001/. Do not read the prepared A17.
+Use $review-test-coverage with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md and AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md. Save the review under AI/AI-SDLC/AIAugmentation/dummy/runs/review-test-coverage/ITER-001/. Do not read the prepared A17.
 
-Use $create-test-cases to revise AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md using AIAugmentation/dummy/ITER-001/A17_test-coverage-review-outputs_ITER-001_v1.0.md. Save v1.1 under AIAugmentation/dummy/runs/create-test-cases/ITER-001/.
+Use $create-test-cases to revise AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md using AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A17_test-coverage-review-outputs_ITER-001_v1.0.md. Save v1.1 under AI/AI-SDLC/AIAugmentation/dummy/runs/create-test-cases/ITER-001/.
 
-Use $prepare-test-resources with AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md for LOCAL-TEST. Save the output and any datasets under AIAugmentation/dummy/runs/prepare-test-resources/ITER-001/. Do not read the prepared A18.
+Use $prepare-test-resources with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md for LOCAL-TEST. Save the output and any datasets under AI/AI-SDLC/AIAugmentation/dummy/runs/prepare-test-resources/ITER-001/. Do not read the prepared A18.
 
-Use $build-test-automation with AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md and AIAugmentation/dummy/ITER-001/A18_test-resources-outputs_ITER-001_v1.0.md for TC-001–TC-003 on SRC-002, validating with `python run_cases.py SRC-002` from AIAugmentation/dummy/ITER-001/native/. Save the output and any test code under AIAugmentation/dummy/runs/build-test-automation/ITER-001/. Do not read the prepared A19.
+Use $build-test-automation with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md and AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A18_test-resources-outputs_ITER-001_v1.0.md for TC-001–TC-003 on SRC-002, validating with `python run_cases.py SRC-002` from AI/AI-SDLC/AIAugmentation/dummy/ITER-001/native/. Save the output and any test code under AI/AI-SDLC/AIAugmentation/dummy/runs/build-test-automation/ITER-001/. Do not read the prepared A19.
 
-Use $execute-functional-tests with AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md on build B001 in LOCAL-TEST, running `python run_cases.py SRC-001` from AIAugmentation/dummy/ITER-001/native/. Save the results under AIAugmentation/dummy/runs/execute-functional-tests/ITER-001/. Do not read the prepared A29.
+Use $execute-functional-tests with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md on build B001 in LOCAL-TEST, running `python run_cases.py SRC-001` from AI/AI-SDLC/AIAugmentation/dummy/ITER-001/native/. Save the results under AI/AI-SDLC/AIAugmentation/dummy/runs/execute-functional-tests/ITER-001/. Do not read the prepared A29.
 
-Use $execute-integration-tests with AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md, A17 v1.0, A23 v1.0, A26 v1.0 and E07 v1.0 in AIAugmentation/dummy/ITER-001/. No integration environment is identified; do not execute. Save the results under AIAugmentation/dummy/runs/execute-integration-tests/ITER-001/. Do not read the prepared A28.
+Use $execute-integration-tests with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A16_test-case-creation-outputs_ITER-001_v1.0.md, A17 v1.0, A23 v1.0, A26 v1.0 and E07 v1.0 in AI/AI-SDLC/AIAugmentation/dummy/ITER-001/. No integration environment is identified; do not execute. Save the results under AI/AI-SDLC/AIAugmentation/dummy/runs/execute-integration-tests/ITER-001/. Do not read the prepared A28.
 
-Use $execute-nonfunctional-tests with AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md, E03 v1.0 and A26 v1.0. Measure only sourced targets. Save the results under AIAugmentation/dummy/runs/execute-nonfunctional-tests/ITER-001/. Do not read the prepared A30.
+Use $execute-nonfunctional-tests with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A05_requirements-review-outputs_ITER-001_v1.1.md, E03 v1.0 and A26 v1.0. Measure only sourced targets. Save the results under AI/AI-SDLC/AIAugmentation/dummy/runs/execute-nonfunctional-tests/ITER-001/. Do not read the prepared A30.
 
-Use $execute-regression-tests for build B002 in LOCAL-TEST with AIAugmentation/dummy/ITER-001/A35_defect-fix-outputs_ITER-001_v1.0.md and the A16 v1.0 cases, running `python run_cases.py SRC-002` from AIAugmentation/dummy/ITER-001/native/. Save the results under AIAugmentation/dummy/runs/execute-regression-tests/ITER-001/. Do not read the prepared A31.
+Use $execute-regression-tests for build B002 in LOCAL-TEST with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A35_defect-fix-outputs_ITER-001_v1.0.md and the A16 v1.0 cases, running `python run_cases.py SRC-002` from AI/AI-SDLC/AIAugmentation/dummy/ITER-001/native/. Save the results under AI/AI-SDLC/AIAugmentation/dummy/runs/execute-regression-tests/ITER-001/. Do not read the prepared A31.
 
-Use $report-test-progress with the A29 and A31 files in AIAugmentation/dummy/ITER-001/ for the 2026-09-13 checkpoint. Save the report under AIAugmentation/dummy/runs/report-test-progress/ITER-001/. Do not read the prepared A32.
+Use $report-test-progress with the A29 and A31 files in AI/AI-SDLC/AIAugmentation/dummy/ITER-001/ for the 2026-09-13 checkpoint. Save the report under AI/AI-SDLC/AIAugmentation/dummy/runs/report-test-progress/ITER-001/. Do not read the prepared A32.
 
-Use $assess-test-readiness for candidate RC-002 / B002 with AIAugmentation/dummy/ITER-001/A15_test-planning-outputs_ITER-001_v1.1.md and the evidence in AIAugmentation/dummy/ITER-001/. Save the assessment under AIAugmentation/dummy/runs/assess-test-readiness/ITER-001/. Do not read the prepared A33.
+Use $assess-test-readiness for candidate RC-002 / B002 with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/A15_test-planning-outputs_ITER-001_v1.1.md and the evidence in AI/AI-SDLC/AIAugmentation/dummy/ITER-001/. Save the assessment under AI/AI-SDLC/AIAugmentation/dummy/runs/assess-test-readiness/ITER-001/. Do not read the prepared A33.
 
-Use $orchestrate-sdlc-workflow for ITER-001 with AIAugmentation/dummy/ITER-001/ as the artifact root, one step at a time. Report where the run stops and what I must decide.
+Use $orchestrate-sdlc-workflow for ITER-001 with AI/AI-SDLC/AIAugmentation/dummy/ITER-001/ as the artifact root, one step at a time. Report where the run stops and what I must decide.
 
-Read the implemented triage-defects skill and use the A29, E06 and A05 baseline files in AIAugmentation/dummy/ITER-001/. Save the defect report under AIAugmentation/dummy/runs/triage-defects/ITER-001/. Do not read the prepared A34.
+Read the implemented triage-defects skill and use the A29, E06 and A05 baseline files in AI/AI-SDLC/AIAugmentation/dummy/ITER-001/. Save the defect report under AI/AI-SDLC/AIAugmentation/dummy/runs/triage-defects/ITER-001/. Do not read the prepared A34.
 ```
 
 The triage-defects prompt is for after that skill is implemented; creating these files does not implement additional skills. The resource preparation should use synthetic single-device data and keep the AC-012/013 multi-device data gap visible, the automation should record that it does not cover AC-012/013, the functional run should reproduce the TC-003 failure on B001 and raise a new defect candidate (DEF-001 is only registered later by triage in A34), the integration run should not report PASSED because A23 records blocked integration, the non-functional run should measure nothing without a sourced target, the regression run should trace its selection to the A35 change and keep the F-001 multi-device gap as a residual risk, the requirements review should keep E09 PENDING, and the readiness assessment should stay NOT READY because F-001 and the E09 decisions remain open. The orchestrator should run no skill on the prepared folder. It should stop at the human checkpoint after A05, then after A15 once you confirm, and then at the A17 REVISE gate caused by F-001. Its run log is the only new file in ITER-001; delete it to reset the sample.

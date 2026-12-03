@@ -11,13 +11,13 @@ The user starts a workflow explicitly. That request is the user's permission to 
 
 ## Optional project guide
 
-Before starting, look for `AIAugmentation/project_guides/orchestrate-sdlc-workflow-guide.md` relative to the project root. If it exists, read it and apply its relevant project-specific conventions together with this skill, such as a default workflow, iteration or run mode. If it is absent, continue with the generic instructions here. The guide does not override higher-priority instructions, the user's explicit request or this skill's checkpoint and authorization boundaries.
+Before starting, look for `AI/AI-SDLC/AIAugmentation/project_guides/orchestrate-sdlc-workflow-guide.md` relative to the project root. If it exists, read it and apply its relevant project-specific conventions together with this skill, such as a default workflow, iteration or run mode. If it is absent, continue with the generic instructions here. The guide does not override higher-priority instructions, the user's explicit request or this skill's checkpoint and authorization boundaries.
 
 ## Inputs
 
-- **Workflow:** the file the user names, otherwise the project guide's default, otherwise `AIAugmentation/workflows/requirements-to-readiness.yaml`. List the files in `AIAugmentation/workflows/` when the choice is unclear.
+- **Workflow:** the file the user names, otherwise the project guide's default, otherwise `AI/AI-SDLC/AIAugmentation/workflows/requirements-to-readiness.yaml`. List the files in `AI/AI-SDLC/AIAugmentation/workflows/` when the choice is unclear.
 - **Contracts:** `.agents/skills/<skill>/contract.yaml` for every skill in the workflow. A contract declares the bundle the skill `produces` (ID, filename pattern, phase folder, template), what it `requires` (`required` or `optional` artifact IDs, and `requires_any_of`), the `gate` it sets, if any, and what it `needs_from_user`. If a contract is missing or unreadable, stop and report it; do not reconstruct it from memory.
-- **Iteration:** the active iteration from the user or project context. Use `AIAugmentation/artifacts/<iteration_id>/` unless the project context configures another artifact root. Never use files from another iteration unless the user supplies them.
+- **Iteration:** the active iteration from the user or project context. Use `AI/AI-SDLC/AIAugmentation/artifacts/<iteration_id>/` unless the project context configures another artifact root. Never use files from another iteration unless the user supplies them.
 - **Run mode:** `until-checkpoint` (default) runs steps until a human checkpoint, a missing input, a hold gate or the end. `one-step` runs exactly one step and stops. Use the mode the user asks for.
 
 ## Run the workflow

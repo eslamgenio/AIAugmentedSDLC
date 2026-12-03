@@ -39,11 +39,11 @@ Read and follow .agents/skills/define-acceptance-criteria/SKILL.md with [A03 fil
 
 ## Project-specific conventions
 
-For activity-specific criteria styles, identifiers and output conventions, use the optional `AIAugmentation/project_guides/define-acceptance-criteria-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
+For activity-specific criteria styles, identifiers and output conventions, use the optional `AI/AI-SDLC/AIAugmentation/project_guides/define-acceptance-criteria-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
 
 ## What you receive
 
-Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A04_acceptance-criteria-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A04 folder.
+Without a configured layout, the output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A04_acceptance-criteria-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A04 folder.
 
 | Section | Contents |
 | --- | --- |
@@ -55,7 +55,7 @@ Criteria are written for confirmed, ready, in-scope requirements. For proposed, 
 
 Coverage statuses: `Specified`, `Proposed` (criteria await approval in E09), `Partial` (some obligations unresolved), `Blocked`, `Excluded` and `Deferred`. No threshold, error status, role, default or timing is invented; unresolved rules become boundary questions.
 
-The project uses the [A04 template](../../../AIAugmentation/templates/A04_acceptance-criteria-outputs.md).
+The project uses the [A04 template](../../../AI/AI-SDLC/AIAugmentation/templates/A04_acceptance-criteria-outputs.md).
 
 ## Revise and hand off
 

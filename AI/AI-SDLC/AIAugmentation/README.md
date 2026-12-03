@@ -29,7 +29,7 @@ run in sequence with the [workflow orchestrator](#run-a-workflow).
 
 ## Available today
 
-v1.4.1 provides sixteen skills plus the `orchestrate-sdlc-workflow`
+v2.0.0 provides sixteen skills plus the `orchestrate-sdlc-workflow`
 orchestrator. The skills are five for Requirements (A01–A05), five for
 Test Preparation (A15–A19) and six for Test Execution (A28–A33). See
 [inputs, outputs and examples](#use-the-sixteen-skills).
@@ -69,43 +69,47 @@ rather than inventing expected behavior.
 
 ## Set up the kit in an existing project
 
-This file, `AIAugmentation/README.md`, contains the kit overview, setup and usage
-guidance. The updater installs this guide and `AIAugmentation/min_user_guide.md`
+This file, `AI/AI-SDLC/AIAugmentation/README.md`, contains the kit overview, setup and usage
+guidance. The updater installs this guide and `AI/AI-SDLC/AIAugmentation/min_user_guide.md`
 while preserving your project's existing root README.
 
 For manual installation:
 
 1. Copy the kit's skill folders into your project's `.agents/skills/` and
-   its reusable resources into `AIAugmentation/`, retaining the relative
+   its reusable resources into `AI/AI-SDLC/AIAugmentation/`, retaining the relative
    paths. Include this README, `min_user_guide.md`, `templates/`, `workflows/` and `project_guides/`. Merge
    with existing directories and review file conflicts rather than
    replacing existing project files.
-2. Copy the kit's root `AGENTS.team.md` into the project root and complete
-   its **Project context** section using the guidance below.
-3. Rename that file to `AGENTS.md`. If the project already has an
+2. Copy the kit's `AI/AI-SDLC/AGENTS.team.md` into the same folder of your project, then
+   copy it to the project root as `AGENTS.md` and complete
+   its **Project context** section using the guidance below. Agents read
+   `AGENTS.md` from the project root.
+3. If the project already has an
    `AGENTS.md`, merge the relevant team instructions and project context
    into it instead of overwriting it. Resolve conflicting conventions
    explicitly.
 4. Add optional activity-specific customization under
-   `AIAugmentation/project_guides/<skill-name>-guide.md`, using the skill's
+   `AI/AI-SDLC/AIAugmentation/project_guides/<skill-name>-guide.md`, using the skill's
    frontmatter `name`. See the [project-guide instructions](project_guides/README.md).
 
 After updater installation and project-context setup, the layout is:
 
 ```text
 your-project/
-├── README.md                  # Your project README (preserved)
-├── AGENTS.team.md             # Shared instruction template
-├── update-skill-kit.ps1       # Copied separately by the team
-├── AGENTS.md                  # Team instructions and project context
-├── .agents/skills/            # Reusable skill packages
-└── AIAugmentation/
-    ├── README.md              # Kit overview, setup and usage
-    ├── min_user_guide.md       # Kit quick start
-    ├── templates/             # Reusable artifact templates
-    ├── workflows/             # Workflow definitions for the orchestrator
-    ├── project_guides/        # Missing released guides added; existing files kept
-    └── skill-kit-version.txt  # Installed release tag
+├── README.md                      # Your project README (preserved)
+├── AGENTS.md                      # Team instructions and project context
+├── .agents/skills/                # Reusable skill packages
+└── AI/AI-SDLC/
+    ├── AGENTS.team.md             # Shared instruction template
+    ├── update-skill-kit.ps1       # Copied separately by the team
+    └── AIAugmentation/
+        ├── README.md              # Kit overview, setup and usage
+        ├── min_user_guide.md      # Kit quick start
+        ├── templates/             # Reusable artifact templates
+        ├── workflows/             # Workflow definitions for the orchestrator
+        ├── project_guides/        # Missing released guides added; existing files kept
+        ├── artifacts/             # Your SDLC artifacts, by iteration
+        └── skill-kit-version.txt  # Installed release tag
 ```
 
 ### Install or update the kit
@@ -116,55 +120,58 @@ The current updater defaults to this repository. The explicit repository in the
 examples also works with older updater copies. Never put a token in the script
 or repository URL.
 
-Copy the kit's root `update-skill-kit.ps1` into your project's root once.
+Copy the kit's `AI/AI-SDLC/update-skill-kit.ps1` into the same folder of your project once.
+The updater does not install or replace itself, so take a fresh copy when
+release notes say so (v2.0.0 requires one; see
+[Upgrade from v1.x](#upgrade-from-v1x)).
 The same command supports first-time installation and later upgrades. The
 project directory must exist; kit folders do not need to exist yet.
-From that project root, preview and install an available release tag:
+From the project root, preview and install an available release tag:
 
 ```powershell
-.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.1 -WhatIf
-.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.1
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v2.0.0 -WhatIf
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v2.0.0
 ```
 
-`v1.4.1` must be a published tag; select another only if it has been published. The updater
+`v2.0.0` must be a published tag; select another only if it has been published. The updater
 fetches the exact Git tag, not the latest branch. `-WhatIf` downloads and
-validates the tag but does not change project files or directories. Use `-ProjectPath`
+validates the tag but does not change project files or directories. The
+project is the current directory unless you pass `-ProjectPath`
 to select a different existing project directory.
 
 The updater copies all released skill packages under `.agents/skills/`,
-the reusable `AIAugmentation/templates/` and `AIAugmentation/workflows/`, `AIAugmentation/README.md`,
-`AIAugmentation/min_user_guide.md`, and the root `AGENTS.team.md` instruction
+the reusable `AI/AI-SDLC/AIAugmentation/templates/` and `AI/AI-SDLC/AIAugmentation/workflows/`, `AI/AI-SDLC/AIAugmentation/README.md`,
+`AI/AI-SDLC/AIAugmentation/min_user_guide.md`, and the `AI/AI-SDLC/AGENTS.team.md` instruction
 template. Both kit guides are overwritten on updates. The project root
-`README.md` is preserved, including when installing older releases.
-Older tags with a root `min_user_guide.md` install that file at its original
-location. Existing root guides from earlier installations are not deleted.
-Use this updated updater script for the new layout.
+`README.md` and `AGENTS.md` are preserved, including when installing older releases.
+Releases before v2.0.0 install in their original layout (`AIAugmentation/`
+and `AGENTS.team.md` at the project root).
 
 The updater also creates missing `Requirements/`, `Solution Design/`,
 `Test Preparation/`, `Test Execution/`, and `External Inputs/` folders under
-`AIAugmentation/artifacts/ITER-001/`. Existing folders and their contents
+`AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/`. Existing folders and their contents
 are preserved; no sample files or placeholders are added. Select another
 iteration with `-IterationId`:
 
 ```powershell
-.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.1 -IterationId ITER-002
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v2.0.0 -IterationId ITER-002
 ```
 
 Iteration names must start with a letter or digit and contain only letters,
 digits, underscores or hyphens. Only the selected iteration is scaffolded;
 other iterations are untouched. `-WhatIf` reports missing folders to create.
 
-It records the installed tag in `AIAugmentation/skill-kit-version.txt` after
+It records the installed tag in `AI/AI-SDLC/AIAugmentation/skill-kit-version.txt` after
 copying and folder creation succeed.
 
-It also installs `AIAugmentation/project_guides/` from the release, including
+It also installs `AI/AI-SDLC/AIAugmentation/project_guides/` from the release, including
 its README and any starter guides. Only missing files are added: existing
 guide files are never overwritten, including on later upgrades. Older
 releases without this folder remain supported.
 
 Project guides, artifacts, root `AGENTS.md`, application
 code, and skills whose folder names are absent from the release remain
-untouched. Review changes to `AGENTS.team.md` and manually merge any relevant
+untouched. Review changes to `AI/AI-SDLC/AGENTS.team.md` and manually merge any relevant
 updates into your project's `AGENTS.md`. Keep customizations in project
 guides: files with matching names in the shared kit areas are overwritten.
 
@@ -176,16 +183,43 @@ or a newer updater. If a copy fails, some shared files may already be updated;
 fix the error and rerun. The version file is written only after all copies
 and folder creation succeed.
 
+### Upgrade from v1.x
+
+v2.0.0 moves the kit from the project root into `AI/AI-SDLC/`; `.agents/skills/`
+and your root `AGENTS.md` stay where they are.
+
+1. Commit or back up your project first.
+2. Download the v2.0.0 `AI/AI-SDLC/update-skill-kit.ps1` into `AI/AI-SDLC/` in your
+   project. Older updater copies cannot install v2.0.0: they stop with
+   "Release is missing required file" and change nothing.
+3. Run it once with `-MigrateLayout`:
+
+   ```powershell
+   & '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.0 -MigrateLayout -WhatIf
+   & '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.0 -MigrateLayout
+   ```
+
+   It moves your root `AIAugmentation/` folder (artifacts, project guides and
+   all) to `AI/AI-SDLC/AIAugmentation/` and the root `AGENTS.team.md` to
+   `AI/AI-SDLC/AGENTS.team.md`, then installs the release. It refuses if
+   `AI/AI-SDLC/AIAugmentation/` already exists, and it deletes nothing.
+   Without `-MigrateLayout`, a v2 install into a project that still has a
+   root `AIAugmentation/` stops and explains this step.
+4. Update any `AIAugmentation/...` paths in your own `AGENTS.md` and project
+   guides to `AI/AI-SDLC/AIAugmentation/...`, delete a root
+   `update-skill-kit.ps1` copy you no longer need, review the diff and commit.
+
 For kit maintainers: commit the intended kit files and publish a version tag
-(for example, `v1.4.1`) with release notes describing changes and any removals.
-The tag must include `.agents/skills/`, `AIAugmentation/templates/`,
-`AIAugmentation/workflows/`, `AIAugmentation/README.md`, `AGENTS.team.md` and
-`AIAugmentation/min_user_guide.md`. No separate ZIP asset is needed.
+(for example, `v2.0.0`) with release notes describing changes and any removals.
+The tag must include `.agents/skills/`, `AI/AI-SDLC/AIAugmentation/templates/`,
+`AI/AI-SDLC/AIAugmentation/workflows/`, `AI/AI-SDLC/AIAugmentation/README.md`, `AI/AI-SDLC/AGENTS.team.md` and
+`AI/AI-SDLC/AIAugmentation/min_user_guide.md`. No separate ZIP asset is needed.
 Treat published tags as fixed; publish a new version for subsequent changes.
+Mirror each tag to both the GitHub and GitLab remotes.
 When a skill's named inputs or output change, update its `contract.yaml` in the
 same change and rerun the workflow checks; see the [workflows guide](workflows/README.md).
 
-For a first installation, copy the installed `AGENTS.team.md` to `AGENTS.md`
+For a first installation, copy the installed `AI/AI-SDLC/AGENTS.team.md` to the project root as `AGENTS.md`
 if none exists; otherwise merge the relevant instructions into the existing
 file. Complete the project context below. Supply your own input artifacts
 and optional project guides. The updater does not generate them or install
@@ -204,7 +238,7 @@ context in the project's `AGENTS.md` so it is available during skill use.
   dependencies and generated files.
 - **Sources and working locations:** identify requirements, architecture
   documentation, source code and existing tests. Keep
-  `AIAugmentation/artifacts/` as the artifact location or specify the
+  `AI/AI-SDLC/AIAugmentation/artifacts/` as the artifact location or specify the
   project's chosen location. Set the active iteration or supply it in
   each task.
 - **Project-specific instructions:** record terminology, domain rules,
@@ -221,24 +255,24 @@ the supplied inputs.
 
 | Skill | Inputs | Deliverable |
 | --- | --- | --- |
-| [elicit-requirements](../.agents/skills/elicit-requirements/SKILL.md) | Source material and stakeholder inputs | **A01:** elicitation record and open questions |
-| [define-scope](../.agents/skills/define-scope/SKILL.md) | A01 and applicable constraints or decisions | **A02:** boundaries, exclusions and open scope decisions |
-| [analyze-requirements](../.agents/skills/analyze-requirements/SKILL.md) | A01 and A02, with evidence | **A03:** analyzed requirements, conflicts and gaps |
-| [define-acceptance-criteria](../.agents/skills/define-acceptance-criteria/SKILL.md) | A03 and applicable source records | **A04:** testable acceptance criteria (proposed and labelled unapproved where the requirement awaits approval) and unresolved rules |
-| [review-requirements](../.agents/skills/review-requirements/SKILL.md) | Exact A01–A04 revisions and relevant evidence | **A05:** reviewed baseline or source pointers, findings and readiness recommendation |
-| [plan-testing](../.agents/skills/plan-testing/SKILL.md) | Requirements baseline and acceptance criteria, with available scope, risks, design, schedule, policies and environment records; prior plan and feedback for revisions | **A15:** scoped test strategy, levels, responsibilities, schedule, environment needs and measurable entry, exit and suspension criteria |
-| [create-test-cases](../.agents/skills/create-test-cases/SKILL.md) | Requirements, acceptance criteria, A15 plan when available and relevant context; prior cases and feedback for revisions | **A16:** test cases, setup/data summary, questions and automation candidates |
-| [review-test-coverage](../.agents/skills/review-test-coverage/SKILL.md) | The same requirements and candidate cases; prior findings for re-review | **A17:** coverage matrix, gaps, duplicates and actionable findings |
-| [prepare-test-resources](../.agents/skills/prepare-test-resources/SKILL.md) | Designed cases with data and setup needs, product context, data-handling policies and environment records | **A18:** permitted synthetic or masked datasets, environment setup scripts or checklist, readiness evidence and cleanup procedure |
-| [build-test-automation](../.agents/skills/build-test-automation/SKILL.md) | Selected designed cases and their coverage review, components under test, repository and CI conventions, and A18 resources | **A19:** automated checks and fixtures, run configuration and reporting, setup guide and automation validation results |
-| [execute-integration-tests](../.agents/skills/execute-integration-tests/SKILL.md) | Designed integration cases, interface contracts, an identified build and authorized environment, and test resources | **A28:** integration results with build, environment and contract versions, request/response/event evidence and defect candidates |
-| [execute-functional-tests](../.agents/skills/execute-functional-tests/SKILL.md) | Designed cases with expected results, acceptance criteria, an identified build and authorized environment | **A29:** actual results per case, requirement-linked evidence, failure details, blocked-test reasons and defect candidates |
-| [execute-nonfunctional-tests](../.agents/skills/execute-nonfunctional-tests/SKILL.md) | Sourced quality targets, workloads, policies and risks, an identified build and authorized environment | **A30:** measurements against targets with workload, tools, limitations and findings |
-| [execute-regression-tests](../.agents/skills/execute-regression-tests/SKILL.md) | Changes in the build, existing cases and automation, the build and authorized environment | **A31:** change-traced regression selection, results, new failures, exclusions and residual risks |
-| [report-test-progress](../.agents/skills/report-test-progress/SKILL.md) | Execution records (A27–A31, A36), plan, defects, coverage and milestones | **A32:** reconciled planned/executed and status counts per build, coverage, defects, blockers and forecast |
-| [assess-test-readiness](../.agents/skills/assess-test-readiness/SKILL.md) | A15 exit criteria, execution, coverage, defect and progress evidence, recorded decisions | **A33:** criterion-by-criterion exit assessment, gaps, residual risks and a READY / NOT READY recommendation for the human gate |
+| [elicit-requirements](../../../.agents/skills/elicit-requirements/SKILL.md) | Source material and stakeholder inputs | **A01:** elicitation record and open questions |
+| [define-scope](../../../.agents/skills/define-scope/SKILL.md) | A01 and applicable constraints or decisions | **A02:** boundaries, exclusions and open scope decisions |
+| [analyze-requirements](../../../.agents/skills/analyze-requirements/SKILL.md) | A01 and A02, with evidence | **A03:** analyzed requirements, conflicts and gaps |
+| [define-acceptance-criteria](../../../.agents/skills/define-acceptance-criteria/SKILL.md) | A03 and applicable source records | **A04:** testable acceptance criteria (proposed and labelled unapproved where the requirement awaits approval) and unresolved rules |
+| [review-requirements](../../../.agents/skills/review-requirements/SKILL.md) | Exact A01–A04 revisions and relevant evidence | **A05:** reviewed baseline or source pointers, findings and readiness recommendation |
+| [plan-testing](../../../.agents/skills/plan-testing/SKILL.md) | Requirements baseline and acceptance criteria, with available scope, risks, design, schedule, policies and environment records; prior plan and feedback for revisions | **A15:** scoped test strategy, levels, responsibilities, schedule, environment needs and measurable entry, exit and suspension criteria |
+| [create-test-cases](../../../.agents/skills/create-test-cases/SKILL.md) | Requirements, acceptance criteria, A15 plan when available and relevant context; prior cases and feedback for revisions | **A16:** test cases, setup/data summary, questions and automation candidates |
+| [review-test-coverage](../../../.agents/skills/review-test-coverage/SKILL.md) | The same requirements and candidate cases; prior findings for re-review | **A17:** coverage matrix, gaps, duplicates and actionable findings |
+| [prepare-test-resources](../../../.agents/skills/prepare-test-resources/SKILL.md) | Designed cases with data and setup needs, product context, data-handling policies and environment records | **A18:** permitted synthetic or masked datasets, environment setup scripts or checklist, readiness evidence and cleanup procedure |
+| [build-test-automation](../../../.agents/skills/build-test-automation/SKILL.md) | Selected designed cases and their coverage review, components under test, repository and CI conventions, and A18 resources | **A19:** automated checks and fixtures, run configuration and reporting, setup guide and automation validation results |
+| [execute-integration-tests](../../../.agents/skills/execute-integration-tests/SKILL.md) | Designed integration cases, interface contracts, an identified build and authorized environment, and test resources | **A28:** integration results with build, environment and contract versions, request/response/event evidence and defect candidates |
+| [execute-functional-tests](../../../.agents/skills/execute-functional-tests/SKILL.md) | Designed cases with expected results, acceptance criteria, an identified build and authorized environment | **A29:** actual results per case, requirement-linked evidence, failure details, blocked-test reasons and defect candidates |
+| [execute-nonfunctional-tests](../../../.agents/skills/execute-nonfunctional-tests/SKILL.md) | Sourced quality targets, workloads, policies and risks, an identified build and authorized environment | **A30:** measurements against targets with workload, tools, limitations and findings |
+| [execute-regression-tests](../../../.agents/skills/execute-regression-tests/SKILL.md) | Changes in the build, existing cases and automation, the build and authorized environment | **A31:** change-traced regression selection, results, new failures, exclusions and residual risks |
+| [report-test-progress](../../../.agents/skills/report-test-progress/SKILL.md) | Execution records (A27–A31, A36), plan, defects, coverage and milestones | **A32:** reconciled planned/executed and status counts per build, coverage, defects, blockers and forecast |
+| [assess-test-readiness](../../../.agents/skills/assess-test-readiness/SKILL.md) | A15 exit criteria, execution, coverage, defect and progress evidence, recorded decisions | **A33:** criterion-by-criterion exit assessment, gaps, residual risks and a READY / NOT READY recommendation for the human gate |
 
-User guides: [Elicit requirements](../.agents/skills/elicit-requirements/README.md) · [Define scope](../.agents/skills/define-scope/README.md) · [Analyze requirements](../.agents/skills/analyze-requirements/README.md) · [Define acceptance criteria](../.agents/skills/define-acceptance-criteria/README.md) · [Review requirements](../.agents/skills/review-requirements/README.md) · [Plan testing](../.agents/skills/plan-testing/README.md) · [Create test cases](../.agents/skills/create-test-cases/README.md) · [Review test coverage](../.agents/skills/review-test-coverage/README.md) · [Prepare test resources](../.agents/skills/prepare-test-resources/README.md) · [Build test automation](../.agents/skills/build-test-automation/README.md) · [Execute integration tests](../.agents/skills/execute-integration-tests/README.md) · [Execute functional tests](../.agents/skills/execute-functional-tests/README.md) · [Execute non-functional tests](../.agents/skills/execute-nonfunctional-tests/README.md) · [Execute regression tests](../.agents/skills/execute-regression-tests/README.md) · [Report test progress](../.agents/skills/report-test-progress/README.md) · [Assess test readiness](../.agents/skills/assess-test-readiness/README.md) · [Orchestrate an SDLC workflow](../.agents/skills/orchestrate-sdlc-workflow/README.md). Each guide explains inputs, prompts, outputs, statuses and revision handling.
+User guides: [Elicit requirements](../../../.agents/skills/elicit-requirements/README.md) · [Define scope](../../../.agents/skills/define-scope/README.md) · [Analyze requirements](../../../.agents/skills/analyze-requirements/README.md) · [Define acceptance criteria](../../../.agents/skills/define-acceptance-criteria/README.md) · [Review requirements](../../../.agents/skills/review-requirements/README.md) · [Plan testing](../../../.agents/skills/plan-testing/README.md) · [Create test cases](../../../.agents/skills/create-test-cases/README.md) · [Review test coverage](../../../.agents/skills/review-test-coverage/README.md) · [Prepare test resources](../../../.agents/skills/prepare-test-resources/README.md) · [Build test automation](../../../.agents/skills/build-test-automation/README.md) · [Execute integration tests](../../../.agents/skills/execute-integration-tests/README.md) · [Execute functional tests](../../../.agents/skills/execute-functional-tests/README.md) · [Execute non-functional tests](../../../.agents/skills/execute-nonfunctional-tests/README.md) · [Execute regression tests](../../../.agents/skills/execute-regression-tests/README.md) · [Report test progress](../../../.agents/skills/report-test-progress/README.md) · [Assess test readiness](../../../.agents/skills/assess-test-readiness/README.md) · [Orchestrate an SDLC workflow](../../../.agents/skills/orchestrate-sdlc-workflow/README.md). Each guide explains inputs, prompts, outputs, statuses and revision handling.
 
 Example requests (run from your project root; replace bracketed placeholders):
 
@@ -267,14 +301,14 @@ Use $assess-test-readiness for candidate [candidate or build ID] with [A15 file]
 
 Use $orchestrate-sdlc-workflow for [iteration]. Stop at each human checkpoint.
 
-Use $orchestrate-sdlc-workflow with AIAugmentation/workflows/test-preparation.yaml for [iteration], one step at a time.
+Use $orchestrate-sdlc-workflow with AI/AI-SDLC/AIAugmentation/workflows/test-preparation.yaml for [iteration], one step at a time.
 ```
 
 Supply your own requirements and acceptance criteria using existing filenames
 or text. A05 can embed the baseline or reference an accessible source. Use the
-configured artifact location; the default is `AIAugmentation/artifacts/<iteration_id>/`.
+configured artifact location; the default is `AI/AI-SDLC/AIAugmentation/artifacts/<iteration_id>/`.
 
-Optional practice materials live under `AIAugmentation/dummy/` in the full library
+Optional practice materials live under `AI/AI-SDLC/AIAugmentation/dummy/` in the full library
 repository, with instructions in its README. The updater does not install this
 folder. Samples are not required for normal skill use. Keep sample baselines
 unchanged if you download them separately.
@@ -287,20 +321,20 @@ The documents preserve the catalog's A15–A19 and A28–A33 names and child IDs
 
 ### Optional project-specific guides
 
-The skills are project-agnostic. A project may add supplemental instructions under [project_guides](project_guides/README.md) using `<skill-name>-guide.md`. For example, `AIAugmentation/project_guides/create-test-cases-guide.md` is loaded by `create-test-cases` when present. The orchestrator reads `orchestrate-sdlc-workflow-guide.md` the same way, for a default workflow, iteration or run mode. No guide is required for the generic workflow.
+The skills are project-agnostic. A project may add supplemental instructions under [project_guides](project_guides/README.md) using `<skill-name>-guide.md`. For example, `AI/AI-SDLC/AIAugmentation/project_guides/create-test-cases-guide.md` is loaded by `create-test-cases` when present. The orchestrator reads `orchestrate-sdlc-workflow-guide.md` the same way, for a default workflow, iteration or run mode. No guide is required for the generic workflow.
 
 ## Run a workflow
 
-The [orchestrate-sdlc-workflow](../.agents/skills/orchestrate-sdlc-workflow/README.md)
+The [orchestrate-sdlc-workflow](../../../.agents/skills/orchestrate-sdlc-workflow/README.md)
 skill runs the skills above in sequence for one iteration. It follows a workflow file
-from [`AIAugmentation/workflows/`](workflows/README.md), runs one skill at a time and
+from [`AI/AI-SDLC/AIAugmentation/workflows/`](workflows/README.md), runs one skill at a time and
 verifies each artifact (canonical filename, the nine front matter keys, matching
 versions and recorded inputs) before moving on.
 
 ```text
 Use $orchestrate-sdlc-workflow for ITER-001.
 
-Use $orchestrate-sdlc-workflow with AIAugmentation/workflows/test-preparation.yaml for ITER-001, one step at a time.
+Use $orchestrate-sdlc-workflow with AI/AI-SDLC/AIAugmentation/workflows/test-preparation.yaml for ITER-001, one step at a time.
 ```
 
 | Workflow | Steps |
@@ -348,7 +382,7 @@ phases. A project may explicitly configure another location. Folder order
 does not authorize skill execution or imply that a phase is complete.
 
 ```text
-AIAugmentation/artifacts/ITER-001/
+AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/
 ├── Requirements/
 │   ├── A04_acceptance-criteria-outputs_ITER-001_v1.0.md
 │   └── A05_requirements-review-outputs_ITER-001_v1.0.md
@@ -411,13 +445,13 @@ the phase map also covers proposed skills.
 
 The [templates index](templates/README.md) links to a template for every catalog artifact: **45 skill output bundles and 10 external input bundles**, including all **135 child deliverables** as sections. Each includes source references, required content, acceptance checks and revision history.
 
-Skills read the matching template, fill it with sourced content, and save the result under `AIAugmentation/artifacts/<iteration_id>/` using the canonical basename plus iteration and version, with a phase subfolder when configured. All sixteen implemented skills use their matching templates. For example, with phase layout the A16 template becomes `AIAugmentation/artifacts/ITER-001/Test Preparation/A16_test-case-creation-outputs_ITER-001_v1.0.md`; without a configured layout, it remains directly in `ITER-001/`.
+Skills read the matching template, fill it with sourced content, and save the result under `AI/AI-SDLC/AIAugmentation/artifacts/<iteration_id>/` using the canonical basename plus iteration and version, with a phase subfolder when configured. All sixteen implemented skills use their matching templates. For example, with phase layout the A16 template becomes `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/Test Preparation/A16_test-case-creation-outputs_ITER-001_v1.0.md`; without a configured layout, it remains directly in `ITER-001/`.
 
 The canonical handoff uses Markdown with the template's nine YAML front matter keys, stable sections and exact upstream versions. Do not emit a parallel JSON payload or manifest. Native deliverables such as code, datasets and build packages are linked from the document. Empty templates do not represent completed work or approvals.
 
 ## Optional framework reference
 
-The full library repository includes `AIAugmentation/docs/framework-reference.md`
+The full library repository includes `AI/AI-SDLC/AIAugmentation/docs/framework-reference.md`
 for the workbook walkthrough, proposed artifact contracts, and lifecycle diagram.
 This reference and its supporting resources are not installed by the updater
 and are not required for normal skill use.

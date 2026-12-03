@@ -38,11 +38,11 @@ Read and follow .agents/skills/elicit-requirements/SKILL.md with [provided sourc
 
 ## Project-specific conventions
 
-For activity-specific source locations, identifiers and output conventions, use the optional `AIAugmentation/project_guides/elicit-requirements-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
+For activity-specific source locations, identifiers and output conventions, use the optional `AI/AI-SDLC/AIAugmentation/project_guides/elicit-requirements-guide.md`. The skill checks this guide before working and continues with its generic workflow when it is absent. Guides cannot override higher-priority instructions, explicit user requests, authorization boundaries or the skill's fixed scope.
 
 ## What you receive
 
-Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A01_requirements-elicitation-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A01 folder. If the location or naming metadata is unresolved, the skill returns the Markdown draft inline.
+Without a configured layout, the output is `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/A01_requirements-elicitation-outputs_ITER-001_v1.0.md`, using the selected iteration. With phase layout, it goes under that iteration's `Requirements/` folder. A supplied output location takes precedence; revisions otherwise stay in the prior A01 folder. If the location or naming metadata is unresolved, the skill returns the Markdown draft inline.
 
 | Section | Contents |
 | --- | --- |
@@ -52,7 +52,7 @@ Without a configured layout, the output is `AIAugmentation/artifacts/ITER-001/A0
 
 Sources get `SRC-###` IDs with precise locators. `stated` means directly sourced, not approved. Conflicting stakeholder statements stay visible with both sources. The artifact `status` is not scope approval or readiness.
 
-The project uses the [A01 template](../../../AIAugmentation/templates/A01_requirements-elicitation-outputs.md).
+The project uses the [A01 template](../../../AI/AI-SDLC/AIAugmentation/templates/A01_requirements-elicitation-outputs.md).
 
 ## Revise and hand off
 

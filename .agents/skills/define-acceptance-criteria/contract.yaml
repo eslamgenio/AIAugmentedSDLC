@@ -7,7 +7,7 @@ produces:
   id: A04
   filename: A04_acceptance-criteria-outputs_{iteration_id}_v{artifact_version}.md
   phase_folder: Requirements
-  template: AIAugmentation/templates/A04_acceptance-criteria-outputs.md
+  template: AI/AI-SDLC/AIAugmentation/templates/A04_acceptance-criteria-outputs.md
 requires:
   - { id: A03, need: required, use: "Analyzed requirements" }
   - { id: A01, need: optional, use: "Elicitation evidence" }
