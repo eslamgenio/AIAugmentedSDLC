@@ -11,9 +11,13 @@ requirements and acceptance criteria. The skills themselves need no Python setup
    `Test Execution` and `External Inputs` folders under `AI/AI-SDLC/AIAugmentation/artifacts/ITER-001/`,
    preserving existing content. Use `-IterationId ITER-002` to select another
    iteration; add `-WhatIf` to preview without changing files or folders.
-2. **Configure your project.** Follow [project-context setup](README.md#complete-the-project-context)
-   to create or merge `AGENTS.md`. Add [optional project guides](project_guides/README.md)
-   only when activity-specific conventions are needed.
+2. **Configure your project.** Move `AI/AI-SDLC/AGENTS.team.md` to the project
+   root and rename it to `AGENTS.md`. If `AGENTS.md` already exists, merge the
+   content into it instead and delete `AGENTS.team.md`; repeat this merge after
+   each update ([details](README.md#set-up-agentsmd)). Then complete its
+   [project context](README.md#complete-the-project-context). Add
+   [optional project guides](project_guides/README.md) only when
+   activity-specific conventions are needed.
 3. **Start with requirements.** If you do not already have a usable baseline,
    use [the five Requirements skills](README.md#use-the-sixteen-skills) in order:
    [elicit requirements](../../../.agents/skills/elicit-requirements/README.md) (A01),
