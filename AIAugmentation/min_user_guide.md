@@ -5,7 +5,8 @@ requirements and acceptance criteria. The skills themselves need no Python setup
 
 1. **Install the kit.** Follow [installation and prerequisites](README.md#install-or-update-the-kit).
    The updater supports first-time setup and later upgrades. It updates the
-   kit guides inside `AIAugmentation/` and preserves your project root README.
+   kit guides inside `AIAugmentation/`, installs the workflow definitions in
+   `AIAugmentation/workflows/` and preserves your project root README.
    It creates missing `Requirements`, `Solution Design`, `Test Preparation`,
    `Test Execution` and `External Inputs` folders under `AIAugmentation/artifacts/ITER-001/`,
    preserving existing content. Use `-IterationId ITER-002` to select another
@@ -57,7 +58,10 @@ requirements and acceptance criteria. The skills themselves need no Python setup
 [workflow orchestrator](../.agents/skills/orchestrate-sdlc-workflow/README.md):
 `Use $orchestrate-sdlc-workflow for ITER-001.` It runs steps 3–10 in order from a
 [workflow file](workflows/README.md), checks each artifact before moving on and stops
-at every human checkpoint, missing input or gate on hold.
+at every human checkpoint, missing input or gate on hold. Use `requirements-only` or
+`test-preparation` from the same folder to run part of the flow. To resume after a
+stop, answer its question and say `continue`; it re-reads the artifacts, so a new
+session works too.
 
 Use the matching [Markdown templates](templates/README.md) for handoffs.
 The resource and automation skills never use real personal data or change

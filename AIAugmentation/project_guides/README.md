@@ -26,6 +26,7 @@ Examples for the current skills:
 - `execute-regression-tests-guide.md`
 - `report-test-progress-guide.md`
 - `assess-test-readiness-guide.md`
+- `orchestrate-sdlc-workflow-guide.md` (workflow orchestrator: default workflow, iteration or run mode)
 
 Each skill checks for its matching guide before performing its work. If the file is absent, the skill continues with its generic instructions.
 
