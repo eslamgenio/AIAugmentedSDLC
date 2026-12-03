@@ -29,7 +29,7 @@ run in sequence with the [workflow orchestrator](#run-a-workflow).
 
 ## Available today
 
-v1.4.0 provides sixteen skills plus the `orchestrate-sdlc-workflow`
+v1.4.1 provides sixteen skills plus the `orchestrate-sdlc-workflow`
 orchestrator. The skills are five for Requirements (A01–A05), five for
 Test Preparation (A15–A19) and six for Test Execution (A28–A33). See
 [inputs, outputs and examples](#use-the-sixteen-skills).
@@ -122,11 +122,11 @@ project directory must exist; kit folders do not need to exist yet.
 From that project root, preview and install an available release tag:
 
 ```powershell
-.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.0 -WhatIf
-.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.0
+.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.1 -WhatIf
+.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.1
 ```
 
-`v1.4.0` must be a published tag; select another only if it has been published. The updater
+`v1.4.1` must be a published tag; select another only if it has been published. The updater
 fetches the exact Git tag, not the latest branch. `-WhatIf` downloads and
 validates the tag but does not change project files or directories. Use `-ProjectPath`
 to select a different existing project directory.
@@ -147,7 +147,7 @@ are preserved; no sample files or placeholders are added. Select another
 iteration with `-IterationId`:
 
 ```powershell
-.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.0 -IterationId ITER-002
+.\update-skill-kit.ps1 -Repository 'https://github.com/eslamgenio/AIAugmentedSDLC.git' -Version v1.4.1 -IterationId ITER-002
 ```
 
 Iteration names must start with a letter or digit and contain only letters,
@@ -177,7 +177,7 @@ fix the error and rerun. The version file is written only after all copies
 and folder creation succeed.
 
 For kit maintainers: commit the intended kit files and publish a version tag
-(for example, `v1.4.0`) with release notes describing changes and any removals.
+(for example, `v1.4.1`) with release notes describing changes and any removals.
 The tag must include `.agents/skills/`, `AIAugmentation/templates/`,
 `AIAugmentation/workflows/`, `AIAugmentation/README.md`, `AGENTS.team.md` and
 `AIAugmentation/min_user_guide.md`. No separate ZIP asset is needed.

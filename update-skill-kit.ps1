@@ -3,9 +3,9 @@
 .SYNOPSIS
 Install shared SDLC skill-kit files from an exact Git release tag.
 .EXAMPLE
-.\update-skill-kit.ps1 -Version v1.4.0
+.\update-skill-kit.ps1 -Version v1.4.1
 .EXAMPLE
-.\update-skill-kit.ps1 -Version v1.4.0 -ProjectPath C:\Projects\MyApp -WhatIf
+.\update-skill-kit.ps1 -Version v1.4.1 -ProjectPath C:\Projects\MyApp -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
