@@ -8,11 +8,11 @@ Releases from v2.0.0 install the kit under AI/AI-SDLC/ (skills stay in
 Use -MigrateLayout once to move a v1.x project's root AIAugmentation/
 folder and AGENTS.team.md into AI/AI-SDLC/ before installing v2.0.0+.
 .EXAMPLE
-& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.2
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.3
 .EXAMPLE
-& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.2 -ProjectPath C:\Projects\MyApp -WhatIf
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.3 -ProjectPath C:\Projects\MyApp -WhatIf
 .EXAMPLE
-& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.2 -MigrateLayout
+& '.\AI\AI-SDLC\update-skill-kit.ps1' -Version v2.0.3 -MigrateLayout
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
