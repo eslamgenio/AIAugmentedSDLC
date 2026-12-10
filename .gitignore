@@ -32,6 +32,5 @@ __pycache__/
 # Local dummy data
 /AI/AI-SDLC/AIAugmentation/dummy/
 
-# Local Claude Code settings and state; keep the shared repo skills tracked
-/.claude/*
-!/.claude/skills/
+# Local Claude Code folder (settings, state and local skills)
+/.claude/
